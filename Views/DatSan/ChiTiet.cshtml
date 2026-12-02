@@ -1,0 +1,102 @@
+﻿@model DatSanBanh.Models.SanBong
+@{
+    ViewData["Title"] = $"Chi tiết {Model.TenSan}";
+    var bangGiaSan = ViewBag.BangGiaSan as List<DatSanBanh.Models.BangGia>;
+
+    var diaChiHienThi = string.IsNullOrWhiteSpace(Model.DiaChi)
+        ? "180 Cao Lỗ, Phường 4, Quận 8, TP.HCM"
+        : Model.DiaChi;
+
+    var diaChiEncoded = Uri.EscapeDataString(diaChiHienThi);
+    var mapEmbedUrl = $"https://maps.google.com/maps?q={diaChiEncoded}&t=&z=15&ie=UTF8&iwloc=&output=embed";
+    var mapExternalUrl = $"https://www.google.com/maps/search/?api=1&query={diaChiEncoded}";
+}
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 text-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+             style="background: #14191f;">
+            <div>
+                <h4 class="fw-bold mb-1">@Model.TenSan</h4>
+                <div class="small text-light opacity-75">
+                    Loại sân: Sân @Model.LoaiSan người &bull; Trạng thái: @(Model.TrangThai == "HoatDong" ? "Đang hoạt động" : Model.TrangThai)
+                </div>
+            </div>
+            <span class="badge bg-success fs-6 px-3 py-2">Sân @Model.LoaiSan</span>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <h6 class="fw-bold text-uppercase text-muted small mb-2">Mô tả sân bóng</h6>
+                    <p class="mb-4">
+                        @(string.IsNullOrWhiteSpace(Model.MoTa)
+                            ? "Mặt sân cỏ nhân tạo chất lượng cao, hệ thống đèn chiếu sáng đầy đủ."
+                            : Model.MoTa)
+                    </p>
+
+                    <h6 class="fw-bold text-uppercase text-muted small mb-2">Địa chỉ sân</h6>
+                    <div class="mb-4">
+                        <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+                        <strong>@diaChiHienThi</strong>
+                        <a href="@mapExternalUrl" target="_blank" rel="noopener" class="ms-2 small text-decoration-none">
+                            Mở trên Google Maps <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                    </div>
+
+                    <h6 class="fw-bold text-uppercase text-muted small mb-2">Bảng giá áp dụng cho sân @Model.LoaiSan</h6>
+                    <div class="table-responsive border rounded">
+                        <table class="table table-sm table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Ngày</th>
+                                    <th>Khung giờ</th>
+                                    <th class="text-end pe-3">Giá / giờ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (bangGiaSan != null && bangGiaSan.Any())
+                                {
+                                    foreach (var bg in bangGiaSan)
+                                    {
+                                        <tr>
+                                            <td class="ps-3">@(bg.LaCuoiTuan == true ? "T7 - CN" : "T2 - T6")</td>
+                                            <td>@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", bg.GioBatDau, bg.GioKetThuc)</td>
+                                            <td class="text-end pe-3 fw-bold text-success">@bg.GiaMoiGio.ToString("N0")đ</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted small py-3">Chưa có cấu hình bảng giá riêng.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-flex flex-column">
+                    <h6 class="fw-bold text-uppercase text-muted small mb-2">Bản đồ vị trí (Google Map)</h6>
+                    <div class="ratio ratio-4x3 rounded overflow-hidden border mb-4">
+                        <iframe src="@mapEmbedUrl"
+                                style="border:0;"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen></iframe>
+                    </div>
+
+                    <div class="mt-auto d-flex justify-content-end gap-2 pt-2">
+                        <a asp-controller="DatSan" asp-action="Index" class="btn btn-outline-secondary px-3">
+                            <i class="bi bi-arrow-left me-1"></i> Quay lại
+                        </a>
+                        <a asp-controller="DatSan" asp-action="DatLich" asp-route-maSan="@Model.MaSan" class="btn btn-success px-4 fw-semibold">
+                            <i class="bi bi-calendar-check me-1"></i> Đặt sân (@Model.TenSan)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

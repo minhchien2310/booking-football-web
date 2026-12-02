@@ -1,0 +1,243 @@
+﻿@model IEnumerable<DatSanBanh.Models.SanBong>
+@{
+    ViewData["Title"] = "Tìm sân trống";
+    string ngayDat = ViewBag.NgayDat ?? DateTime.Today.ToString("yyyy-MM-dd");
+    TimeSpan gioBatDau = ViewBag.GioBatDau ?? new TimeSpan(17, 0, 0);
+    TimeSpan gioKetThuc = ViewBag.GioKetThuc ?? new TimeSpan(18, 0, 0);
+    int? loaiSan = ViewBag.LoaiSan;
+    string diaChi = ViewBag.DiaChi ?? "";
+    string diaChiMacDinh = ViewBag.DiaChiCumSan ?? "180 Cao Lỗ, Phường 4, Quận 8, TP.HCM";
+    var giaTamTinh = ViewBag.GiaTamTinh as Dictionary<int, decimal> ?? new Dictionary<int, decimal>();
+    string homNayStr = DateTime.Today.ToString("yyyy-MM-dd");
+    int gioHienTai = DateTime.Now.Hour;
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <h4 class="fw-bold mb-1">
+            <i class="bi bi-search text-success me-2"></i>Tìm Sân Trống Nhanh
+        </h4>
+        <p class="text-muted small mb-0">Lọc sân còn trống theo địa chỉ, ngày thi đấu, khung giờ và loại sân.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <form asp-controller="DatSan" asp-action="TimSanTrong" method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold small">Địa chỉ / Khu vực</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-geo-alt text-danger"></i></span>
+                        <input type="text" name="diaChi" value="@diaChi" class="form-control"
+                               placeholder="VD: Cao Lỗ, Chánh Hưng, Quận 8..." />
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold small">Ngày đá</label>
+                    <input type="date" id="NgayDat" name="ngayDat" value="@ngayDat"
+                           min="@homNayStr" class="form-control" onchange="capNhatGioKhaDung()" required />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold small">Giờ bắt đầu</label>
+                    <select id="GioBatDau" name="gioBatDau" class="form-select">
+                        @for (int h = 6; h <= 21; h++)
+                        {
+                            var ts = new TimeSpan(h, 0, 0);
+                            if (ts == gioBatDau)
+                            {
+                                <option value="@ts" data-hour="@h" selected>@ts.ToString(@"hh\:mm")</option>
+                            }
+                            else
+                            {
+                                <option value="@ts" data-hour="@h">@ts.ToString(@"hh\:mm")</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold small">Giờ kết thúc</label>
+                    <select id="GioKetThuc" name="gioKetThuc" class="form-select">
+                        @for (int h = 7; h <= 22; h++)
+                        {
+                            var ts = new TimeSpan(h, 0, 0);
+                            if (ts == gioKetThuc)
+                            {
+                                <option value="@ts" data-hour="@h" selected>@ts.ToString(@"hh\:mm")</option>
+                            }
+                            else
+                            {
+                                <option value="@ts" data-hour="@h">@ts.ToString(@"hh\:mm")</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold small">Loại sân</label>
+                    <select name="loaiSan" class="form-select">
+                        <option value="" selected="@(loaiSan == null)">Tất cả sân</option>
+                        <option value="5" selected="@(loaiSan == 5)">Sân 5 người</option>
+                        <option value="7" selected="@(loaiSan == 7)">Sân 7 người</option>
+                    </select>
+                </div>
+
+                <div class="col-12 d-flex justify-content-end gap-2 pt-2">
+                    <a asp-action="TimSanTrong" class="btn btn-outline-secondary btn-sm px-3">
+                        <i class="bi bi-arrow-clockwise me-1"></i> Đặt lại bộ lọc
+                    </a>
+                    <button type="submit" class="btn btn-success btn-sm px-4 fw-semibold">
+                        <i class="bi bi-search me-1"></i> Tìm sân trống
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (ViewBag.Loi != null)
+    {
+        <div class="alert alert-danger py-2 small">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> @ViewBag.Loi
+        </div>
+    }
+    else
+    {
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-semibold">
+                Kết quả: <span class="text-success">@Model.Count() sân trống</span>
+                từ <strong>@gioBatDau.ToString(@"hh\:mm")</strong> đến <strong>@gioKetThuc.ToString(@"hh\:mm")</strong>
+                ngày <strong>@DateTime.Parse(ngayDat).ToString("dd/MM/yyyy")</strong>
+                @if (!string.IsNullOrWhiteSpace(diaChi))
+                {
+                    <span>tại khu vực "<strong>@diaChi</strong>"</span>
+                }
+            </span>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="card border-0 shadow-sm text-center py-5">
+                <div class="card-body">
+                    <i class="bi bi-calendar-x text-muted fs-1 d-block mb-2"></i>
+                    <h6 class="fw-bold">Không tìm thấy sân trống phù hợp</h6>
+                    <p class="text-muted small mb-3">Thử đổi khung giờ khác, loại sân khác hoặc kiểm tra lại từ khóa địa chỉ (VD: <code>Cao Lỗ</code>, <code>Chánh Hưng</code>, <code>Quận 8</code>).</p>
+                    <a asp-action="Index" class="btn btn-outline-success btn-sm">Xem tất cả sân</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var san in Model)
+                {
+                    decimal tienTamTinh = giaTamTinh.ContainsKey(san.MaSan) ? giaTamTinh[san.MaSan] : 0;
+                    string diaChiSan = string.IsNullOrWhiteSpace(san.DiaChi) ? diaChiMacDinh : san.DiaChi;
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                                <span class="fw-bold fs-5">@san.TenSan</span>
+                                <span class="badge bg-success">Còn trống</span>
+                            </div>
+
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-light text-dark border">Sân @san.LoaiSan người</span>
+                                </div>
+
+                                <p class="text-muted small mb-2">
+                                    @(string.IsNullOrWhiteSpace(san.MoTa)
+                                        ? "Mặt sân cỏ nhân tạo chất lượng cao, hệ thống đèn chiếu sáng đầy đủ."
+                                        : san.MoTa)
+                                </p>
+
+                                <div class="small text-secondary mb-3">
+                                    <i class="bi bi-geo-alt-fill text-danger me-1"></i> @diaChiSan
+                                </div>
+
+                                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                                    <span class="text-muted small">Giá khung giờ này:</span>
+                                    <span class="fw-bold text-success fs-5">@tienTamTinh.ToString("N0")đ</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+                                <div class="d-grid gap-2 d-sm-flex">
+                                    <a asp-action="DatLich"
+                                       asp-route-maSan="@san.MaSan"
+                                       asp-route-ngayDat="@ngayDat"
+                                       asp-route-gioBatDau="@gioBatDau"
+                                       asp-route-gioKetThuc="@gioKetThuc"
+                                       class="btn btn-success fw-semibold flex-fill">
+                                        <i class="bi bi-calendar-check me-1"></i> Đặt sân ngay
+                                    </a>
+                                    <a asp-action="ChiTiet" asp-route-id="@san.MaSan"
+                                       class="btn btn-outline-secondary fw-semibold">
+                                        Chi tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>
+
+<script>
+    const HOM_NAY = "@homNayStr";
+    const GIO_HIEN_TAI = @gioHienTai;
+
+    function capNhatGioKhaDung() {
+        const ngayInput = document.getElementById("NgayDat");
+        const selBd = document.getElementById("GioBatDau");
+        const selKt = document.getElementById("GioKetThuc");
+        if (!ngayInput || !selBd || !selKt) return;
+
+        const isHomNay = ngayInput.value === HOM_NAY;
+        const minGioBatDau = isHomNay ? (GIO_HIEN_TAI + 1) : 6;
+
+        let firstValidBd = null;
+        for (const opt of selBd.options) {
+            const h = parseInt(opt.dataset.hour || "0", 10);
+            const biQua = isHomNay && h < minGioBatDau;
+            opt.disabled = biQua;
+            opt.hidden = biQua;
+            if (!biQua && firstValidBd === null) {
+                firstValidBd = opt.value;
+            }
+        }
+
+        const curBdOpt = selBd.options[selBd.selectedIndex];
+        if (curBdOpt && curBdOpt.disabled && firstValidBd !== null) {
+            selBd.value = firstValidBd;
+        }
+
+        const bdHour = parseInt(selBd.options[selBd.selectedIndex]?.dataset.hour || "6", 10);
+        const minGioKetThuc = Math.max(bdHour + 1, isHomNay ? (GIO_HIEN_TAI + 1) : 7);
+
+        let firstValidKt = null;
+        for (const opt of selKt.options) {
+            const h = parseInt(opt.dataset.hour || "0", 10);
+            const biQua = h < minGioKetThuc;
+            opt.disabled = biQua;
+            opt.hidden = biQua;
+            if (!biQua && firstValidKt === null) {
+                firstValidKt = opt.value;
+            }
+        }
+
+        const curKtOpt = selKt.options[selKt.selectedIndex];
+        if (curKtOpt && curKtOpt.disabled && firstValidKt !== null) {
+            selKt.value = firstValidKt;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const selBd = document.getElementById("GioBatDau");
+        if (selBd) selBd.addEventListener("change", capNhatGioKhaDung);
+        capNhatGioKhaDung();
+    });
+</script>

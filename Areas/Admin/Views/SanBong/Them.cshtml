@@ -1,41 +1,93 @@
 ﻿@model DatSanBanh.Models.SanBong
 @{
     ViewData["Title"] = "Thêm sân bóng mới";
+    var diaChiMacDinh = "180 Cao Lỗ, Phường 4, Quận 8, TP.HCM";
+    var diaChiBanDau = (Model != null && !string.IsNullOrWhiteSpace(Model.DiaChi))
+        ? Model.DiaChi
+        : diaChiMacDinh;
 }
 
-<div class="card border-0 shadow-sm" style="max-width: 600px;">
-    <div class="card-body p-4">
-        @if (ViewBag.Loi != null)
-        {
-            <div class="alert alert-danger py-2 small">@ViewBag.Loi</div>
-        }
-        <form asp-action="Them" method="post">
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Tên sân</label>
-                <input asp-for="TenSan" class="form-control" placeholder="Ví dụ: Sân 5C" required />
+<h4 class="fw-bold mb-4">Thêm sân bóng mới</h4>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Them" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Tên sân</label>
+                        <input asp-for="TenSan" class="form-control" placeholder="VD: Sân 5A hoặc Sân 7 - Quận 4" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Loại sân (số người)</label>
+                        <select asp-for="LoaiSan" class="form-select">
+                            <option value="5">Sân 5 người</option>
+                            <option value="7">Sân 7 người</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Địa chỉ sân</label>
+                        <input asp-for="DiaChi" id="inputDiaChi" class="form-control"
+                               value="@diaChiBanDau"
+                               placeholder="VD: 123 Bến Vân Đồn, Phường 6, Quận 4, TP.HCM"
+                               oninput="capNhatPreviewMap()" required />
+                        <div class="form-text">Gõ số nhà, đường, phường/xã, quận/huyện để bản đồ tự cập nhật.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Mô tả ngắn</label>
+                        <textarea asp-for="MoTa" class="form-control" rows="3"
+                                  placeholder="VD: Cỏ nhân tạo FIFA Quality, đèn chiếu sáng chuẩn..."></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Trạng thái</label>
+                        <select asp-for="TrangThai" class="form-select">
+                            <option value="HoatDong">Hoạt động</option>
+                            <option value="BaoTri">Bảo trì</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success px-4">Thêm sân</button>
+                        <a asp-action="SanBong" class="btn btn-outline-secondary">Quay lại</a>
+                    </div>
+                </form>
             </div>
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Loại sân (số người)</label>
-                <select asp-for="LoaiSan" class="form-select">
-                    <option value="5">Sân 5 người</option>
-                    <option value="7">Sân 7 người</option>
-                </select>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4 d-flex flex-column">
+                <h6 class="fw-bold mb-2">
+                    <i class="bi bi-geo-alt-fill text-danger me-1"></i>Xem trước vị trí trên Google Maps
+                </h6>
+                <p class="text-muted small mb-3">Bản đồ tự động nhảy theo địa chỉ bạn nhập ở ô bên trái.</p>
+                <div class="ratio ratio-4x3 rounded overflow-hidden border flex-grow-1">
+                    <iframe id="iframePreviewMap"
+                            src="https://maps.google.com/maps?q=@Uri.EscapeDataString(diaChiBanDau)&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            style="border:0;"
+                            loading="lazy"></iframe>
+                </div>
             </div>
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Mô tả ngắn</label>
-                <textarea asp-for="MoTa" class="form-control" rows="2" placeholder="Cỏ nhân tạo, gần khu vực..."></textarea>
-            </div>
-            <div class="mb-4">
-                <label class="form-label fw-semibold">Trạng thái</label>
-                <select asp-for="TrangThai" class="form-select">
-                    <option value="HoatDong">Hoạt động</option>
-                    <option value="BaoTri">Bảo trì</option>
-                </select>
-            </div>
-            <div class="d-flex gap-2">
-                <button type="submit" class="btn btn-success px-4">Lưu sân mới</button>
-                <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
-            </div>
-        </form>
+        </div>
     </div>
 </div>
+
+<script>
+    let mapTimer = null;
+    function capNhatPreviewMap() {
+        clearTimeout(mapTimer);
+        mapTimer = setTimeout(() => {
+            const input = document.getElementById("inputDiaChi");
+            const iframe = document.getElementById("iframePreviewMap");
+            if (!input || !iframe) return;
+            const val = input.value.trim();
+            if (!val) return;
+            iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(val)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+        }, 600);
+    }
+</script>

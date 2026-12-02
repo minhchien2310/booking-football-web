@@ -32,6 +32,11 @@ namespace DatSanBanh.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DangKy(NguoiDung nd, string XacNhanMatKhau)
         {
+            nd.VaiTro = "KhachHang";
+            nd.TrangThaiHoatDong = true;
+            nd.NgayTao = DateTime.Now;
+            ModelState.Remove(nameof(nd.VaiTro));
+
             if (ModelState.IsValid)
             {
                 if (nd.MatKhau != XacNhanMatKhau)
@@ -53,10 +58,6 @@ namespace DatSanBanh.Controllers
                     ModelState.AddModelError("", "Số điện thoại này đã được đăng ký!");
                     return View(nd);
                 }
-
-                nd.VaiTro = "KhachHang";
-                nd.TrangThaiHoatDong = true;
-                nd.NgayTao = DateTime.Now;
 
                 db.NguoiDungs.Add(nd);
                 db.SaveChanges();

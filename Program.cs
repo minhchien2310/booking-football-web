@@ -29,6 +29,14 @@ builder.Services.AddAuthentication()
         o.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"]!;
         o.AccessDeniedPath = "/TaiKhoan/DangNhap";
         o.ClaimActions.MapJsonKey("email_verified", "email_verified");
+
+        // Luôn bật màn hình chọn tài khoản Google
+        o.Events.OnRedirectToAuthorizationEndpoint = context =>
+        {
+            var separator = context.RedirectUri.Contains('?') ? "&" : "?";
+            context.Response.Redirect(context.RedirectUri + separator + "prompt=select_account");
+            return Task.CompletedTask;
+        };
     })
     .AddFacebook("Facebook", o =>
     {
@@ -70,4 +78,3 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
-

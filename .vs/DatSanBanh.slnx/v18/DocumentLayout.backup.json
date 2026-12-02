@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -21,10 +25,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\datsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -114,22 +114,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "VwCongNoDatSan.cs",
-              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\VwCongNoDatSan.cs",
-              "RelativeDocumentMoniker": "Models\\VwCongNoDatSan.cs",
-              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\VwCongNoDatSan.cs",
-              "RelativeToolTip": "Models\\VwCongNoDatSan.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:28:16.688Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 6,
@@ -141,12 +127,11 @@
               "ViewState": "AgIAABMAAAAAAAAAAAAwwCAAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:21:13.848Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "TaiKhoanController.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\TaiKhoanController.cs",
               "RelativeDocumentMoniker": "Controllers\\TaiKhoanController.cs",
@@ -155,12 +140,11 @@
               "ViewState": "AgIAACMAAAAAAAAAAAAAwGEAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:13:29.109Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "DangKy.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangKy.cshtml",
               "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangKy.cshtml",
@@ -169,12 +153,11 @@
               "ViewState": "AgIAACEAAAAAAAAAAAAiwEQAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:51.547Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "DangNhap.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangNhap.cshtml",
               "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangNhap.cshtml",
@@ -183,7 +166,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEsAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:54.089Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -194,7 +176,7 @@
               "RelativeDocumentMoniker": "Models\\NguoiDung.cs",
               "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\NguoiDung.cs",
               "RelativeToolTip": "Models\\NguoiDung.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAA4wCcAAAA5AAAAAAAAAA==",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAACcAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:28:02.336Z",
               "EditorCaption": "",
@@ -202,21 +184,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "QuanLyDatSanBanhContext.cs",
-              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
-              "RelativeDocumentMoniker": "Models\\QuanLyDatSanBanhContext.cs",
-              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
-              "RelativeToolTip": "Models\\QuanLyDatSanBanhContext.cs",
-              "ViewState": "AgIAAOgBAAAAAAAAAAAQwNEBAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:15:44.841Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
@@ -230,6 +198,32 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "VwCongNoDatSan.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\VwCongNoDatSan.cs",
+              "RelativeDocumentMoniker": "Models\\VwCongNoDatSan.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\VwCongNoDatSan.cs",
+              "RelativeToolTip": "Models\\VwCongNoDatSan.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:28:16.688Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "QuanLyDatSanBanhContext.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
+              "RelativeDocumentMoniker": "Models\\QuanLyDatSanBanhContext.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
+              "RelativeToolTip": "Models\\QuanLyDatSanBanhContext.cs",
+              "ViewState": "AgIAAOgBAAAAAAAAAAAQwNEBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:15:44.841Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 7,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\Index.cshtml",
@@ -239,7 +233,6 @@
               "ViewState": "AgIAACAAAAAAAAAAAAApwDIAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:01.813Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -253,7 +246,6 @@
               "ViewState": "AgIAAAoAAAAAAAAAAAAQwBMAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:21:14.607Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -267,7 +259,6 @@
               "ViewState": "AgIAAIoAAAAAAAAAAAApwJkAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:43.452Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -281,7 +272,6 @@
               "ViewState": "AgIAAFMAAAAAAAAAAAApwGcAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:37.039Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -295,7 +285,6 @@
               "ViewState": "AgIAAAUAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:27:57.434Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -309,7 +298,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:28:57.259Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -323,7 +311,6 @@
               "ViewState": "AgIAACMAAAAAAAAAAAApwC4AAABYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:39.783Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -337,7 +324,6 @@
               "ViewState": "AgIAABcAAAAAAAAAAAAgwB4AAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:13:23.399Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -351,7 +337,6 @@
               "ViewState": "AgIAACoAAAAAAAAAAAAgwHYAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:18.057Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -365,7 +350,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:25:09.666Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -379,7 +363,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAMkAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:47.357Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -393,7 +376,6 @@
               "ViewState": "AgIAAA4AAAAAAAAAAAAgwCIAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:10.726Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -407,7 +389,6 @@
               "ViewState": "AgIAAAsAAAAAAAAAAAAgwCUAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:07.75Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -421,7 +402,6 @@
               "ViewState": "AgIAACAAAAAAAAAAAAAgwDYAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:13:05.112Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -435,7 +415,6 @@
               "ViewState": "AgIAAAsAAAAAAAAAAAAgwB0AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-01T23:12:58.124Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -449,7 +428,6 @@
               "ViewState": "AgIAAFgAAAAAAAAAAAAgwHIAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:12:53.708Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -463,7 +441,6 @@
               "ViewState": "AgIAACkAAAAAAAAAAAAgwDMAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:12:50.664Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -477,7 +454,6 @@
               "ViewState": "AgIAAAoAAAAAAAAAAAAQwB4AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:12:47.332Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

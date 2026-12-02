@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -21,10 +29,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\datsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -114,37 +118,25 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "DatSan.cs",
-              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSan.cs",
-              "RelativeDocumentMoniker": "Models\\DatSan.cs",
-              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSan.cs",
-              "RelativeToolTip": "Models\\DatSan.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAwwCAAAAAQAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:21:13.848Z",
+              "WhenOpened": "2026-12-02T00:23:30.694Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "TaiKhoanController.cs",
-              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\TaiKhoanController.cs",
-              "RelativeDocumentMoniker": "Controllers\\TaiKhoanController.cs",
-              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\TaiKhoanController.cs",
-              "RelativeToolTip": "Controllers\\TaiKhoanController.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAAwGEAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:13:29.109Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "DangKy.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangKy.cshtml",
               "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangKy.cshtml",
@@ -157,7 +149,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "DangNhap.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangNhap.cshtml",
               "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangNhap.cshtml",
@@ -170,7 +162,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "NguoiDung.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\NguoiDung.cs",
               "RelativeDocumentMoniker": "Models\\NguoiDung.cs",
@@ -184,7 +176,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
@@ -193,12 +185,51 @@
               "ViewState": "AgIAAAkAAAAAAAAAAAAYwBYAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-01T23:13:26.241Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "QuanLyDatSanBanhContext.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
+              "RelativeDocumentMoniker": "Models\\QuanLyDatSanBanhContext.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
+              "RelativeToolTip": "Models\\QuanLyDatSanBanhContext.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAcwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:15:44.841Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 4,
+              "Title": "TaiKhoanController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\TaiKhoanController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TaiKhoanController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\TaiKhoanController.cs",
+              "RelativeToolTip": "Controllers\\TaiKhoanController.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAAwGEAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:13:29.109Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DatSan.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSan.cs",
+              "RelativeDocumentMoniker": "Models\\DatSan.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSan.cs",
+              "RelativeToolTip": "Models\\DatSan.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAwwCAAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:21:13.848Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "VwCongNoDatSan.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\VwCongNoDatSan.cs",
               "RelativeDocumentMoniker": "Models\\VwCongNoDatSan.cs",
@@ -211,20 +242,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "QuanLyDatSanBanhContext.cs",
-              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
-              "RelativeDocumentMoniker": "Models\\QuanLyDatSanBanhContext.cs",
-              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
-              "RelativeToolTip": "Models\\QuanLyDatSanBanhContext.cs",
-              "ViewState": "AgIAAOgBAAAAAAAAAAAQwNEBAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:15:44.841Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\Index.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\DatSan\\Index.cshtml",
@@ -237,7 +255,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "DatSanCoDinh.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSanCoDinh.cs",
               "RelativeDocumentMoniker": "Models\\DatSanCoDinh.cs",
@@ -250,7 +268,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
@@ -263,7 +281,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "DatLich.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\DatLich.cshtml",
               "RelativeDocumentMoniker": "Views\\DatSan\\DatLich.cshtml",
@@ -276,7 +294,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "MaGiamGia.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\MaGiamGia.cs",
               "RelativeDocumentMoniker": "Models\\MaGiamGia.cs",
@@ -289,7 +307,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "ThongBao.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\ThongBao.cs",
               "RelativeDocumentMoniker": "Models\\ThongBao.cs",
@@ -302,7 +320,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "LichSu.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\LichSu.cshtml",
               "RelativeDocumentMoniker": "Views\\DatSan\\LichSu.cshtml",
@@ -315,7 +333,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "DatSanController.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\DatSanController.cs",
               "RelativeDocumentMoniker": "Controllers\\DatSanController.cs",
@@ -328,7 +346,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "_LayoutAdmin.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
@@ -341,7 +359,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "_ViewStart.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\_ViewStart.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\_ViewStart.cshtml",
@@ -354,7 +372,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
@@ -367,7 +385,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "Them.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Them.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Them.cshtml",
@@ -380,7 +398,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "Sua.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
@@ -393,7 +411,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Index.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Index.cshtml",
@@ -406,7 +424,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
@@ -419,7 +437,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "SanBongController.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\SanBongController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\SanBongController.cs",
@@ -432,7 +450,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "DatSanController.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DatSanController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DatSanController.cs",
@@ -445,7 +463,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "DashboardController.cs",
               "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DashboardController.cs",
               "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DashboardController.cs",

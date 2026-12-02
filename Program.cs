@@ -4,6 +4,11 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? "Server=localhost;Database=QuanLyDatSanBanh;Trusted_Connection=True;TrustServerCertificate=True;";
+
+builder.Services.AddDbContext<QuanLyDatSanBanhContext>(options =>
+    options.UseSqlServer(connectionString));
 
 // 1. Đăng ký dịch vụ lưu cache và Session (giống Bài 6 giáo trình STU)
 builder.Services.AddDistributedMemoryCache();

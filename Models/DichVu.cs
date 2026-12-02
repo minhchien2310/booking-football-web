@@ -7,7 +7,7 @@ namespace DatSanBanh.Models
     {
         public DichVu()
         {
-            ChiTietDichVu = new HashSet<ChiTietDichVu>();
+            ChiTietDichVus = new HashSet<ChiTietDichVu>();
         }
 
         public int MaDichVu { get; set; }
@@ -17,6 +17,6 @@ namespace DatSanBanh.Models
         public int SoLuongTon { get; set; }
         public bool? DangKinhDoanh { get; set; }
 
-        public virtual ICollection<ChiTietDichVu> ChiTietDichVu { get; set; }
+        public virtual ICollection<ChiTietDichVu> ChiTietDichVus { get; set; }
     }
 }

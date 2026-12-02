@@ -7,18 +7,18 @@ namespace DatSanBanh.Models
     {
         public DatSanCoDinh()
         {
-            DatSan = new HashSet<DatSan>();
-            ThanhToan = new HashSet<ThanhToan>();
+            DatSans = new HashSet<DatSan>();
+            ThanhToans = new HashSet<ThanhToan>();
         }
 
         public int MaDatSanCoDinh { get; set; }
         public int MaNguoiDung { get; set; }
         public int MaSan { get; set; }
-        public DateTime? NgayBatDau { get; set; }
-        public DateTime? NgayKetThuc { get; set; }
+        public DateTime?NgayBatDau { get; set; }
+        public DateTime?NgayKetThuc { get; set; }
         public string CacThuTrongTuan { get; set; } = null!;
-        public TimeSpan? GioBatDau { get; set; }
-        public TimeSpan? GioKetThuc { get; set; }
+        public TimeSpan?GioBatDau { get; set; }
+        public TimeSpan?GioKetThuc { get; set; }
         public int TongSoBuoi { get; set; }
         public int PhanTramGiam { get; set; }
         public decimal TongTien { get; set; }
@@ -28,7 +28,7 @@ namespace DatSanBanh.Models
 
         public virtual NguoiDung MaNguoiDungNavigation { get; set; } = null!;
         public virtual SanBong MaSanNavigation { get; set; } = null!;
-        public virtual ICollection<DatSan> DatSan { get; set; }
-        public virtual ICollection<ThanhToan> ThanhToan { get; set; }
+        public virtual ICollection<DatSan> DatSans { get; set; }
+        public virtual ICollection<ThanhToan> ThanhToans { get; set; }
     }
 }

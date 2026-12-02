@@ -11,9 +11,9 @@ namespace DatSanBanh.Models
         public string? SoDienThoai { get; set; }
         public int MaSan { get; set; }
         public string TenSan { get; set; } = null!;
-        public DateTime? NgayDat { get; set; }
-        public TimeSpan? GioBatDau { get; set; }
-        public TimeSpan? GioKetThuc { get; set; }
+        public DateTime NgayDat { get; set; }
+        public TimeSpan GioBatDau { get; set; }
+        public TimeSpan GioKetThuc { get; set; }
         public string TrangThaiDon { get; set; } = null!;
         public decimal TienSan { get; set; }
         public decimal TienDichVu { get; set; }

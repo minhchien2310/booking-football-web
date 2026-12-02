@@ -7,13 +7,12 @@ namespace DatSanBanh.Models
     {
         public DatSan()
         {
-            ChiTietDichVu = new HashSet<ChiTietDichVu>();
-            
+            ChiTietDichVus = new HashSet<ChiTietDichVu>();
         }
 
         public int MaDatSan { get; set; }
         public int MaNguoiDung { get; set; }
-        public int? MaSan { get; set; }
+        public int ?MaSan { get; set; }
         public int? MaDatSanCoDinh { get; set; }
         public int? MaVoucher { get; set; }
         public DateTime? NgayDat { get; set; }
@@ -27,17 +26,16 @@ namespace DatSanBanh.Models
         public DateTime? HanGiuCho { get; set; }
         public string? GhiChu { get; set; }
         public DateTime NgayTao { get; set; }
-
         public string KhungGioText => (GioBatDau.HasValue && GioKetThuc.HasValue)
-           ? $"{GioBatDau.Value:hh\\:mm} – {GioKetThuc.Value:hh\\:mm}"
-           : "";
+         ? $"{GioBatDau.Value:hh\\:mm} – {GioKetThuc.Value:hh\\:mm}"
+         : "";
 
         public virtual DatSanCoDinh? MaDatSanCoDinhNavigation { get; set; }
         public virtual NguoiDung MaNguoiDungNavigation { get; set; } = null!;
         public virtual SanBong MaSanNavigation { get; set; } = null!;
         public virtual MaGiamGia? MaVoucherNavigation { get; set; }
-        public virtual DanhGia DanhGia { get; set; } = null!;
+        public virtual DanhGia DanhGium { get; set; } = null!;
         public virtual ThanhToan? ThanhToan { get; set; }
-        public virtual ICollection<ChiTietDichVu> ChiTietDichVu { get; set; }
+        public virtual ICollection<ChiTietDichVu> ChiTietDichVus { get; set; }
     }
 }

@@ -7,7 +7,7 @@ namespace DatSanBanh.Models
     {
         public MaGiamGia()
         {
-            DatSan = new HashSet<DatSan>();
+            DatSans = new HashSet<DatSan>();
         }
 
         public int MaVoucher { get; set; }
@@ -19,6 +19,6 @@ namespace DatSanBanh.Models
         public int GioiHanLuotDung { get; set; }
         public int DaSuDung { get; set; }
 
-        public virtual ICollection<DatSan> DatSan { get; set; }
+        public virtual ICollection<DatSan> DatSans { get; set; }
     }
 }

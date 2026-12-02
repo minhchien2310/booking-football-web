@@ -10,6 +10,7 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<QuanLyDatSanBanhContext>(options =>
     options.UseSqlServer(connectionString));
 
+
 // 1. Đăng ký dịch vụ lưu cache và Session (giống Bài 6 giáo trình STU)
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(cfg =>

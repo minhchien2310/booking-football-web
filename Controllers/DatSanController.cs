@@ -13,7 +13,26 @@ namespace DatSanBanh.Controllers
         {
             var session = HttpContext.Session.GetString("NguoiDung");
             if (string.IsNullOrEmpty(session)) return null;
-            return JsonConvert.DeserializeObject<NguoiDung>(session);
+            var ndSession = JsonConvert.DeserializeObject<NguoiDung>(session);
+            if (ndSession == null) return null;
+
+            // Đọc lại từ DB để luôn lấy số điện thoại mới nhất nếu vừa cập nhật
+            return db.NguoiDungs.AsNoTracking()
+                .FirstOrDefault(x => x.MaNguoiDung == ndSession.MaNguoiDung) ?? ndSession;
+        }
+
+        private IActionResult? KiemTraCanBoSungSdt(NguoiDung nd, string? returnUrl = null)
+        {
+            if (string.IsNullOrWhiteSpace(nd.SoDienThoai))
+            {
+                TempData["ThongBaoCanSdt"] = "Vui lòng cập nhật số điện thoại trước khi đặt sân.";
+                string targetReturnUrl = !string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl)
+                    ? returnUrl
+                    : Url.Action("DatLich", "DatSan")!;
+
+                return RedirectToAction("CapNhatSoDienThoai", "TaiKhoan", new { returnUrl = targetReturnUrl });
+            }
+            return null;
         }
 
         // 1. TRANG ĐẶT LỊCH SÂN LẺ (GET)
@@ -26,6 +45,12 @@ namespace DatSanBanh.Controllers
                 TempData["Error"] = "Vui lòng đăng nhập để đặt sân!";
                 return RedirectToAction("DangNhap", "TaiKhoan");
             }
+
+            string returnUrl = maSan.HasValue
+                ? Url.Action("DatLich", "DatSan", new { maSan = maSan.Value })!
+                : Url.Action("DatLich", "DatSan")!;
+            var chanSdt = KiemTraCanBoSungSdt(nd, returnUrl);
+            if (chanSdt != null) return chanSdt;
 
             ViewBag.DanhSachSan = db.SanBongs.Where(s => s.TrangThai == "HoatDong").ToList();
             ViewBag.BangGia = db.BangGias.OrderBy(b => b.LoaiSan).ThenBy(b => b.LaCuoiTuan).ThenBy(b => b.GioBatDau).ToList();
@@ -56,6 +81,12 @@ namespace DatSanBanh.Controllers
             var nd = LayNguoiDungHienTai();
             if (nd == null)
                 return RedirectToAction("DangNhap", "TaiKhoan");
+
+            string returnUrl = model.MaSan.HasValue
+                ? Url.Action("DatLich", "DatSan", new { maSan = model.MaSan.Value })!
+                : Url.Action("DatLich", "DatSan")!;
+            var chanSdt = KiemTraCanBoSungSdt(nd, returnUrl);
+            if (chanSdt != null) return chanSdt;
 
             ViewBag.DanhSachSan = db.SanBongs.Where(s => s.TrangThai == "HoatDong").ToList();
             ViewBag.BangGia = db.BangGias.OrderBy(b => b.LoaiSan).ThenBy(b => b.LaCuoiTuan).ThenBy(b => b.GioBatDau).ToList();
@@ -181,3 +212,5 @@ namespace DatSanBanh.Controllers
         }
     }
 }
+
+

@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Xác nhận mã OTP";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header text-white py-3 px-4" style="background: linear-gradient(135deg, #102a1d 0%, #195e3a 100%);">
+                    <span class="badge bg-success mb-1">SÂN BÓNG HOÀNG CHIẾN</span>
+                    <h4 class="mb-0 fw-bold">XÁC NHẬN MÃ OTP</h4>
+                    <small class="text-white-50">Nhập mã 6 số để tiếp tục đặt lại mật khẩu</small>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    @if (TempData["OtpDemo"] != null)
+                    {
+                        <div class="alert alert-info py-2 px-3 small rounded-3 mb-3" role="alert">
+                            @TempData["OtpDemo"]
+                        </div>
+                    }
+
+                    <form asp-action="XacNhanOtp" asp-controller="TaiKhoan" method="post">
+                        <div class="mb-3">
+                            <input name="Email" type="email" value="@ViewBag.Email"
+                                   class="form-control py-2 rounded-3" placeholder="Email *" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <input name="MaOtp" type="text" inputmode="numeric" maxlength="6"
+                                   class="form-control py-2 rounded-3" placeholder="Nhập mã OTP 6 số *" required />
+                        </div>
+
+                        @if (ViewBag.Loi != null)
+                        {
+                            <div class="mb-3">
+                                <span class="fw-bold text-danger small">@ViewBag.Loi</span>
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
+                            Xác nhận OTP
+                        </button>
+                    </form>
+
+                    <div class="text-center small mt-3">
+                        <a asp-action="QuenMatKhau" asp-controller="TaiKhoan" class="text-muted text-decoration-none">
+                            Gửi lại mã OTP khác
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

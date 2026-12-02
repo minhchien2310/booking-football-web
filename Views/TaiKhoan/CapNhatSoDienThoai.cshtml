@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Bổ sung số điện thoại";
+}
+
+<style>
+    .form-dang-nhap .form-control {
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        color: #212529;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .form-dang-nhap .form-control:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+        }
+</style>
+
+<div class="container py-5 form-dang-nhap">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header text-white py-3 px-4" style="background: linear-gradient(135deg, #102a1d 0%, #195e3a 100%);">
+                    <span class="badge bg-success mb-1">SÂN BÓNG HOÀNG CHIẾN</span>
+                    <h4 class="mb-0 fw-bold">MỘT BƯỚC NỮA THÔI</h4>
+                    <small class="text-white-50">Nhập số điện thoại để cụm sân liên hệ khi bạn đặt sân</small>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <form asp-action="CapNhatSoDienThoai" asp-controller="TaiKhoan" method="post">
+                        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+                        @if (TempData["ThongBaoCanSdt"] != null)
+                        {
+                            <div class="alert alert-warning py-2 px-3 small rounded-3 mb-3" role="alert">
+                                @TempData["ThongBaoCanSdt"]
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <input name="SoDienThoai" type="tel" inputmode="numeric" maxlength="10"
+                                   class="form-control" placeholder="Số điện thoại (VD: 0901234567) *" required />
+                        </div>
+
+                        @if (ViewBag.Loi != null)
+                        {
+                            <div class="mb-3">
+                                <span class="fw-bold text-danger small">@ViewBag.Loi</span>
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
+                            Lưu và tiếp tục
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -343,20 +343,23 @@ namespace DatSanBanh.Models
                     .HasFilter("([SoDienThoai] IS NOT NULL)");
 
                 entity.Property(e => e.Email)
-                    .HasMaxLength(100)
-                    .IsUnicode(false);
+                       .HasMaxLength(100)
+                       .IsUnicode(false)
+                      .IsRequired(false);
 
                 entity.Property(e => e.HoTen).HasMaxLength(100);
 
                 entity.Property(e => e.MatKhau)
                     .HasMaxLength(255)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .IsRequired(false);
 
                 entity.Property(e => e.NgayTao).HasDefaultValueSql("(getdate())");
 
                 entity.Property(e => e.SoDienThoai)
                     .HasMaxLength(15)
-                    .IsUnicode(false);
+                    .IsUnicode(false)
+                    .IsRequired(false);
 
                 entity.Property(e => e.TrangThaiHoatDong)
                     .IsRequired()

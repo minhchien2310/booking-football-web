@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Quên mật khẩu";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header text-white py-3 px-4" style="background: linear-gradient(135deg, #102a1d 0%, #195e3a 100%);">
+                    <span class="badge bg-success mb-1">SÂN BÓNG HOÀNG CHIẾN</span>
+                    <h4 class="mb-0 fw-bold">QUÊN MẬT KHẨU</h4>
+                    <small class="text-white-50">Nhập email tài khoản để nhận mã OTP khôi phục</small>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <form asp-action="QuenMatKhau" asp-controller="TaiKhoan" method="post">
+                        <div class="mb-3">
+                            <input name="Email" type="email" class="form-control py-2 rounded-3"
+                                   placeholder="Nhập email đã đăng ký *" required />
+                        </div>
+
+                        @if (ViewBag.Loi != null)
+                        {
+                            <div class="mb-3">
+                                <span class="fw-bold text-danger small">@ViewBag.Loi</span>
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
+                            Gửi mã OTP
+                        </button>
+                    </form>
+
+                    <div class="text-center small mt-3">
+                        <a asp-action="DangNhap" asp-controller="TaiKhoan" class="text-success fw-bold text-decoration-none">
+                            Quay lại đăng nhập
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

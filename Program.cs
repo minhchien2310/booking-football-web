@@ -1,4 +1,5 @@
 using DatSanBanh.Models;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,20 +19,38 @@ builder.Services.AddSession(cfg =>
     cfg.Cookie.Name = "QuanLyDatSanBanh";
     cfg.IdleTimeout = new TimeSpan(0, 60, 0); // Tồn tại 60 phút
 });
-
+builder.Services.AddAuthentication()
+    .AddCookie("External", o => o.ExpireTimeSpan = TimeSpan.FromMinutes(10))
+    .AddGoogle("Google", o =>
+    {
+        o.SignInScheme = "External";
+        o.ClientId = builder.Configuration["Authentication:Google:ClientId"]!;
+        o.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"]!;
+        o.AccessDeniedPath = "/TaiKhoan/DangNhap";
+        o.ClaimActions.MapJsonKey("email_verified", "email_verified");
+    })
+    .AddFacebook("Facebook", o =>
+    {
+        o.SignInScheme = "External";
+        o.AppId = builder.Configuration["Authentication:Facebook:AppId"]!;
+        o.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"]!;
+        o.AccessDeniedPath = "/TaiKhoan/DangNhap";
+        o.Scope.Add("email");
+        o.Fields.Add("email");
+    });
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
 }
-
+app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
 // 2. Kích hoạt Session (bắt buộc đặt trước MapControllerRoute)
 app.UseSession();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

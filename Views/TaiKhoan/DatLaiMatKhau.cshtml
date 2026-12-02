@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Đặt lại mật khẩu";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header text-white py-3 px-4" style="background: linear-gradient(135deg, #102a1d 0%, #195e3a 100%);">
+                    <span class="badge bg-success mb-1">SÂN BÓNG HOÀNG CHIẾN</span>
+                    <h4 class="mb-0 fw-bold">ĐẶT LẠI MẬT KHẨU</h4>
+                    <small class="text-white-50">Nhập mật khẩu mới cho tài khoản của bạn</small>
+                </div>
+
+                <div class="card-body p-4 bg-white">
+                    <form asp-action="DatLaiMatKhau" asp-controller="TaiKhoan" method="post">
+                        <div class="mb-3">
+                            <input name="MatKhauMoi" type="password" class="form-control py-2 rounded-3"
+                                   placeholder="Mật khẩu mới (tối thiểu 6 ký tự) *" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <input name="XacNhanMatKhau" type="password" class="form-control py-2 rounded-3"
+                                   placeholder="Nhập lại mật khẩu mới *" required />
+                        </div>
+
+                        @if (ViewBag.Loi != null)
+                        {
+                            <div class="mb-3">
+                                <span class="fw-bold text-danger small">@ViewBag.Loi</span>
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
+                            Lưu mật khẩu mới
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

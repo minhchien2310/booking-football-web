@@ -1,10 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "6Fdnj7MBg1k=",
+  "dgSpecHash": "EZULw8tk4Ak=",
   "success": true,
   "projectFilePath": "D:\\thực tập chuyên ngành\\booking-football-web\\DatSanBanh.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\MINH CHIEN\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
+    "C:\\Users\\MINH CHIEN\\.nuget\\packages\\microsoft.aspnetcore.authentication.facebook\\6.0.0\\microsoft.aspnetcore.authentication.facebook.6.0.0.nupkg.sha512",
+    "C:\\Users\\MINH CHIEN\\.nuget\\packages\\microsoft.aspnetcore.authentication.google\\6.0.0\\microsoft.aspnetcore.authentication.google.6.0.0.nupkg.sha512",
     "C:\\Users\\MINH CHIEN\\.nuget\\packages\\microsoft.csharp\\4.5.0\\microsoft.csharp.4.5.0.nupkg.sha512",
     "C:\\Users\\MINH CHIEN\\.nuget\\packages\\microsoft.data.sqlclient\\2.1.4\\microsoft.data.sqlclient.2.1.4.nupkg.sha512",
     "C:\\Users\\MINH CHIEN\\.nuget\\packages\\microsoft.data.sqlclient.sni.runtime\\2.1.1\\microsoft.data.sqlclient.sni.runtime.2.1.1.nupkg.sha512",

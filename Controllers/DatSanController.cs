@@ -28,7 +28,7 @@ namespace DatSanBanh.Controllers
             }
 
             ViewBag.DanhSachSan = db.SanBongs.Where(s => s.TrangThai == "HoatDong").ToList();
-            ViewBag.BangGia = db.BangGia.OrderBy(b => b.LoaiSan).ThenBy(b => b.LaCuoiTuan).ThenBy(b => b.GioBatDau).ToList();
+            ViewBag.BangGia = db.BangGias.OrderBy(b => b.LoaiSan).ThenBy(b => b.LaCuoiTuan).ThenBy(b => b.GioBatDau).ToList();
 
             // Sân đóng cửa lúc 22:00 -> giờ bắt đầu muộn nhất là 21:00
             int gioMacDinh = DateTime.Now.Hour + 1;
@@ -58,7 +58,7 @@ namespace DatSanBanh.Controllers
                 return RedirectToAction("DangNhap", "TaiKhoan");
 
             ViewBag.DanhSachSan = db.SanBongs.Where(s => s.TrangThai == "HoatDong").ToList();
-            ViewBag.BangGia = db.BangGia.OrderBy(b => b.LoaiSan).ThenBy(b => b.LaCuoiTuan).ThenBy(b => b.GioBatDau).ToList();
+            ViewBag.BangGia = db.BangGias.OrderBy(b => b.LoaiSan).ThenBy(b => b.LaCuoiTuan).ThenBy(b => b.GioBatDau).ToList();
 
             if (!model.MaSan.HasValue || !model.NgayDat.HasValue || !model.GioBatDau.HasValue || !model.GioKetThuc.HasValue)
             {
@@ -116,7 +116,7 @@ namespace DatSanBanh.Controllers
             bool laCuoiTuan = model.NgayDat.Value.DayOfWeek == DayOfWeek.Saturday ||
                               model.NgayDat.Value.DayOfWeek == DayOfWeek.Sunday;
 
-            var dsGiaSan = db.BangGia
+            var dsGiaSan = db.BangGias
                 .Where(g => g.LoaiSan == san.LoaiSan && g.LaCuoiTuan == laCuoiTuan)
                 .ToList();
 

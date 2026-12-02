@@ -11,6 +11,6 @@ namespace DatSanBanh.Models
         public DateTime? TuNgay { get; set; }
         public DateTime? DenNgay { get; set; }
         public bool? HienThi { get; set; }
-        public DateTime NgayTao { get; set; }
+        public DateTime? NgayTao { get; set; }
     }
 }

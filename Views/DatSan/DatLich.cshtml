@@ -95,7 +95,7 @@
                                 <tr>
                                     <td class="fw-semibold">Sân @g.LoaiSan</td>
                                     <td>@(g.LaCuoiTuan ? "T7 - CN" : "T2 - T6")</td>
-                                    <td>@g.GioBatDau.ToString(@"hh\:mm") - @g.GioKetThuc.ToString(@"hh\:mm")</td>
+                                     <td>@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", g.GioBatDau, g.GioKetThuc)</td>
                                     <td class="text-end fw-bold text-success">@g.GiaMoiGio.ToString("N0")đ</td>
                                 </tr>
                             }

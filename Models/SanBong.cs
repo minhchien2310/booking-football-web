@@ -8,10 +8,10 @@ namespace DatSanBanh.Models
         public SanBong()
         {
             DanhGia = new HashSet<DanhGia>();
-            DatSanCoDinhs = new HashSet<DatSanCoDinh>();
-            DatSans = new HashSet<DatSan>();
-            MaSanChas = new HashSet<SanBong>();
-            MaSanCons = new HashSet<SanBong>();
+            DatSan = new HashSet<DatSan>();
+            DatSanCoDinh = new HashSet<DatSanCoDinh>();
+            MaSanCha = new HashSet<SanBong>();
+            MaSanCon = new HashSet<SanBong>();
         }
 
         public int MaSan { get; set; }
@@ -23,10 +23,10 @@ namespace DatSanBanh.Models
         public string TrangThai { get; set; } = null!;
 
         public virtual ICollection<DanhGia> DanhGia { get; set; }
-        public virtual ICollection<DatSanCoDinh> DatSanCoDinhs { get; set; }
-        public virtual ICollection<DatSan> DatSans { get; set; }
+        public virtual ICollection<DatSan> DatSan { get; set; }
+        public virtual ICollection<DatSanCoDinh> DatSanCoDinh { get; set; }
 
-        public virtual ICollection<SanBong> MaSanChas { get; set; }
-        public virtual ICollection<SanBong> MaSanCons { get; set; }
+        public virtual ICollection<SanBong> MaSanCha { get; set; }
+        public virtual ICollection<SanBong> MaSanCon { get; set; }
     }
 }

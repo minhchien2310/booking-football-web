@@ -7,6 +7,15 @@ namespace DatSanBanh.Models
 {
     public partial class NguoiDung
     {
+        public NguoiDung()
+        {
+            DangNhapMangXaHoi = new HashSet<DangNhapMangXaHoi>();
+            DanhGia = new HashSet<DanhGia>();
+            DatSan = new HashSet<DatSan>();
+            DatSanCoDinh = new HashSet<DatSanCoDinh>();
+            KhoiPhucMatKhau = new HashSet<KhoiPhucMatKhau>();
+        }
+
         public int MaNguoiDung { get; set; }
 
         [DisplayName("Họ và tên")]
@@ -31,10 +40,10 @@ namespace DatSanBanh.Models
         public string VaiTro { get; set; } = "KhachHang";
         public bool TrangThaiHoatDong { get; set; } = true;
         public DateTime NgayTao { get; set; } = DateTime.Now;
-
-        public virtual ICollection<DanhGia>? DanhGia { get; set; }
-        public virtual ICollection<DatSanCoDinh>? DatSanCoDinhs { get; set; }
-        public virtual ICollection<DatSan>? DatSans { get; set; }
-        public virtual ICollection<KhoiPhucMatKhau>? KhoiPhucMatKhaus { get; set; }
+        public virtual ICollection<DangNhapMangXaHoi> DangNhapMangXaHoi { get; set; }
+        public virtual ICollection<DanhGia> DanhGia { get; set; }
+        public virtual ICollection<DatSan> DatSan { get; set; }
+        public virtual ICollection<DatSanCoDinh> DatSanCoDinh { get; set; }
+        public virtual ICollection<KhoiPhucMatKhau> KhoiPhucMatKhau { get; set; }
     }
 }

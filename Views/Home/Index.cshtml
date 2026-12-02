@@ -150,7 +150,9 @@
                                         <span class="badge bg-light text-dark border">Thứ 2 – Thứ 6</span>
                                     }
                                 </td>
-                                <td>@bg.GioBatDau.ToString(@"hh\:mm") – @bg.GioKetThuc.ToString(@"hh\:mm")</td>
+                                
+                                
+                                    <td>@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", bg.GioBatDau, bg.GioKetThuc)</td>
                                 <td class="text-end pe-3 fw-bold text-success">@bg.GiaMoiGio.ToString("N0") đ</td>
                             </tr>
                         }

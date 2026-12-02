@@ -16,71 +16,127 @@ namespace DatSanBanh.Models
         {
         }
 
-        public virtual DbSet<BangGia> BangGia { get; set; } = null!;
+        public virtual DbSet<BangGia> BangGias { get; set; } = null!;
+        public virtual DbSet<CauHinhHoatDong> CauHinhHoatDongs { get; set; } = null!;
         public virtual DbSet<ChiTietDichVu> ChiTietDichVus { get; set; } = null!;
-        public virtual DbSet<DanhGia> DanhGia { get; set; } = null!;
+        public virtual DbSet<DangNhapMangXaHoi> DangNhapMangXaHois { get; set; } = null!;
+        public virtual DbSet<DanhGia> DanhGias { get; set; } = null!;
         public virtual DbSet<DatSan> DatSans { get; set; } = null!;
         public virtual DbSet<DatSanCoDinh> DatSanCoDinhs { get; set; } = null!;
         public virtual DbSet<DichVu> DichVus { get; set; } = null!;
         public virtual DbSet<KhoiPhucMatKhau> KhoiPhucMatKhaus { get; set; } = null!;
-        public virtual DbSet<MaGiamGia> MaGiamGia { get; set; } = null!;
+        public virtual DbSet<MaGiamGia> MaGiamGias { get; set; } = null!;
         public virtual DbSet<NguoiDung> NguoiDungs { get; set; } = null!;
         public virtual DbSet<SanBong> SanBongs { get; set; } = null!;
         public virtual DbSet<ThanhToan> ThanhToans { get; set; } = null!;
         public virtual DbSet<ThongBao> ThongBaos { get; set; } = null!;
+        public virtual DbSet<VwCongNoDatSan> VwCongNoDatSans { get; set; } = null!;
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
-                var config = new ConfigurationBuilder()
-                    .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
-                    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-                    .AddEnvironmentVariables()
-                    .Build();
-
-                optionsBuilder.UseSqlServer(config.GetConnectionString("DefaultConnection"));
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
+                optionsBuilder.UseSqlServer("Server=localhost;Database=QuanLyDatSanBanh;Trusted_Connection=True;TrustServerCertificate=True;");
             }
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<BangGia>(entity =>
+
             {
+                entity.ToTable("BangGia");
                 entity.HasKey(e => e.MaBangGia)
-                    .HasName("PK__BangGia__5DAC5A685D488A2A");
+                    .HasName("PK__BangGia__5DAC5A68214A3321");
 
                 entity.Property(e => e.GiaMoiGio).HasColumnType("decimal(12, 0)");
             });
 
+            modelBuilder.Entity<CauHinhHoatDong>(entity =>
+            {
+                entity.ToTable("CauHinhHoatDong");
+                entity.HasKey(e => e.MaCauHinh)
+                    .HasName("PK__CauHinhH__F0685B7D8A98B93B");
+
+                entity.Property(e => e.MaCauHinh).ValueGeneratedNever();
+
+                entity.Property(e => e.BuocPhut).HasDefaultValueSql("((15))");
+
+                entity.Property(e => e.GioDongCua).HasDefaultValueSql("('23:59:59.9999999')");
+
+                entity.Property(e => e.GioMoCua).HasDefaultValueSql("('06:00')");
+
+                entity.Property(e => e.ThoiLuongToiThieuPhut).HasDefaultValueSql("((60))");
+            });
+
             modelBuilder.Entity<ChiTietDichVu>(entity =>
             {
-                entity.HasKey(e => new { e.MaDatSan, e.MaDichVu })
-                    .HasName("PK__ChiTietD__9873AF3B885264DF");
-
                 entity.ToTable("ChiTietDichVu");
+                entity.HasKey(e => new { e.MaDatSan, e.MaDichVu })
+                    .HasName("PK__ChiTietD__9873AF3B316F6102");
 
                 entity.Property(e => e.DonGiaLucDat).HasColumnType("decimal(12, 0)");
 
                 entity.HasOne(d => d.MaDatSanNavigation)
-                    .WithMany(p => p.ChiTietDichVus)
+                    .WithMany(p => p.ChiTietDichVu)
                     .HasForeignKey(d => d.MaDatSan)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__ChiTietDi__MaDat__72C60C4A");
+                    .HasConstraintName("FK__ChiTietDi__MaDat__0A9D95DB");
 
                 entity.HasOne(d => d.MaDichVuNavigation)
-                    .WithMany(p => p.ChiTietDichVus)
+                    .WithMany(p => p.ChiTietDichVu)
                     .HasForeignKey(d => d.MaDichVu)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__ChiTietDi__MaDic__73BA3083");
+                    .HasConstraintName("FK__ChiTietDi__MaDic__0B91BA14");
+            });
+
+            modelBuilder.Entity<DangNhapMangXaHoi>(entity =>
+            {
+                entity.ToTable("DangNhapMangXaHoi");
+                entity.HasKey(e => e.MaDangNhapXh)
+                    .HasName("PK__DangNhap__F7A7956A1EFA40DB");
+
+                entity.HasIndex(e => new { e.MaNguoiDung, e.NhaCungCap }, "UQ_XH_NguoiDung_NhaCungCap")
+                    .IsUnique();
+
+                entity.HasIndex(e => new { e.NhaCungCap, e.MaDinhDanh }, "UQ_XH_NhaCungCap_MaDinhDanh")
+                    .IsUnique();
+
+                entity.Property(e => e.MaDangNhapXh).HasColumnName("MaDangNhapXH");
+
+                entity.Property(e => e.AnhDaiDien)
+                    .HasMaxLength(500)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Email)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.MaDinhDanh)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.NgayTao).HasDefaultValueSql("(getdate())");
+
+                entity.Property(e => e.NhaCungCap)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
+
+                entity.HasOne(d => d.MaNguoiDungNavigation)
+                    .WithMany(p => p.DangNhapMangXaHoi)
+                    .HasForeignKey(d => d.MaNguoiDung)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__DangNhapM__MaNgu__52593CB8");
             });
 
             modelBuilder.Entity<DanhGia>(entity =>
             {
+                entity.ToTable("DanhGia");
                 entity.HasKey(e => e.MaDanhGia)
-                    .HasName("PK__DanhGia__AA9515BFD09B7740");
+                    .HasName("PK__DanhGia__AA9515BF93A557FD");
 
-                entity.HasIndex(e => e.MaDatSan, "UQ__DanhGia__747DC2D2282281B6")
+                entity.HasIndex(e => e.MaDatSan, "UQ__DanhGia__747DC2D247776584")
                     .IsUnique();
 
                 entity.Property(e => e.BinhLuan).HasMaxLength(500);
@@ -91,27 +147,26 @@ namespace DatSanBanh.Models
                     .WithOne(p => p.DanhGia)
                     .HasForeignKey<DanhGia>(d => d.MaDatSan)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__DanhGia__MaDatSa__01142BA1");
+                    .HasConstraintName("FK__DanhGia__MaDatSa__19DFD96B");
 
                 entity.HasOne(d => d.MaNguoiDungNavigation)
                     .WithMany(p => p.DanhGia)
                     .HasForeignKey(d => d.MaNguoiDung)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__DanhGia__MaNguoi__02084FDA");
+                    .HasConstraintName("FK__DanhGia__MaNguoi__1AD3FDA4");
 
                 entity.HasOne(d => d.MaSanNavigation)
                     .WithMany(p => p.DanhGia)
                     .HasForeignKey(d => d.MaSan)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__DanhGia__MaSan__02FC7413");
+                    .HasConstraintName("FK__DanhGia__MaSan__1BC821DD");
             });
 
             modelBuilder.Entity<DatSan>(entity =>
             {
-                entity.HasKey(e => e.MaDatSan)
-                    .HasName("PK__DatSan__747DC2D37BF5E0D3");
-
                 entity.ToTable("DatSan");
+                entity.HasKey(e => e.MaDatSan)
+                    .HasName("PK__DatSan__747DC2D3C67A00A7");
 
                 entity.HasIndex(e => new { e.MaSan, e.NgayDat, e.TrangThai }, "IX_DatSan_San_Ngay");
 
@@ -135,34 +190,33 @@ namespace DatSanBanh.Models
                     .HasDefaultValueSql("('ChoThanhToan')");
 
                 entity.HasOne(d => d.MaDatSanCoDinhNavigation)
-                    .WithMany(p => p.DatSans)
+                    .WithMany(p => p.DatSan)
                     .HasForeignKey(d => d.MaDatSanCoDinh)
-                    .HasConstraintName("FK__DatSan__MaDatSan__6477ECF3");
+                    .HasConstraintName("FK__DatSan__MaDatSan__7C4F7684");
 
                 entity.HasOne(d => d.MaNguoiDungNavigation)
-                    .WithMany(p => p.DatSans)
+                    .WithMany(p => p.DatSan)
                     .HasForeignKey(d => d.MaNguoiDung)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__DatSan__MaNguoiD__628FA481");
+                    .HasConstraintName("FK__DatSan__MaNguoiD__7A672E12");
 
                 entity.HasOne(d => d.MaSanNavigation)
-                    .WithMany(p => p.DatSans)
+                    .WithMany(p => p.DatSan)
                     .HasForeignKey(d => d.MaSan)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__DatSan__MaSan__6383C8BA");
+                    .HasConstraintName("FK__DatSan__MaSan__7B5B524B");
 
                 entity.HasOne(d => d.MaVoucherNavigation)
-                    .WithMany(p => p.DatSans)
+                    .WithMany(p => p.DatSan)
                     .HasForeignKey(d => d.MaVoucher)
-                    .HasConstraintName("FK__DatSan__MaVouche__656C112C");
+                    .HasConstraintName("FK__DatSan__MaVouche__7D439ABD");
             });
 
             modelBuilder.Entity<DatSanCoDinh>(entity =>
             {
-                entity.HasKey(e => e.MaDatSanCoDinh)
-                    .HasName("PK__DatSanCo__056C329B75B9193B");
-
                 entity.ToTable("DatSanCoDinh");
+                entity.HasKey(e => e.MaDatSanCoDinh)
+                    .HasName("PK__DatSanCo__056C329B4331FE4A");
 
                 entity.Property(e => e.CacThuTrongTuan)
                     .HasMaxLength(20)
@@ -184,24 +238,23 @@ namespace DatSanBanh.Models
                     .HasDefaultValueSql("('DangHoatDong')");
 
                 entity.HasOne(d => d.MaNguoiDungNavigation)
-                    .WithMany(p => p.DatSanCoDinhs)
+                    .WithMany(p => p.DatSanCoDinh)
                     .HasForeignKey(d => d.MaNguoiDung)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__DatSanCoD__MaNgu__59FA5E80");
+                    .HasConstraintName("FK__DatSanCoD__MaNgu__71D1E811");
 
                 entity.HasOne(d => d.MaSanNavigation)
-                    .WithMany(p => p.DatSanCoDinhs)
+                    .WithMany(p => p.DatSanCoDinh)
                     .HasForeignKey(d => d.MaSan)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__DatSanCoD__MaSan__5AEE82B9");
+                    .HasConstraintName("FK__DatSanCoD__MaSan__72C60C4A");
             });
 
             modelBuilder.Entity<DichVu>(entity =>
             {
-                entity.HasKey(e => e.MaDichVu)
-                    .HasName("PK__DichVu__C0E6DE8FCEB8D104");
-
                 entity.ToTable("DichVu");
+                entity.HasKey(e => e.MaDichVu)
+                    .HasName("PK__DichVu__C0E6DE8FA271FFD9");
 
                 entity.Property(e => e.DangKinhDoanh)
                     .IsRequired()
@@ -217,9 +270,7 @@ namespace DatSanBanh.Models
             modelBuilder.Entity<KhoiPhucMatKhau>(entity =>
             {
                 entity.HasKey(e => e.MaKhoiPhuc)
-                    .HasName("PK__KhoiPhuc__6BA08216493B2CAF");
-
-                entity.ToTable("KhoiPhucMatKhau");
+                    .HasName("PK__KhoiPhuc__6BA08216CA523E5B");
 
                 entity.Property(e => e.MaOtp)
                     .HasMaxLength(10)
@@ -229,18 +280,19 @@ namespace DatSanBanh.Models
                 entity.Property(e => e.NgayTao).HasDefaultValueSql("(getdate())");
 
                 entity.HasOne(d => d.MaNguoiDungNavigation)
-                    .WithMany(p => p.KhoiPhucMatKhaus)
+                    .WithMany(p => p.KhoiPhucMatKhau)
                     .HasForeignKey(d => d.MaNguoiDung)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__KhoiPhucM__MaNgu__3F466844");
+                    .HasConstraintName("FK__KhoiPhucM__MaNgu__571DF1D5");
             });
 
             modelBuilder.Entity<MaGiamGia>(entity =>
             {
+                entity.ToTable("MaGiamGia");
                 entity.HasKey(e => e.MaVoucher)
-                    .HasName("PK__MaGiamGi__0AAC5B1182251ADA");
+                    .HasName("PK__MaGiamGi__0AAC5B11E468BBD1");
 
-                entity.HasIndex(e => e.MaCode, "UQ__MaGiamGi__152C7C5C3DE32891")
+                entity.HasIndex(e => e.MaCode, "UQ__MaGiamGi__152C7C5C299BB041")
                     .IsUnique();
 
                 entity.Property(e => e.GiamToiDa).HasColumnType("decimal(12, 0)");
@@ -254,16 +306,17 @@ namespace DatSanBanh.Models
 
             modelBuilder.Entity<NguoiDung>(entity =>
             {
-                entity.HasKey(e => e.MaNguoiDung)
-                    .HasName("PK__NguoiDun__C539D762C5DA108F");
-
                 entity.ToTable("NguoiDung");
+                entity.HasKey(e => e.MaNguoiDung)
+                    .HasName("PK__NguoiDun__C539D76269C09376");
 
-                entity.HasIndex(e => e.SoDienThoai, "UQ__NguoiDun__0389B7BD04A21068")
-                    .IsUnique();
+                entity.HasIndex(e => e.Email, "UX_NguoiDung_Email")
+                    .IsUnique()
+                    .HasFilter("([Email] IS NOT NULL)");
 
-                entity.HasIndex(e => e.Email, "UQ__NguoiDun__A9D105340BCCB462")
-                    .IsUnique();
+                entity.HasIndex(e => e.SoDienThoai, "UX_NguoiDung_SoDienThoai")
+                    .IsUnique()
+                    .HasFilter("([SoDienThoai] IS NOT NULL)");
 
                 entity.Property(e => e.Email)
                     .HasMaxLength(100)
@@ -293,10 +346,9 @@ namespace DatSanBanh.Models
 
             modelBuilder.Entity<SanBong>(entity =>
             {
-                entity.HasKey(e => e.MaSan)
-                    .HasName("PK__SanBong__3188C826A8F5FFD9");
-
                 entity.ToTable("SanBong");
+                entity.HasKey(e => e.MaSan)
+                    .HasName("PK__SanBong__3188C8263C048B8E");
 
                 entity.Property(e => e.HinhAnh)
                     .HasMaxLength(255)
@@ -311,28 +363,28 @@ namespace DatSanBanh.Models
                     .IsUnicode(false)
                     .HasDefaultValueSql("('HoatDong')");
 
-                entity.HasMany(d => d.MaSanChas)
-                    .WithMany(p => p.MaSanCons)
+                entity.HasMany(d => d.MaSanCha)
+                    .WithMany(p => p.MaSanCon)
                     .UsingEntity<Dictionary<string, object>>(
                         "CauHinhGopSan",
-                        l => l.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCha").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__49C3F6B7"),
-                        r => r.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCon").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__4AB81AF0"),
+                        l => l.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCha").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__619B8048"),
+                        r => r.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCon").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__628FA481"),
                         j =>
                         {
-                            j.HasKey("MaSanCha", "MaSanCon").HasName("PK__CauHinhG__A0B9F025A88458AB");
+                            j.HasKey("MaSanCha", "MaSanCon").HasName("PK__CauHinhG__A0B9F0252BF157A9");
 
                             j.ToTable("CauHinhGopSan");
                         });
 
-                entity.HasMany(d => d.MaSanCons)
-                    .WithMany(p => p.MaSanChas)
+                entity.HasMany(d => d.MaSanCon)
+                    .WithMany(p => p.MaSanCha)
                     .UsingEntity<Dictionary<string, object>>(
                         "CauHinhGopSan",
-                        l => l.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCon").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__4AB81AF0"),
-                        r => r.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCha").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__49C3F6B7"),
+                        l => l.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCon").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__628FA481"),
+                        r => r.HasOne<SanBong>().WithMany().HasForeignKey("MaSanCha").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK__CauHinhGo__MaSan__619B8048"),
                         j =>
                         {
-                            j.HasKey("MaSanCha", "MaSanCon").HasName("PK__CauHinhG__A0B9F025A88458AB");
+                            j.HasKey("MaSanCha", "MaSanCon").HasName("PK__CauHinhG__A0B9F0252BF157A9");
 
                             j.ToTable("CauHinhGopSan");
                         });
@@ -340,10 +392,21 @@ namespace DatSanBanh.Models
 
             modelBuilder.Entity<ThanhToan>(entity =>
             {
-                entity.HasKey(e => e.MaThanhToan)
-                    .HasName("PK__ThanhToa__D4B258441274F87C");
-
                 entity.ToTable("ThanhToan");
+                entity.HasKey(e => e.MaThanhToan)
+                    .HasName("PK__ThanhToa__D4B25844C5F25942");
+
+                entity.HasIndex(e => new { e.MaDatSan, e.TrangThai }, "IX_ThanhToan_DatSan");
+
+                entity.HasIndex(e => new { e.MaDatSanCoDinh, e.TrangThai }, "IX_ThanhToan_DatSanCoDinh");
+
+                entity.HasIndex(e => e.MaGiaoDich, "UX_ThanhToan_MaGiaoDich")
+                    .IsUnique()
+                    .HasFilter("([MaGiaoDich] IS NOT NULL AND [TrangThai]<>'ThatBai')");
+
+                entity.HasIndex(e => e.MaDatSan, "UX_ThanhToan_MotQRDangCho")
+                    .IsUnique()
+                    .HasFilter("([TrangThai]='ChoXuLy' AND [PhuongThuc]='VietQR' AND [LoaiThanhToan]<>'TienCoc')");
 
                 entity.Property(e => e.LoaiThanhToan)
                     .HasMaxLength(30)
@@ -367,22 +430,22 @@ namespace DatSanBanh.Models
                     .HasDefaultValueSql("('ThanhCong')");
 
                 entity.HasOne(d => d.MaDatSanNavigation)
-                    .WithMany(p => p.ThanhToans)
-                    .HasForeignKey(d => d.MaDatSan)
-                    .HasConstraintName("FK__ThanhToan__MaDat__778AC167");
+                    .WithOne(p => p.ThanhToan)
+                    .HasForeignKey<ThanhToan>(d => d.MaDatSan)
+                    .HasConstraintName("FK__ThanhToan__MaDat__0F624AF8");
 
                 entity.HasOne(d => d.MaDatSanCoDinhNavigation)
-                    .WithMany(p => p.ThanhToans)
+                    .WithMany(p => p.ThanhToan)
                     .HasForeignKey(d => d.MaDatSanCoDinh)
-                    .HasConstraintName("FK__ThanhToan__MaDat__787EE5A0");
+                    .HasConstraintName("FK__ThanhToan__MaDat__10566F31");
             });
 
             modelBuilder.Entity<ThongBao>(entity =>
             {
-                entity.HasKey(e => e.MaThongBao)
-                    .HasName("PK__ThongBao__04DEB54EA3419FE4");
 
                 entity.ToTable("ThongBao");
+                entity.HasKey(e => e.MaThongBao)
+                    .HasName("PK__ThongBao__04DEB54E3014AFF3");
 
                 entity.Property(e => e.DenNgay).HasColumnType("date");
 
@@ -397,6 +460,43 @@ namespace DatSanBanh.Models
                 entity.Property(e => e.TieuDe).HasMaxLength(150);
 
                 entity.Property(e => e.TuNgay).HasColumnType("date");
+            });
+
+            modelBuilder.Entity<VwCongNoDatSan>(entity =>
+            {
+                entity.HasNoKey();
+
+                entity.ToView("vw_CongNoDatSan");
+
+                entity.Property(e => e.CanThu).HasColumnType("decimal(38, 0)");
+
+                entity.Property(e => e.ConThieu).HasColumnType("decimal(38, 0)");
+
+                entity.Property(e => e.DaThu).HasColumnType("decimal(38, 0)");
+
+                entity.Property(e => e.DangChoQr)
+                    .HasColumnType("decimal(38, 0)")
+                    .HasColumnName("DangChoQR");
+
+                entity.Property(e => e.HoTen).HasMaxLength(100);
+
+                entity.Property(e => e.NgayDat).HasColumnType("date");
+
+                entity.Property(e => e.SoDienThoai)
+                    .HasMaxLength(15)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.TenSan).HasMaxLength(100);
+
+                entity.Property(e => e.TienDichVu).HasColumnType("decimal(38, 0)");
+
+                entity.Property(e => e.TienSan).HasColumnType("decimal(12, 0)");
+
+                entity.Property(e => e.TinhTrangThanhToan).HasMaxLength(20);
+
+                entity.Property(e => e.TrangThaiDon)
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
             });
 
             OnModelCreatingPartial(modelBuilder);

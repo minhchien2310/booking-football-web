@@ -20,7 +20,7 @@ namespace DatSanBanh.Controllers
                 .Where(s => s.TrangThai == "HoatDong")
                 .ToList();
 
-            ViewBag.BangGia = db.BangGia
+            ViewBag.BangGia = db.BangGias
                 .OrderBy(b => b.LoaiSan)
                 .ThenBy(b => b.LaCuoiTuan)
                 .ThenBy(b => b.GioBatDau)

@@ -1,0 +1,175 @@
+﻿@model DatSanBanh.Models.DatSanCoDinh
+@{
+    ViewData["Title"] = "Tạo phiếu đặt sân cố định";
+    var dsSan = ViewBag.DanhSachSan as List<DatSanBanh.Models.SanBong> ?? new List<DatSanBanh.Models.SanBong>();
+    var bangGia = ViewBag.BangGia as List<DatSanBanh.Models.BangGia> ?? new List<DatSanBanh.Models.BangGia>();
+    var sanDaChon = dsSan.FirstOrDefault(s => s.MaSan == Model.MaSan);
+    var dsThu = new List<(int Val, string Text)>
+    {
+        (1, "T2"), (2, "T3"), (3, "T4"), (4, "T5"), (5, "T6"), (6, "T7"), (0, "CN")
+    };
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-calendar2-week text-success me-2"></i>Phiếu Đặt Sân Cố Định
+                    </h5>
+                    <a asp-controller="DatSan" asp-action="LichSu" asp-route-loai="codinh" class="btn btn-sm btn-outline-light">
+                        Lịch sử đặt cố định
+                    </a>
+                </div>
+                <div class="card-body p-4">
+                    @if (ViewBag.Loi != null)
+                    {
+                        <div class="alert alert-danger py-2 small">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> @ViewBag.Loi
+                        </div>
+                    }
+
+                    <form asp-controller="DatSanCoDinh" asp-action="DatLich" method="post">
+                        <div class="mb-3">
+                            <label asp-for="MaSan" class="form-label fw-semibold">Chọn sân bóng</label>
+                            <div id="bannerSanDaChon" class="alert alert-success py-2 px-3 mb-2 @(sanDaChon != null ? "" : "d-none")">
+                                <i class="bi bi-check-circle-fill me-1"></i>
+                                Đang chọn: <strong id="tenSanDaChon">@(sanDaChon?.TenSan)</strong>
+                                <span id="loaiSanDaChon">@(sanDaChon != null ? $"(Sân {sanDaChon.LoaiSan} người)" : "")</span>
+                            </div>
+                            <select asp-for="MaSan" class="form-select" required onchange="capNhatBannerSan()">
+                                <option value="">-- Chọn sân --</option>
+                                @foreach (var s in dsSan)
+                                {
+                                    <option value="@s.MaSan" data-ten="@s.TenSan" data-loai="@s.LoaiSan">
+                                        @s.TenSan (Sân @s.LoaiSan người)
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="NgayBatDau" class="form-label fw-semibold">Ngày bắt đầu</label>
+                                <input asp-for="NgayBatDau" type="date" class="form-control"
+                                       min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="NgayKetThuc" class="form-label fw-semibold">Ngày kết thúc</label>
+                                <input asp-for="NgayKetThuc" type="date" class="form-control"
+                                       min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" required />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold d-block">Các thứ đá trong tuần</label>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var thuItem in dsThu)
+                                {
+                                    <div class="form-check form-check-inline border rounded px-3 py-2 m-0">
+                                        <input class="form-check-input" type="checkbox" name="thu"
+                                               value="@thuItem.Val" id="chkThu_@thuItem.Val" />
+                                        <label class="form-check-label fw-semibold" for="chkThu_@thuItem.Val">@thuItem.Text</label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="GioBatDau" class="form-label fw-semibold">Giờ bắt đầu</label>
+                                <select asp-for="GioBatDau" class="form-select" required>
+                                    @for (int h = 6; h <= 21; h++)
+                                    {
+                                        var ts = new TimeSpan(h, 0, 0);
+                                        <option value="@ts">@ts.ToString(@"hh\:mm")</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="GioKetThuc" class="form-label fw-semibold">Giờ kết thúc</label>
+                                <select asp-for="GioKetThuc" class="form-select" required>
+                                    @for (int h = 7; h <= 22; h++)
+                                    {
+                                        var ts = new TimeSpan(h, 0, 0);
+                                        <option value="@ts">@ts.ToString(@"hh\:mm")</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="ghiChu" class="form-label fw-semibold">Ghi chú</label>
+                            <textarea id="ghiChu" name="ghiChu" class="form-control" rows="2" placeholder="Ví dụ: Đội đá cố định hàng tuần..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                            Xác Nhận Đặt Sân Cố Định
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white py-3">
+                    <h6 class="mb-0 fw-bold">Bảng Giá & Ưu Đãi Cố Định</h6>
+                </div>
+                <div class="card-body small">
+                    <p class="mb-2">Ưu đãi theo tổng số buổi: <strong>4–7 buổi (-5%)</strong>, <strong>8–11 buổi (-10%)</strong>, <strong>12+ buổi (-15%)</strong>. Tiền cọc: <strong>30%</strong>.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped align-middle mb-0 small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Loại sân</th>
+                                <th>Ngày</th>
+                                <th>Khung giờ</th>
+                                <th class="text-end">Giá/giờ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var g in bangGia)
+                            {
+                                <tr>
+                                    <td>Sân @g.LoaiSan</td>
+                                    <td>@(g.LaCuoiTuan ? "T7 - CN" : "T2 - T6")</td>
+                                    <td>@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", g.GioBatDau, g.GioKetThuc)</td>
+                                    <td class="text-end fw-bold text-success">@g.GiaMoiGio.ToString("N0")đ</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function capNhatBannerSan() {
+        const sel = document.getElementById("MaSan");
+        const banner = document.getElementById("bannerSanDaChon");
+        const tenEl = document.getElementById("tenSanDaChon");
+        const loaiEl = document.getElementById("loaiSanDaChon");
+        if (!sel || !banner || !tenEl || !loaiEl) return;
+
+        const opt = sel.options[sel.selectedIndex];
+        const ten = opt ? (opt.getAttribute("data-ten") || "") : "";
+        const loai = opt ? (opt.getAttribute("data-loai") || "") : "";
+
+        if (sel.value && ten) {
+            tenEl.textContent = ten;
+            loaiEl.textContent = loai ? `(Sân ${loai} người)` : "";
+            banner.classList.remove("d-none");
+        } else {
+            tenEl.textContent = "";
+            loaiEl.textContent = "";
+            banner.classList.add("d-none");
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", capNhatBannerSan);
+</script>

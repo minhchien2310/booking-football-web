@@ -16,7 +16,6 @@ namespace DatSanBanh.Controllers
             var ndSession = JsonConvert.DeserializeObject<NguoiDung>(session);
             if (ndSession == null) return null;
 
-            // Đọc lại từ DB để luôn lấy số điện thoại mới nhất nếu vừa cập nhật
             return db.NguoiDungs.AsNoTracking()
                 .FirstOrDefault(x => x.MaNguoiDung == ndSession.MaNguoiDung) ?? ndSession;
         }
@@ -35,35 +34,51 @@ namespace DatSanBanh.Controllers
             return null;
         }
 
-        // 0A. MÀN HÌNH CHỌN NHANH 3 Ô SÂN (Sân 5A, Sân 5B, Sân 7)
+        private decimal TinhTienTheoKhungGio(List<BangGia> bangGiaSan, int loaiSan, TimeSpan gioBd, TimeSpan gioKt)
+        {
+            if (gioKt <= gioBd) return 0m;
+
+            var mocThoiGian = new SortedSet<TimeSpan> { gioBd, gioKt };
+            foreach (var g in bangGiaSan)
+            {
+                if (!g.GioBatDau.HasValue || !g.GioKetThuc.HasValue) continue;
+
+                var bgBd = g.GioBatDau.Value;
+                var bgKt = g.GioKetThuc.Value;
+
+                if (bgBd > gioBd && bgBd < gioKt) mocThoiGian.Add(bgBd);
+                if (bgKt > gioBd && bgKt < gioKt) mocThoiGian.Add(bgKt);
+            }
+
+            var danhSachMoc = mocThoiGian.ToList();
+            decimal tongTien = 0m;
+
+            for (int i = 0; i < danhSachMoc.Count - 1; i++)
+            {
+                var doanBd = danhSachMoc[i];
+                var doanKt = danhSachMoc[i + 1];
+                var gioGiua = doanBd + TimeSpan.FromTicks((doanKt - doanBd).Ticks / 2);
+                double soGioDoan = (doanKt - doanBd).TotalHours;
+
+                var giaKhung = bangGiaSan.FirstOrDefault(g =>
+                    g.GioBatDau.HasValue && g.GioKetThuc.HasValue &&
+                    gioGiua >= g.GioBatDau.Value && gioGiua < g.GioKetThuc.Value);
+
+                decimal donGiaGio = giaKhung?.GiaMoiGio ?? (loaiSan == 7 ? 500000m : 250000m);
+                tongTien += donGiaGio * (decimal)soGioDoan;
+            }
+
+            return Math.Round(tongTien, 0);
+        }
+
+        // Chuyển thẳng vào form đặt sân lẻ (không hiện lại danh sách sân trung gian)
         [HttpGet]
         public IActionResult Index()
         {
-            var nd = LayNguoiDungHienTai();
-            if (nd == null)
-            {
-                TempData["Error"] = "Vui lòng đăng nhập để đặt sân!";
-                return RedirectToAction("DangNhap", "TaiKhoan");
-            }
-
-            var chanSdt = KiemTraCanBoSungSdt(nd, Url.Action("Index", "DatSan"));
-            if (chanSdt != null) return chanSdt;
-
-            var dsSan = db.SanBongs
-                .Where(s => s.TrangThai == "HoatDong")
-                .OrderBy(s => s.MaSan)
-                .ToList();
-
-            ViewBag.BangGia = db.BangGias
-                .OrderBy(b => b.LoaiSan)
-                .ThenBy(b => b.LaCuoiTuan)
-                .ThenBy(b => b.GioBatDau)
-                .ToList();
-
-            return View(dsSan);
+            return RedirectToAction("DatLich");
         }
 
-        // 0B. CHI TIẾT TỪNG SÂN (ĐỊA CHỈ + GOOGLE MAP + MÔ TẢ + ĐẶT SÂN / QUAY LẠI)
+        // CHI TIẾT TỪNG SÂN (ĐỊA CHỈ + GOOGLE MAP + MÔ TẢ + ĐẶT SÂN / QUAY LẠI)
         [HttpGet]
         public IActionResult ChiTiet(int id)
         {
@@ -81,7 +96,7 @@ namespace DatSanBanh.Controllers
             if (san == null)
             {
                 TempData["Error"] = "Không tìm thấy sân bóng hoặc sân đang bảo trì.";
-                return RedirectToAction("Index");
+                return RedirectToAction("Index", "Home");
             }
 
             ViewBag.BangGiaSan = db.BangGias
@@ -93,7 +108,7 @@ namespace DatSanBanh.Controllers
             return View(san);
         }
 
-        // 0C. TÌM SÂN TRỐNG THEO ĐỊA CHỈ, NGÀY, KHUNG GIỜ & LOẠI SÂN
+        // TÌM SÂN TRỐNG THEO ĐỊA CHỈ, NGÀY, KHUNG GIỜ & LOẠI SÂN
         [HttpGet]
         public IActionResult TimSanTrong(DateTime? ngayDat, TimeSpan? gioBatDau, TimeSpan? gioKetThuc, int? loaiSan, string? diaChi)
         {
@@ -164,7 +179,8 @@ namespace DatSanBanh.Controllers
             var maSanDaDat = db.DatSans
                 .Where(d => d.NgayDat.HasValue && d.NgayDat.Value.Date == ngayChon
                          && d.TrangThai != "DaHuy"
-                         && bd < d.GioKetThuc && kt > d.GioBatDau)
+                         && d.GioBatDau.HasValue && d.GioKetThuc.HasValue
+                         && bd < d.GioKetThuc.Value && kt > d.GioBatDau.Value)
                 .Select(d => d.MaSan)
                 .Distinct()
                 .ToList();
@@ -179,15 +195,8 @@ namespace DatSanBanh.Controllers
             var bangTamTinh = new Dictionary<int, decimal>();
             foreach (var san in dsSanTrong)
             {
-                decimal tong = 0;
                 var dsGiaLoai = bangGiaNgay.Where(g => g.LoaiSan == san.LoaiSan).ToList();
-                for (int h = bd.Hours; h < kt.Hours; h++)
-                {
-                    var gio = new TimeSpan(h, 0, 0);
-                    var giaKhung = dsGiaLoai.FirstOrDefault(g => gio >= g.GioBatDau && gio < g.GioKetThuc);
-                    tong += giaKhung != null ? giaKhung.GiaMoiGio : (san.LoaiSan == 7 ? 500000 : 250000);
-                }
-                bangTamTinh[san.MaSan] = tong;
+                bangTamTinh[san.MaSan] = TinhTienTheoKhungGio(dsGiaLoai, san.LoaiSan, bd, kt);
             }
 
             ViewBag.GiaTamTinh = bangTamTinh;
@@ -196,7 +205,7 @@ namespace DatSanBanh.Controllers
             return View(dsSanTrong);
         }
 
-        // 1. TRANG ĐẶT LỊCH SÂN LẺ (GET)
+        // TRANG ĐẶT LỊCH SÂN LẺ (GET)
         [HttpGet]
         public IActionResult DatLich(int? maSan, DateTime? ngayDat = null, TimeSpan? gioBatDau = null, TimeSpan? gioKetThuc = null)
         {
@@ -216,7 +225,6 @@ namespace DatSanBanh.Controllers
             ViewBag.DanhSachSan = db.SanBongs.Where(s => s.TrangThai == "HoatDong").ToList();
             ViewBag.BangGia = db.BangGias.OrderBy(b => b.LoaiSan).ThenBy(b => b.LaCuoiTuan).ThenBy(b => b.GioBatDau).ToList();
 
-            // Sân đóng cửa lúc 22:00 -> giờ bắt đầu muộn nhất là 21:00
             int gioMacDinh = DateTime.Now.Hour + 1;
             DateTime ngayMacDinh = DateTime.Today;
             if (gioMacDinh > 21)
@@ -235,7 +243,7 @@ namespace DatSanBanh.Controllers
             return View(model);
         }
 
-        // 2. XỬ LÝ LƯU ĐƠN ĐẶT SÂN (POST)
+        // XỬ LÝ LƯU ĐƠN ĐẶT SÂN (POST)
         [HttpPost]
         public IActionResult DatLich(DatSan model)
         {
@@ -277,7 +285,6 @@ namespace DatSanBanh.Controllers
                 return View(model);
             }
 
-            // Chặn đặt ngoài giờ hoạt động (06:00 - 22:00)
             if (model.GioBatDau < new TimeSpan(6, 0, 0) || model.GioKetThuc > new TimeSpan(22, 0, 0))
             {
                 ViewBag.Loi = "Sân chỉ hoạt động từ 06:00 đến 22:00. Vui lòng chọn giờ kết thúc tối đa 22:00!";
@@ -288,12 +295,13 @@ namespace DatSanBanh.Controllers
                 d.MaSan == model.MaSan &&
                 d.NgayDat.HasValue && d.NgayDat.Value.Date == model.NgayDat.Value.Date &&
                 d.TrangThai != "DaHuy" &&
-                model.GioBatDau < d.GioKetThuc &&
-                model.GioKetThuc > d.GioBatDau);
+                d.GioBatDau.HasValue && d.GioKetThuc.HasValue &&
+                model.GioBatDau.Value < d.GioKetThuc.Value &&
+                model.GioKetThuc.Value > d.GioBatDau.Value);
 
             if (biTrungLich)
             {
-                ViewBag.Loi = "Khung giờ này sân đã có người đặt! Vui lòng chọn giờ hoặc sân khác.";
+                ViewBag.Loi = "Khung giờ này sân đã có người đặt (hoặc đã có lịch đặt cố định)! Vui lòng chọn giờ hoặc sân khác.";
                 return View(model);
             }
 
@@ -304,7 +312,6 @@ namespace DatSanBanh.Controllers
                 return View(model);
             }
 
-            // Tính tiền chuẩn từng giờ một (nếu đá vắt qua 17:00 sẽ tự cộng đúng giá thường + giá cao điểm)
             bool laCuoiTuan = model.NgayDat.Value.DayOfWeek == DayOfWeek.Saturday ||
                               model.NgayDat.Value.DayOfWeek == DayOfWeek.Sunday;
 
@@ -312,16 +319,11 @@ namespace DatSanBanh.Controllers
                 .Where(g => g.LoaiSan == san.LoaiSan && g.LaCuoiTuan == laCuoiTuan)
                 .ToList();
 
-            decimal tongTienSan = 0;
-            for (int h = model.GioBatDau.Value.Hours; h < model.GioKetThuc.Value.Hours; h++)
-            {
-                var gioHienTai = new TimeSpan(h, 0, 0);
-                var giaKhung = dsGiaSan.FirstOrDefault(g => gioHienTai >= g.GioBatDau && gioHienTai < g.GioKetThuc);
-                tongTienSan += giaKhung != null ? giaKhung.GiaMoiGio : (san.LoaiSan == 7 ? 500000 : 250000);
-            }
+            decimal tongTienSan = TinhTienTheoKhungGio(dsGiaSan, san.LoaiSan, model.GioBatDau.Value, model.GioKetThuc.Value);
 
+            model.MaDatSan = 0;
             model.MaNguoiDung = nd.MaNguoiDung;
-            model.GiaSan = Math.Round(tongTienSan, 0);
+            model.GiaSan = tongTienSan;
             model.TienGiam = 0;
             model.TongTien = model.GiaSan - model.TienGiam;
             model.TienCoc = Math.Round(model.TongTien * 0.3m, 0);
@@ -336,8 +338,8 @@ namespace DatSanBanh.Controllers
             return RedirectToAction("LichSu");
         }
 
-        // 3. LỊCH SỬ ĐẶT SÂN CỦA KHÁCH HÀNG
-        public IActionResult LichSu()
+        // LỊCH SỬ ĐẶT SÂN CỦA KHÁCH HÀNG (GỒM ĐẶT LẺ & ĐẶT CỐ ĐỊNH)
+        public IActionResult LichSu(string loai = "le")
         {
             var nd = LayNguoiDungHienTai();
             if (nd == null)
@@ -346,16 +348,25 @@ namespace DatSanBanh.Controllers
                 return RedirectToAction("DangNhap", "TaiKhoan");
             }
 
-            var dsDon = db.DatSans
+            var dsDonLe = db.DatSans
                 .Include(d => d.MaSanNavigation)
-                .Where(d => d.MaNguoiDung == nd.MaNguoiDung)
+                .Where(d => d.MaNguoiDung == nd.MaNguoiDung && d.MaDatSanCoDinh == null)
                 .OrderByDescending(d => d.NgayTao)
                 .ToList();
 
-            return View(dsDon);
+            var dsCoDinh = db.DatSanCoDinhs
+                .Include(p => p.MaSanNavigation)
+                .Where(p => p.MaNguoiDung == nd.MaNguoiDung)
+                .OrderByDescending(p => p.NgayTao)
+                .ToList();
+
+            ViewBag.DsCoDinh = dsCoDinh;
+            ViewBag.LoaiDangChon = (loai == "codinh") ? "codinh" : "le";
+
+            return View(dsDonLe);
         }
 
-        // 4. KHÁCH HÀNG HỦY ĐƠN KHI ĐANG CHỜ THANH TOÁN CỌC
+        // KHÁCH HÀNG HỦY ĐƠN KHI ĐANG CHỜ THANH TOÁN CỌC
         [HttpPost]
         public IActionResult HuyDon(int id)
         {

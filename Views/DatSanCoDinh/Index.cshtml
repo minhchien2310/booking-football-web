@@ -1,0 +1,116 @@
+﻿@model IEnumerable<DatSanBanh.Models.DatSanCoDinh>
+@{
+    ViewData["Title"] = "Đặt sân cố định của tôi";
+}
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <h4 class="fw-bold mb-1">
+                <i class="bi bi-calendar2-week text-success me-2"></i>Phiếu Đặt Sân Cố Định
+            </h4>
+            <p class="text-muted small mb-0">Quản lý các gói đặt sân định kỳ theo thứ và khung giờ.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="DatSan" asp-action="LichSu" class="btn btn-outline-secondary btn-sm">
+                Xem lịch đặt lẻ
+            </a>
+            <a asp-controller="DatSanCoDinh" asp-action="DatLich" class="btn btn-success btn-sm fw-semibold">
+                <i class="bi bi-plus-circle me-1"></i> Tạo phiếu cố định
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success py-2 small">
+            <i class="bi bi-check-circle-fill me-1"></i> @TempData["Success"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm text-center py-5">
+            <div class="card-body">
+                <p class="text-muted mb-3">Bạn chưa có phiếu đặt sân cố định nào.</p>
+                <a asp-controller="DatSanCoDinh" asp-action="DatLich" class="btn btn-success">Đặt sân cố định ngay</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Mã phiếu</th>
+                            <th>Sân bóng</th>
+                            <th>Thời gian áp dụng</th>
+                            <th>Các thứ</th>
+                            <th>Khung giờ</th>
+                            <th>Số buổi</th>
+                            <th>Tổng tiền</th>
+                            <th>Tiền cọc</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold">#@p.MaDatSanCoDinh</td>
+                                <td class="fw-semibold">@p.MaSanNavigation?.TenSan</td>
+                                <td>@p.NgayBatDau?.ToString("dd/MM/yyyy") - @p.NgayKetThuc?.ToString("dd/MM/yyyy")</td>
+                                <td><span class="badge bg-light text-dark border">@p.CacThuTrongTuan</span></td>
+                                <td>@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", p.GioBatDau, p.GioKetThuc)</td>
+                                <td>
+                                    @p.TongSoBuoi buổi
+                                    @if (p.PhanTramGiam > 0)
+                                    {
+                                        <span class="badge bg-success-subtle text-success ms-1">-@p.PhanTramGiam%</span>
+                                    }
+                                </td>
+                                <td class="fw-bold text-success">@p.TongTien.ToString("N0")đ</td>
+                                <td class="text-muted">@p.TienCoc.ToString("N0")đ</td>
+                                <td>
+                                    @if (p.TrangThai == "DangHoatDong")
+                                    {
+                                        <span class="badge bg-success">Đang hoạt động</span>
+                                    }
+                                    else if (p.TrangThai == "ChoThanhToan")
+                                    {
+                                        <span class="badge bg-warning text-dark">Chờ thanh toán cọc</span>
+                                    }
+                                    else if (p.TrangThai == "DaHuy")
+                                    {
+                                        <span class="badge bg-secondary">Đã hủy</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark">@p.TrangThai</span>
+                                    }
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-controller="DatSanCoDinh" asp-action="ChiTiet" asp-route-id="@p.MaDatSanCoDinh"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Chi tiết
+                                    </a>
+                                    @if (p.TrangThai != "DaHuy")
+                                    {
+                                        <form asp-controller="DatSanCoDinh" asp-action="HuyPhieu" asp-route-id="@p.MaDatSanCoDinh"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('Hủy phiếu cố định #@p.MaDatSanCoDinh và các buổi chờ thanh toán?');">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Hủy</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

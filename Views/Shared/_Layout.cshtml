@@ -113,16 +113,16 @@
                                asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Tim" ? "active" : "")"
+                            <a class="nav-link @(currentController == "DatSan" && currentAction == "TimSanTrong" ? "active" : "")"
                                asp-area="" asp-controller="DatSan" asp-action="TimSanTrong">Tìm sân trống</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @(currentController == "DatSan" && currentAction == "DatLich" ? "active" : "")"
+                            <a class="nav-link @(currentController == "DatSan" && (currentAction == "Index" || currentAction == "DatLich") ? "active" : "")"
                                asp-area="" asp-controller="DatSan" asp-action="Index">Đặt sân lẻ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @(currentController == "DatSan" && currentAction == "DatCoDinh" ? "active" : "")"
-                               asp-area="" asp-controller="DatSan" asp-action="DatCoDinh">Đặt cố định</a>
+                            <a class="nav-link @(currentController == "DatSanCoDinh" ? "active" : "")"
+                               asp-area="" asp-controller="DatSanCoDinh" asp-action="DatLich">Đặt cố định</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(currentController == "DatSan" && (currentAction == "LichSu" || currentAction == "ChiTiet") ? "active" : "")"

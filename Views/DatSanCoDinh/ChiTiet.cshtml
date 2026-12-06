@@ -1,0 +1,59 @@
+﻿@model DatSanBanh.Models.DatSanCoDinh
+@{
+    ViewData["Title"] = $"Chi tiết phiếu cố định #{Model.MaDatSanCoDinh}";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0">Phiếu Đặt Sân Cố Định #@Model.MaDatSanCoDinh</h4>
+        <a asp-controller="DatSanCoDinh" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            Quay lại danh sách
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3 small">
+                <div class="col-md-3"><strong>Sân:</strong> @Model.MaSanNavigation?.TenSan</div>
+                <div class="col-md-3"><strong>Thời gian:</strong> @Model.NgayBatDau?.ToString("dd/MM/yyyy") - @Model.NgayKetThuc?.ToString("dd/MM/yyyy")</div>
+                <div class="col-md-3"><strong>Các thứ:</strong> @Model.CacThuTrongTuan</div>
+                <div class="col-md-3"><strong>Khung giờ:</strong> @string.Format("{0:hh\\:mm} - {1:hh\\:mm}", Model.GioBatDau, Model.GioKetThuc)</div>
+                <div class="col-md-3"><strong>Tổng buổi:</strong> @Model.TongSoBuoi (@Model.PhanTramGiam% giảm)</div>
+                <div class="col-md-3"><strong>Tổng tiền:</strong> <span class="text-success fw-bold">@Model.TongTien.ToString("N0")đ</span></div>
+                <div class="col-md-3"><strong>Tiền cọc:</strong> @Model.TienCoc.ToString("N0")đ</div>
+                <div class="col-md-3"><strong>Trạng thái:</strong> @Model.TrangThai</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h6 class="mb-0">Danh sách các buổi đá đã tạo (@Model.DatSans.Count buổi)</h6>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã buổi</th>
+                        <th>Ngày đá</th>
+                        <th>Khung giờ</th>
+                        <th>Tiền buổi</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model.DatSans)
+                    {
+                        <tr>
+                            <td>#@b.MaDatSan</td>
+                            <td>@b.NgayDat?.ToString("dd/MM/yyyy")</td>
+                            <td>@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", b.GioBatDau, b.GioKetThuc)</td>
+                            <td class="fw-bold text-success">@b.TongTien.ToString("N0")đ</td>
+                            <td>@b.TrangThai</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

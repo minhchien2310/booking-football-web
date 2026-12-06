@@ -1,0 +1,56 @@
+﻿@model DatSanBanh.Models.ThongBao
+@{
+    ViewData["Title"] = "Tạo thông báo mới";
+}
+
+<div class="container py-4" style="max-width: 720px;">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-megaphone-fill text-success me-2"></i>Đăng Thông Báo Mới
+            </h5>
+            <a asp-area="Admin" asp-controller="ThongBao" asp-action="Index" class="btn btn-sm btn-outline-light">
+                Quay lại
+            </a>
+        </div>
+        <div class="card-body p-4">
+            @if (ViewBag.Loi != null)
+            {
+                <div class="alert alert-danger py-2 small">@ViewBag.Loi</div>
+            }
+
+            <form asp-area="Admin" asp-controller="ThongBao" asp-action="Them" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tiêu đề thông báo</label>
+                    <input asp-for="TieuDe" class="form-control" placeholder="VD: Khuyến mãi giảm 15% đặt sân cố định tháng này" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nội dung chi tiết</label>
+                    <textarea asp-for="NoiDung" class="form-control" rows="4" placeholder="Nhập nội dung thông báo hiển thị cho khách hàng..." required></textarea>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Hiển thị từ ngày (bỏ trống = hiện ngay)</label>
+                        <input asp-for="TuNgay" type="date" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Đến hết ngày (bỏ trống = vô thời hạn)</label>
+                        <input asp-for="DenNgay" type="date" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="form-check form-switch mb-4">
+                    <input class="form-check-input" type="checkbox" id="hienThiCheck" name="hienThiCheck" value="true"
+                           checked="@(Model?.HienThi ?? true)" />
+                    <label class="form-check-label fw-semibold" for="hienThiCheck">Hiển thị ngay trên trang chủ</label>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                    <i class="bi bi-send-check me-1"></i> Đăng Thông Báo
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

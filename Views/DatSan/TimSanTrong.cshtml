@@ -1,12 +1,12 @@
 ﻿@model IEnumerable<DatSanBanh.Models.SanBong>
 @{
     ViewData["Title"] = "Tìm sân trống";
-    string ngayDat = ViewBag.NgayDat ?? DateTime.Today.ToString("yyyy-MM-dd");
-    TimeSpan gioBatDau = ViewBag.GioBatDau ?? new TimeSpan(17, 0, 0);
-    TimeSpan gioKetThuc = ViewBag.GioKetThuc ?? new TimeSpan(18, 0, 0);
-    int? loaiSan = ViewBag.LoaiSan;
-    string diaChi = ViewBag.DiaChi ?? "";
-    string diaChiMacDinh = ViewBag.DiaChiCumSan ?? "180 Cao Lỗ, Phường 4, Quận 8, TP.HCM";
+    string ngayDat = ViewBag.NgayDat as string ?? DateTime.Today.ToString("yyyy-MM-dd");
+    TimeSpan gioBatDau = ViewBag.GioBatDau is TimeSpan bd ? bd : new TimeSpan(17, 0, 0);
+    TimeSpan gioKetThuc = ViewBag.GioKetThuc is TimeSpan kt ? kt : new TimeSpan(18, 0, 0);
+    int? loaiSan = ViewBag.LoaiSan as int?;
+    string diaChi = ViewBag.DiaChi as string ?? "";
+    string diaChiMacDinh = ViewBag.DiaChiCumSan as string ?? "180 Cao Lỗ, Phường 4, Quận 8, TP.HCM";
     var giaTamTinh = ViewBag.GiaTamTinh as Dictionary<int, decimal> ?? new Dictionary<int, decimal>();
     string homNayStr = DateTime.Today.ToString("yyyy-MM-dd");
     int gioHienTai = DateTime.Now.Hour;
@@ -163,18 +163,29 @@
                             </div>
 
                             <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
-                                <div class="d-grid gap-2 d-sm-flex">
-                                    <a asp-action="DatLich"
+                                <div class="d-flex gap-2">
+                                    <a asp-controller="DatSan"
+                                       asp-action="DatLich"
                                        asp-route-maSan="@san.MaSan"
                                        asp-route-ngayDat="@ngayDat"
                                        asp-route-gioBatDau="@gioBatDau"
                                        asp-route-gioKetThuc="@gioKetThuc"
-                                       class="btn btn-success fw-semibold flex-fill">
+                                       class="btn btn-success fw-semibold flex-fill text-nowrap">
                                         <i class="bi bi-calendar-check me-1"></i> Đặt sân ngay
                                     </a>
-                                    <a asp-action="ChiTiet" asp-route-id="@san.MaSan"
-                                       class="btn btn-outline-secondary fw-semibold">
-                                        Chi tiết
+                                    <a asp-controller="DatSanCoDinh"
+                                       asp-action="DatLich"
+                                       asp-route-maSan="@san.MaSan"
+                                       class="btn btn-outline-success fw-semibold text-nowrap">
+                                        <i class="bi bi-calendar2-week me-1"></i> Đặt cố định
+                                    </a>
+                                    <a asp-controller="DatSan"
+                                       asp-action="ChiTiet"
+                                       asp-route-id="@san.MaSan"
+                                       class="btn btn-outline-secondary fw-semibold px-2 d-inline-flex align-items-center justify-content-center"
+                                       title="Chi tiết sân"
+                                       aria-label="Chi tiết sân">
+                                        <i class="bi bi-info-circle"></i>
                                     </a>
                                 </div>
                             </div>
@@ -200,8 +211,9 @@
         const minGioBatDau = isHomNay ? (GIO_HIEN_TAI + 1) : 6;
 
         let firstValidBd = null;
-        for (const opt of selBd.options) {
-            const h = parseInt(opt.dataset.hour || "0", 10);
+        for (let i = 0; i < selBd.options.length; i++) {
+            const opt = selBd.options[i];
+            const h = parseInt(opt.getAttribute("data-hour") || "0", 10);
             const biQua = isHomNay && h < minGioBatDau;
             opt.disabled = biQua;
             opt.hidden = biQua;
@@ -215,12 +227,14 @@
             selBd.value = firstValidBd;
         }
 
-        const bdHour = parseInt(selBd.options[selBd.selectedIndex]?.dataset.hour || "6", 10);
+        const selectedBdOpt = selBd.options[selBd.selectedIndex];
+        const bdHour = parseInt(selectedBdOpt ? (selectedBdOpt.getAttribute("data-hour") || "6") : "6", 10);
         const minGioKetThuc = Math.max(bdHour + 1, isHomNay ? (GIO_HIEN_TAI + 1) : 7);
 
         let firstValidKt = null;
-        for (const opt of selKt.options) {
-            const h = parseInt(opt.dataset.hour || "0", 10);
+        for (let i = 0; i < selKt.options.length; i++) {
+            const opt = selKt.options[i];
+            const h = parseInt(opt.getAttribute("data-hour") || "0", 10);
             const biQua = h < minGioKetThuc;
             opt.disabled = biQua;
             opt.hidden = biQua;

@@ -3,26 +3,75 @@
     ViewData["Title"] = "Quản lý đặt sân";
     Layout = "_LayoutAdmin";
     string locHienTai = ViewBag.TrangThaiLoc as string ?? "All";
+    string tuKhoa = ViewBag.TuKhoa as string ?? "";
+    string ngayDatLoc = ViewBag.NgayDatLoc as string ?? "";
+    string gioTuLoc = ViewBag.GioTuLoc as string ?? "";
+    string gioDenLoc = ViewBag.GioDenLoc as string ?? "";
 }
 
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
     <h4 class="fw-bold mb-0">
         <i class="bi bi-calendar2-check text-success me-2"></i>Danh Sách Phiếu Đặt Sân
     </h4>
 
     <div class="btn-group btn-group-sm" role="group">
         <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="All"
+           asp-route-tuKhoa="@tuKhoa" asp-route-ngayDat="@ngayDatLoc" asp-route-gioTu="@gioTuLoc" asp-route-gioDen="@gioDenLoc"
            class="btn @(locHienTai == "All" ? "btn-dark" : "btn-outline-dark")">Tất cả</a>
         <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="ChoThanhToan"
+           asp-route-tuKhoa="@tuKhoa" asp-route-ngayDat="@ngayDatLoc" asp-route-gioTu="@gioTuLoc" asp-route-gioDen="@gioDenLoc"
            class="btn @(locHienTai == "ChoThanhToan" ? "btn-warning" : "btn-outline-warning")">Chờ cọc</a>
         <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="DaCoc"
+           asp-route-tuKhoa="@tuKhoa" asp-route-ngayDat="@ngayDatLoc" asp-route-gioTu="@gioTuLoc" asp-route-gioDen="@gioDenLoc"
            class="btn @(locHienTai == "DaCoc" ? "btn-info" : "btn-outline-info")">Đã cọc</a>
         <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="DaNhanSan"
+           asp-route-tuKhoa="@tuKhoa" asp-route-ngayDat="@ngayDatLoc" asp-route-gioTu="@gioTuLoc" asp-route-gioDen="@gioDenLoc"
            class="btn @(locHienTai == "DaNhanSan" ? "btn-primary" : "btn-outline-primary")">Đang đá</a>
         <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="HoanThanh"
+           asp-route-tuKhoa="@tuKhoa" asp-route-ngayDat="@ngayDatLoc" asp-route-gioTu="@gioTuLoc" asp-route-gioDen="@gioDenLoc"
            class="btn @(locHienTai == "HoanThanh" ? "btn-success" : "btn-outline-success")">Hoàn thành</a>
         <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="DaHuy"
+           asp-route-tuKhoa="@tuKhoa" asp-route-ngayDat="@ngayDatLoc" asp-route-gioTu="@gioTuLoc" asp-route-gioDen="@gioDenLoc"
            class="btn @(locHienTai == "DaHuy" ? "btn-secondary" : "btn-outline-secondary")">Đã hủy</a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body py-3">
+        <form asp-area="Admin" asp-controller="DatSan" asp-action="Index" method="get" class="row g-2 align-items-end">
+            <input type="hidden" name="trangThai" value="@locHienTai" />
+
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold mb-1">Tên khách hàng / SĐT / Mã phiếu</label>
+                <input type="text" name="tuKhoa" value="@tuKhoa" class="form-control form-control-sm"
+                       placeholder="VD: Minh, 090..., #12 hoặc tên sân" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold mb-1">Ngày đá</label>
+                <input type="date" name="ngayDat" value="@ngayDatLoc" class="form-control form-control-sm" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Từ giờ</label>
+                <input type="time" name="gioTu" value="@gioTuLoc" class="form-control form-control-sm" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Đến giờ</label>
+                <input type="time" name="gioDen" value="@gioDenLoc" class="form-control form-control-sm" />
+            </div>
+
+            <div class="col-md-1 d-flex gap-1">
+                <button type="submit" class="btn btn-dark btn-sm w-100" title="Tìm kiếm">
+                    <i class="bi bi-search"></i> Tìm
+                </button>
+                <a asp-area="Admin" asp-controller="DatSan" asp-action="Index"
+                   class="btn btn-outline-secondary btn-sm" title="Xóa bộ lọc">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            </div>
+        </form>
     </div>
 </div>
 

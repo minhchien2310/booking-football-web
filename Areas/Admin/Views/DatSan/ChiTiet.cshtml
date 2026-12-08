@@ -13,6 +13,8 @@
     var dsChiTietDv = Model.ChiTietDichVus?.ToList() ?? new List<DatSanBanh.Models.ChiTietDichVu>();
     decimal tongTienDv = dsChiTietDv.Sum(x => x.SoLuong * x.DonGiaLucDat);
 
+    var dsDichVuChon = ViewBag.DanhSachDichVu as IEnumerable<DatSanBanh.Models.DichVu> ?? Enumerable.Empty<DatSanBanh.Models.DichVu>();
+
     string trangThaiText = Model.TrangThai switch
     {
         "ChoThanhToan" => "Chờ thanh toán cọc",
@@ -22,6 +24,21 @@
         "DaHuy" => "Đã hủy",
         _ => Model.TrangThai ?? "Chờ xử lý"
     };
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
 }
 
 <div class="card border-0 shadow-sm mb-4">
@@ -60,13 +77,45 @@
         </div>
 
         <h6 class="fw-bold mb-3">
-            <i class="bi bi-cup-straw text-success me-1"></i> Dịch vụ đi kèm
+            <i class="bi bi-cup-straw text-success me-1"></i> Dịch vụ mua / thuê thêm trên phiếu
         </h6>
+
+        @if (Model.TrangThai != "DaHuy")
+        {
+            <form asp-area="Admin" asp-controller="DatSan" asp-action="ThemDichVu" method="post"
+                  class="row g-2 align-items-end border rounded p-3 bg-light mb-4">
+                <input type="hidden" name="maDatSan" value="@Model.MaDatSan" />
+
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold mb-1">Chọn dịch vụ khách gọi thêm</label>
+                    <select name="maDichVu" class="form-select form-select-sm" required>
+                        <option value="">-- Chọn dịch vụ --</option>
+                        @foreach (var dv in dsDichVuChon)
+                        {
+                            <option value="@dv.MaDichVu" disabled="@(dv.SoLuongTon <= 0)">
+                                @dv.TenDichVu (@dv.DonGia.ToString("N0")đ / @dv.DonViTinh) - Tồn: @dv.SoLuongTon
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold mb-1">Số lượng</label>
+                    <input type="number" name="soLuong" class="form-control form-control-sm" min="1" value="1" required />
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold">
+                        <i class="bi bi-check2-circle me-1"></i> Xác nhận &amp; tính lại tiền
+                    </button>
+                </div>
+            </form>
+        }
 
         @if (!dsChiTietDv.Any())
         {
             <div class="alert alert-light border small text-muted mb-4">
-                Phiếu này không có dịch vụ mua/thuê thêm.
+                Phiếu này chưa ghi nhận dịch vụ mua/thuê thêm.
             </div>
         }
         else
@@ -77,9 +126,13 @@
                         <tr>
                             <th class="ps-3">Tên dịch vụ</th>
                             <th>Đơn vị</th>
-                            <th class="text-end">Đơn giá lúc đặt</th>
+                            <th class="text-end">Đơn giá</th>
                             <th class="text-center">Số lượng</th>
-                            <th class="text-end pe-3">Thành tiền</th>
+                            <th class="text-end">Thành tiền</th>
+                            @if (Model.TrangThai != "DaHuy")
+                            {
+                                <th class="text-end pe-3">Gỡ</th>
+                            }
                         </tr>
                     </thead>
                     <tbody>
@@ -91,7 +144,20 @@
                                 <td>@(ct.MaDichVuNavigation?.DonViTinh ?? "")</td>
                                 <td class="text-end">@ct.DonGiaLucDat.ToString("N0")đ</td>
                                 <td class="text-center">@ct.SoLuong</td>
-                                <td class="text-end pe-3 fw-semibold text-success">@thanhTien.ToString("N0")đ</td>
+                                <td class="text-end fw-semibold text-success">@thanhTien.ToString("N0")đ</td>
+                                @if (Model.TrangThai != "DaHuy")
+                                {
+                                    <td class="text-end pe-3">
+                                        <form asp-area="Admin" asp-controller="DatSan" asp-action="XoaChiTietDichVu" method="post" class="d-inline"
+                                              onsubmit="return confirm('Gỡ dịch vụ này khỏi phiếu và hoàn kho?');">
+                                            <input type="hidden" name="maDichVu" value="@ct.MaDichVu" />
+                                            <input type="hidden" name="maDatSan" value="@Model.MaDatSan" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2" title="Gỡ dịch vụ">
+                                                <i class="bi bi-x"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                }
                             </tr>
                         }
                     </tbody>

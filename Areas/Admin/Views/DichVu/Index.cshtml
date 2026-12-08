@@ -1,0 +1,217 @@
+﻿@model IEnumerable<DatSanBanh.Models.DichVu>
+@{
+    ViewData["Title"] = "Quản lý dịch vụ";
+    Layout = "_LayoutAdmin";
+
+    var dsDichVu = Model?.ToList() ?? new List<DatSanBanh.Models.DichVu>();
+    int soDangBan = dsDichVu.Count(d => d.DangKinhDoanh == true);
+    int soSapHet = dsDichVu.Count(d => d.DangKinhDoanh == true && d.SoLuongTon > 0 && d.SoLuongTon <= 10);
+    int soHetHang = dsDichVu.Count(d => d.DangKinhDoanh == true && d.SoLuongTon <= 0);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">
+            <i class="bi bi-cup-straw text-success me-2"></i>Quản Lý Dịch Vụ &amp; Tồn Kho
+        </h4>
+        <div class="small text-muted">
+            Đang kinh doanh: <strong>@soDangBan</strong> món |
+            Sắp hết (&le; 10): <strong class="text-warning">@soSapHet</strong> |
+            Hết hàng: <strong class="text-danger">@soHetHang</strong>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-success fw-semibold" data-bs-toggle="modal" data-bs-target="#modalThemDichVu">
+        <i class="bi bi-plus-circle me-1"></i> Thêm dịch vụ
+    </button>
+</div>
+
+@if (soHetHang > 0 || soSapHet > 0)
+{
+    <div class="alert alert-warning border-0 border-start border-4 border-warning shadow-sm mb-4">
+        <i class="bi bi-exclamation-circle-fill me-2"></i>
+        <strong>Cảnh báo kho dịch vụ:</strong> Có <strong>@soHetHang</strong> dịch vụ đã hết tồn kho và <strong>@soSapHet</strong> dịch vụ sắp hết (&le; 10). Vui lòng nhập thêm để tránh thiếu hàng khi khách đặt sân.
+    </div>
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="ps-3">Mã</th>
+                    <th>Tên dịch vụ</th>
+                    <th>Đơn vị</th>
+                    <th class="text-end">Đơn giá</th>
+                    <th class="text-center">Tồn kho</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end pe-3">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dv in dsDichVu)
+                {
+                    int ton = dv.SoLuongTon;
+                    bool dangBan = dv.DangKinhDoanh == true;
+
+                    string tonBadge = ton <= 0
+                        ? "bg-danger text-white"
+                        : (ton <= 10 ? "bg-warning text-dark" : "bg-light text-dark border");
+
+                    string tonLabel = ton <= 0
+                        ? "0 (Hết hàng)"
+                        : (ton <= 10 ? $"{ton} (Sắp hết)" : ton.ToString());
+
+                    <tr>
+                        <td class="ps-3 fw-bold">#@dv.MaDichVu</td>
+                        <td class="fw-semibold">@dv.TenDichVu</td>
+                        <td>@dv.DonViTinh</td>
+                        <td class="text-end fw-semibold text-success">@dv.DonGia.ToString("N0")đ</td>
+                        <td class="text-center">
+                            <span class="badge @tonBadge px-2 py-1">@tonLabel</span>
+                        </td>
+                        <td>
+                            @if (dangBan)
+                            {
+                                <span class="badge bg-success">Đang bán</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Ngừng bán</span>
+                            }
+                        </td>
+                        <td class="text-end pe-3 text-nowrap">
+                            <button type="button" class="btn btn-outline-primary btn-sm"
+                                    data-bs-toggle="modal" data-bs-target="#modalSuaDichVu"
+                                    data-id="@dv.MaDichVu"
+                                    data-ten="@dv.TenDichVu"
+                                    data-dvt="@dv.DonViTinh"
+                                    data-gia="@dv.DonGia"
+                                    data-ton="@ton"
+                                    data-kinhdoanh="@(dangBan ? "true" : "false")">
+                                <i class="bi bi-pencil-square me-1"></i> Sửa
+                            </button>
+
+                            <form asp-area="Admin" asp-controller="DichVu" asp-action="Xoa" asp-route-id="@dv.MaDichVu"
+                                  method="post" class="d-inline"
+                                  onsubmit="return confirm('Xóa hoặc ngừng kinh doanh dịch vụ @dv.TenDichVu?');">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm Dịch Vụ -->
+<div class="modal fade" id="modalThemDichVu" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-area="Admin" asp-controller="DichVu" asp-action="Them" method="post">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold">Thêm Dịch Vụ Mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Tên dịch vụ</label>
+                        <input type="text" name="tenDichVu" class="form-control" required placeholder="VD: Nước Revive" />
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Đơn vị tính</label>
+                            <input type="text" name="donViTinh" class="form-control" value="Chai" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Đơn giá (đ)</label>
+                            <input type="number" name="donGia" class="form-control" min="0" step="1000" required />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Số lượng tồn ban đầu</label>
+                        <input type="number" name="soLuongTon" class="form-control" min="0" value="50" required />
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="dangKinhDoanh" value="true" id="themDangBan" checked />
+                        <label class="form-check-label" for="themDangBan">Đang kinh doanh</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-success fw-semibold">Lưu dịch vụ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Sửa Dịch Vụ -->
+<div class="modal fade" id="modalSuaDichVu" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-area="Admin" asp-controller="DichVu" asp-action="Sua" method="post">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold">Cập Nhật Dịch Vụ</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="maDichVu" id="suaMaDichVu" />
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Tên dịch vụ</label>
+                        <input type="text" name="tenDichVu" id="suaTenDichVu" class="form-control" required />
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Đơn vị tính</label>
+                            <input type="text" name="donViTinh" id="suaDonViTinh" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">Đơn giá (đ)</label>
+                            <input type="number" name="donGia" id="suaDonGia" class="form-control" min="0" step="1000" required />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Số lượng tồn kho</label>
+                        <input type="number" name="soLuongTon" id="suaSoLuongTon" class="form-control" min="0" required />
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="dangKinhDoanh" value="true" id="suaDangKinhDoanh" />
+                        <label class="form-check-label" for="suaDangKinhDoanh">Đang kinh doanh</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary fw-semibold">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const modalSua = document.getElementById("modalSuaDichVu");
+    if (modalSua) {
+        modalSua.addEventListener("show.bs.modal", function (event) {
+            const btn = event && event.relatedTarget;
+            if (!btn || !btn.getAttribute) return;
+
+            const maId = document.getElementById("suaMaDichVu");
+            const ten = document.getElementById("suaTenDichVu");
+            const dvt = document.getElementById("suaDonViTinh");
+            const gia = document.getElementById("suaDonGia");
+            const ton = document.getElementById("suaSoLuongTon");
+            const kd = document.getElementById("suaDangKinhDoanh");
+
+            if (maId) maId.value = btn.getAttribute("data-id") || "";
+            if (ten) ten.value = btn.getAttribute("data-ten") || "";
+            if (dvt) dvt.value = btn.getAttribute("data-dvt") || "";
+            if (gia) gia.value = btn.getAttribute("data-gia") || "0";
+            if (ton) ton.value = btn.getAttribute("data-ton") || "0";
+            if (kd) kd.checked = (btn.getAttribute("data-kinhdoanh") === "true");
+        });
+    }
+</script>

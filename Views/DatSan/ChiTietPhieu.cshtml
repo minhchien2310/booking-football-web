@@ -1,0 +1,123 @@
+﻿@model DatSanBanh.Models.DatSan
+@{
+    ViewData["Title"] = $"Chi tiết phiếu #{Model.MaDatSan}";
+    decimal tienSan = Model.GiaSan;
+    decimal tienGiam = Model.TienGiam;
+    decimal tongTien = Model.TongTien;
+    decimal tienCoc = Model.TienCoc;
+    decimal conLaiSauCoc = tongTien - tienCoc;
+    if (conLaiSauCoc < 0) conLaiSauCoc = 0;
+
+    var dsChiTietDv = Model.ChiTietDichVus?.ToList() ?? new List<DatSanBanh.Models.ChiTietDichVu>();
+    decimal tongTienDv = dsChiTietDv.Sum(x => x.SoLuong * x.DonGiaLucDat);
+
+    string trangThaiText = Model.TrangThai switch
+    {
+        "ChoThanhToan" => "Chờ thanh toán cọc",
+        "DaXacNhan" => "Đã xác nhận",
+        "DaCoc" => "Đã đặt cọc",
+        "HoanThanh" => "Hoàn thành",
+        "DaHuy" => "Đã hủy",
+        _ => Model.TrangThai ?? "Chờ xử lý"
+    };
+}
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-dark text-white d-flex flex-wrap justify-content-between align-items-center py-3 gap-2">
+            <div>
+                <h5 class="fw-bold mb-0">Chi Tiết Phiếu Đặt Sân #@Model.MaDatSan</h5>
+                <small class="text-light opacity-75">
+                    Sân: @(Model.MaSanNavigation?.TenSan ?? $"Mã sân #{Model.MaSan}")
+                    &bull; Ngày đá: @(Model.NgayDat?.ToString("dd/MM/yyyy"))
+                    &bull; Khung giờ: @string.Format("{0:hh\\:mm} - {1:hh\\:mm}", Model.GioBatDau, Model.GioKetThuc)
+                </small>
+            </div>
+            <span class="badge bg-success fs-6 px-3 py-2">@trangThaiText</span>
+        </div>
+
+        <div class="card-body p-4">
+            <h6 class="fw-bold mb-3">
+                <i class="bi bi-cup-straw text-success me-1"></i> Danh sách dịch vụ đi kèm
+            </h6>
+
+            @if (!dsChiTietDv.Any())
+            {
+                <div class="alert alert-light border small text-muted mb-4">
+                    Phiếu đặt sân này không có dịch vụ mua/thuê thêm.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive border rounded mb-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Tên dịch vụ</th>
+                                <th>Đơn vị</th>
+                                <th class="text-end">Đơn giá lúc đặt</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-end pe-3">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ct in dsChiTietDv)
+                            {
+                                var thanhTien = ct.SoLuong * ct.DonGiaLucDat;
+                                <tr>
+                                    <td class="ps-3 fw-semibold">@(ct.MaDichVuNavigation?.TenDichVu ?? $"Dịch vụ #{ct.MaDichVu}")</td>
+                                    <td>@(ct.MaDichVuNavigation?.DonViTinh ?? "")</td>
+                                    <td class="text-end">@ct.DonGiaLucDat.ToString("N0")đ</td>
+                                    <td class="text-center">@ct.SoLuong</td>
+                                    <td class="text-end pe-3 fw-semibold text-success">@thanhTien.ToString("N0")đ</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="row justify-content-end">
+                <div class="col-md-6 col-lg-5">
+                    <div class="border rounded p-3 bg-light">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Tiền thuê sân:</span>
+                            <span class="fw-semibold">@tienSan.ToString("N0")đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Tiền dịch vụ đi kèm:</span>
+                            <span class="fw-semibold">@tongTienDv.ToString("N0")đ</span>
+                        </div>
+                        @if (tienGiam > 0)
+                        {
+                            <div class="d-flex justify-content-between mb-2 text-success">
+                                <span>Giảm giá:</span>
+                                <span>-@tienGiam.ToString("N0")đ</span>
+                            </div>
+                        }
+                        <hr class="my-2" />
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-bold">Tổng tiền phiếu:</span>
+                            <span class="fw-bold fs-5 text-dark">@tongTien.ToString("N0")đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 text-primary">
+                            <span>Đã tính tiền cọc:</span>
+                            <span class="fw-semibold">-@tienCoc.ToString("N0")đ</span>
+                        </div>
+                        <hr class="my-2" />
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-success">Số tiền còn lại sau trừ cọc:</span>
+                            <span class="fw-bold fs-4 text-success">@conLaiSauCoc.ToString("N0")đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end gap-2">
+                <a asp-action="LichSu" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Quay lại lịch sử
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

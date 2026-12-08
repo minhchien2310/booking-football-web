@@ -1,19 +1,28 @@
 ﻿@model IEnumerable<DatSanBanh.Models.DatSan>
 @{
     ViewData["Title"] = "Quản lý đặt sân";
-    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
-    string? tt = ViewBag.TrangThaiHienTai as string;
+    Layout = "_LayoutAdmin";
+    string locHienTai = ViewBag.TrangThaiLoc as string ?? "All";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h5 class="fw-bold mb-0"><i class="bi bi-calendar2-check text-success me-2"></i>Danh Sách Phiếu Đặt Sân</h5>
-    <div class="btn-group btn-group-sm">
-        <a asp-action="Index" class="btn @(string.IsNullOrEmpty(tt) ? "btn-dark" : "btn-outline-dark")">Tất cả</a>
-        <a asp-action="Index" asp-route-trangThai="ChoThanhToan" class="btn @(tt == "ChoThanhToan" ? "btn-warning" : "btn-outline-warning")">Chờ cọc</a>
-        <a asp-action="Index" asp-route-trangThai="DaCoc" class="btn @(tt == "DaCoc" ? "btn-info" : "btn-outline-info")">Đã cọc</a>
-        <a asp-action="Index" asp-route-trangThai="DaNhanSan" class="btn @(tt == "DaNhanSan" ? "btn-primary" : "btn-outline-primary")">Đang đá</a>
-        <a asp-action="Index" asp-route-trangThai="HoanThanh" class="btn @(tt == "HoanThanh" ? "btn-success" : "btn-outline-success")">Hoàn thành</a>
-        <a asp-action="Index" asp-route-trangThai="DaHuy" class="btn @(tt == "DaHuy" ? "btn-secondary" : "btn-outline-secondary")">Đã hủy</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <h4 class="fw-bold mb-0">
+        <i class="bi bi-calendar2-check text-success me-2"></i>Danh Sách Phiếu Đặt Sân
+    </h4>
+
+    <div class="btn-group btn-group-sm" role="group">
+        <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="All"
+           class="btn @(locHienTai == "All" ? "btn-dark" : "btn-outline-dark")">Tất cả</a>
+        <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="ChoThanhToan"
+           class="btn @(locHienTai == "ChoThanhToan" ? "btn-warning" : "btn-outline-warning")">Chờ cọc</a>
+        <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="DaCoc"
+           class="btn @(locHienTai == "DaCoc" ? "btn-info" : "btn-outline-info")">Đã cọc</a>
+        <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="DaNhanSan"
+           class="btn @(locHienTai == "DaNhanSan" ? "btn-primary" : "btn-outline-primary")">Đang đá</a>
+        <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="HoanThanh"
+           class="btn @(locHienTai == "HoanThanh" ? "btn-success" : "btn-outline-success")">Hoàn thành</a>
+        <a asp-area="Admin" asp-controller="DatSan" asp-action="Index" asp-route-trangThai="DaHuy"
+           class="btn @(locHienTai == "DaHuy" ? "btn-secondary" : "btn-outline-secondary")">Đã hủy</a>
     </div>
 </div>
 
@@ -22,82 +31,89 @@
         <table class="table table-hover align-middle mb-0">
             <thead class="table-dark">
                 <tr>
-                    <th>Mã</th>
+                    <th class="ps-3">Mã</th>
                     <th>Khách hàng</th>
                     <th>Sân</th>
                     <th>Ngày &amp; Giờ</th>
-                    <th>Tổng tiền</th>
-                    <th>Cọc (30%)</th>
+                    <th class="text-end">Tổng tiền</th>
+                    <th class="text-end">Cọc (30%)</th>
                     <th>Trạng thái</th>
-                    <th class="text-end">Duyệt nhanh</th>
+                    <th class="text-end pe-3">Duyệt nhanh</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var item in Model)
+                @foreach (var don in Model)
                 {
+                    string badgeClass = don.TrangThai switch
+                    {
+                        "DaCoc" => "bg-info text-dark",
+                        "DaNhanSan" => "bg-primary",
+                        "HoanThanh" => "bg-success",
+                        "DaHuy" => "bg-secondary",
+                        _ => "bg-warning text-dark"
+                    };
+
+                    string trangThaiText = don.TrangThai switch
+                    {
+                        "ChoThanhToan" => "Chờ thanh toán cọc",
+                        "DaCoc" => "Đã cọc",
+                        "DaNhanSan" => "Đang đá",
+                        "HoanThanh" => "Hoàn thành",
+                        "DaHuy" => "Đã hủy",
+                        _ => don.TrangThai ?? "Chờ xử lý"
+                    };
+
                     <tr>
-                        <td class="fw-bold">#@item.MaDatSan</td>
+                        <td class="ps-3 fw-bold">#@don.MaDatSan</td>
                         <td>
-                            <div class="fw-semibold">@item.MaNguoiDungNavigation?.HoTen</div>
-                            <small class="text-muted">@item.MaNguoiDungNavigation?.SoDienThoai</small>
+                            <div class="fw-semibold">@(don.MaNguoiDungNavigation?.HoTen ?? $"Khách #{don.MaNguoiDung}")</div>
+                            <small class="text-muted">@(don.MaNguoiDungNavigation?.SoDienThoai ?? "")</small>
                         </td>
-                        <td class="fw-semibold">@item.MaSanNavigation?.TenSan</td>
+                        <td>@(don.MaSanNavigation?.TenSan ?? $"Sân #{don.MaSan}")</td>
                         <td>
-                            <div>@item.NgayDat?.ToString("dd/MM/yyyy")</div>
-                            <span class="badge bg-light text-dark border">@item.KhungGioText</span>
+                            <div>@string.Format("{0:dd/MM/yyyy}", don.NgayDat)</div>
+                            <span class="badge bg-light text-dark border">@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", don.GioBatDau, don.GioKetThuc)</span>
                         </td>
-                        <td class="fw-bold text-success">@item.TongTien.ToString("N0")đ</td>
-                        <td class="text-danger fw-semibold">@item.TienCoc.ToString("N0")đ</td>
-                        <td>
-                            @if (item.TrangThai == "ChoThanhToan")
+                        <td class="text-end fw-bold text-success">@don.TongTien.ToString("N0")đ</td>
+                        <td class="text-end fw-semibold text-danger">@don.TienCoc.ToString("N0")đ</td>
+                        <td><span class="badge @badgeClass">@trangThaiText</span></td>
+                        <td class="text-end pe-3 text-nowrap">
+                            <a asp-area="Admin" asp-controller="DatSan" asp-action="ChiTiet" asp-route-id="@don.MaDatSan"
+                               class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-receipt me-1"></i> Chi tiết
+                            </a>
+
+                            @if (don.TrangThai == "ChoThanhToan")
                             {
-                                <span class="badge bg-warning text-dark">Chờ thanh toán cọc</span>
-                            }
-                            else if (item.TrangThai == "DaCoc")
-                            {
-                                <span class="badge bg-info text-dark">Đã cọc</span>
-                            }
-                            else if (item.TrangThai == "DaNhanSan")
-                            {
-                                <span class="badge bg-primary">Đã nhận sân</span>
-                            }
-                            else if (item.TrangThai == "HoanThanh")
-                            {
-                                <span class="badge bg-success">Hoàn thành</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-secondary">Đã hủy</span>
-                            }
-                        </td>
-                        <td class="text-end">
-                            @if (item.TrangThai == "ChoThanhToan")
-                            {
-                                <form asp-action="DoiTrangThai" method="post" class="d-inline">
-                                    <input type="hidden" name="id" value="@item.MaDatSan" />
+                                <form asp-area="Admin" asp-controller="DatSan" asp-action="DoiTrangThai" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@don.MaDatSan" />
                                     <input type="hidden" name="trangThaiMoi" value="DaCoc" />
+                                    <input type="hidden" name="trangThaiLoc" value="@locHienTai" />
                                     <button type="submit" class="btn btn-success btn-sm">Duyệt đã cọc</button>
                                 </form>
-                                <form asp-action="DoiTrangThai" method="post" class="d-inline"
-                                      onsubmit="return confirm('Hủy phiếu #@item.MaDatSan?');">
-                                    <input type="hidden" name="id" value="@item.MaDatSan" />
+                                <form asp-area="Admin" asp-controller="DatSan" asp-action="DoiTrangThai" method="post" class="d-inline"
+                                      onsubmit="return confirm('Hủy phiếu #@don.MaDatSan?');">
+                                    <input type="hidden" name="id" value="@don.MaDatSan" />
                                     <input type="hidden" name="trangThaiMoi" value="DaHuy" />
+                                    <input type="hidden" name="trangThaiLoc" value="@locHienTai" />
                                     <button type="submit" class="btn btn-outline-danger btn-sm">Hủy</button>
                                 </form>
                             }
-                            else if (item.TrangThai == "DaCoc")
+                            else if (don.TrangThai == "DaCoc")
                             {
-                                <form asp-action="DoiTrangThai" method="post" class="d-inline">
-                                    <input type="hidden" name="id" value="@item.MaDatSan" />
+                                <form asp-area="Admin" asp-controller="DatSan" asp-action="DoiTrangThai" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@don.MaDatSan" />
                                     <input type="hidden" name="trangThaiMoi" value="DaNhanSan" />
+                                    <input type="hidden" name="trangThaiLoc" value="@locHienTai" />
                                     <button type="submit" class="btn btn-primary btn-sm">Khách nhận sân</button>
                                 </form>
                             }
-                            else if (item.TrangThai == "DaNhanSan")
+                            else if (don.TrangThai == "DaNhanSan")
                             {
-                                <form asp-action="DoiTrangThai" method="post" class="d-inline">
-                                    <input type="hidden" name="id" value="@item.MaDatSan" />
+                                <form asp-area="Admin" asp-controller="DatSan" asp-action="DoiTrangThai" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@don.MaDatSan" />
                                     <input type="hidden" name="trangThaiMoi" value="HoanThanh" />
+                                    <input type="hidden" name="trangThaiLoc" value="@locHienTai" />
                                     <button type="submit" class="btn btn-success btn-sm">Hoàn thành</button>
                                 </form>
                             }

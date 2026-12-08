@@ -10,53 +10,101 @@ namespace DatSanBanh.Areas.Admin.Controllers
     {
         QuanLyDatSanBanhContext db = new QuanLyDatSanBanhContext();
 
-        private bool LaAdmin()
+        private bool LaQuanTri()
         {
             var session = HttpContext.Session.GetString("NguoiDung");
             if (string.IsNullOrEmpty(session)) return false;
             var nd = JsonConvert.DeserializeObject<NguoiDung>(session);
-            return nd != null && (nd.VaiTro == "Admin" || nd.VaiTro == "QuanTri" || nd.VaiTro == "QuanTriVien" || nd.VaiTro == "NhanVien");
+            if (nd == null || string.IsNullOrWhiteSpace(nd.VaiTro)) return false;
+
+            var role = nd.VaiTro.Trim();
+            return role.Equals("QuanTri", StringComparison.OrdinalIgnoreCase)
+                || role.Equals("Admin", StringComparison.OrdinalIgnoreCase)
+                || role.Equals("NhanVien", StringComparison.OrdinalIgnoreCase);
         }
 
-        // 1. DANH SÁCH TẤT CẢ PHIẾU ĐẶT SÂN
-        public IActionResult Index(string? trangThai)
+        public IActionResult Index(string? trangThai = null)
         {
-            if (!LaAdmin())
+            if (!LaQuanTri())
+            {
+                TempData["Error"] = "Bạn không có quyền truy cập trang quản lý đặt sân!";
                 return RedirectToAction("DangNhap", "TaiKhoan", new { area = "" });
+            }
+
+            ViewBag.TrangThaiLoc = trangThai ?? "All";
 
             var query = db.DatSans
                 .Include(d => d.MaNguoiDungNavigation)
                 .Include(d => d.MaSanNavigation)
                 .AsQueryable();
 
-            if (!string.IsNullOrEmpty(trangThai))
+            if (!string.IsNullOrWhiteSpace(trangThai) && !trangThai.Equals("All", StringComparison.OrdinalIgnoreCase))
             {
                 query = query.Where(d => d.TrangThai == trangThai);
             }
 
-            ViewBag.TrangThaiHienTai = trangThai;
-            var dsDon = query.OrderByDescending(d => d.NgayTao).ToList();
+            var dsDon = query.OrderByDescending(d => d.MaDatSan).ToList();
             return View(dsDon);
         }
 
-        // 2. DUYỆT / CHUYỂN TRẠNG THÁI ĐƠN NHANH
-        [HttpPost]
-        public IActionResult DoiTrangThai(int id, string trangThaiMoi)
+        [HttpGet]
+        public IActionResult ChiTiet(int id)
         {
-            if (!LaAdmin())
-                return RedirectToAction("DangNhap", "TaiKhoan", new { area = "" });
-
-            var hopLe = new[] { "ChoThanhToan", "DaCoc", "DaNhanSan", "HoanThanh", "DaHuy" };
-            var don = db.DatSans.Find(id);
-
-            if (don != null && hopLe.Contains(trangThaiMoi))
+            if (!LaQuanTri())
             {
-                don.TrangThai = trangThaiMoi;
-                db.SaveChanges();
-                TempData["Success"] = $"Đã cập nhật phiếu #{don.MaDatSan} sang trạng thái mới.";
+                TempData["Error"] = "Bạn không có quyền truy cập trang quản lý đặt sân!";
+                return RedirectToAction("DangNhap", "TaiKhoan", new { area = "" });
             }
 
-            return RedirectToAction("Index");
+            var don = db.DatSans
+                .Include(d => d.MaNguoiDungNavigation)
+                .Include(d => d.MaSanNavigation)
+                .Include(d => d.ChiTietDichVus)
+                    .ThenInclude(ct => ct.MaDichVuNavigation)
+                .FirstOrDefault(d => d.MaDatSan == id);
+
+            if (don == null)
+            {
+                TempData["Error"] = "Không tìm thấy phiếu đặt sân!";
+                return RedirectToAction("Index");
+            }
+
+            return View(don);
+        }
+
+        [HttpPost]
+        public IActionResult DoiTrangThai(int id, string trangThaiMoi, string? trangThaiLoc = null)
+        {
+            if (!LaQuanTri())
+            {
+                TempData["Error"] = "Bạn không có quyền thực hiện thao tác này!";
+                return RedirectToAction("DangNhap", "TaiKhoan", new { area = "" });
+            }
+
+            var don = db.DatSans
+                .Include(d => d.ChiTietDichVus)
+                .FirstOrDefault(d => d.MaDatSan == id);
+
+            if (don != null)
+            {
+                if (trangThaiMoi == "DaHuy" && don.TrangThai != "DaHuy")
+                {
+                    foreach (var ct in don.ChiTietDichVus)
+                    {
+                        var dv = db.DichVus.Find(ct.MaDichVu);
+                        if (dv != null)
+                        {
+                            dv.SoLuongTon += ct.SoLuong;
+                        }
+                    }
+                }
+
+                don.TrangThai = trangThaiMoi;
+                db.SaveChanges();
+                TempData["Success"] = $"Đã cập nhật trạng thái phiếu #{don.MaDatSan}.";
+            }
+
+            return RedirectToAction("Index", new { trangThai = trangThaiLoc });
         }
     }
 }

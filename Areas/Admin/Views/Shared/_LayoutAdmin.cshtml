@@ -78,6 +78,12 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link @(currentController == "DichVu" ? "active" : "")"
+                       asp-area="Admin" asp-controller="DichVu" asp-action="Index">
+                        <i class="bi bi-cup-straw me-2"></i> Quản lý dịch vụ
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link @(currentController == "ThongBao" ? "active" : "")"
                        asp-area="Admin" asp-controller="ThongBao" asp-action="Index">
                         <i class="bi bi-megaphone me-2"></i> Quản lý thông báo

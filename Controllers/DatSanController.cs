@@ -465,6 +465,23 @@ namespace DatSanBanh.Controllers
                 .OrderByDescending(d => d.NgayTao)
                 .ToList();
 
+            // Nap du lieu goi dat san co dinh de view LichSu chia 2 tab rieng
+            var danhSachGoiCoDinh = db.DatSanCoDinhs
+                .Include(p => p.MaSanNavigation)
+                .Include(p => p.DatSans)
+                .Where(p => p.MaNguoiDung == maNd)
+                .OrderByDescending(p => p.MaDatSanCoDinh)
+                .ToList();
+
+            var maCacGoi = danhSachGoiCoDinh.Select(g => g.MaDatSanCoDinh).ToList();
+
+            ViewBag.DanhSachGoiCoDinh = danhSachGoiCoDinh;
+            ViewBag.ThanhToanCoDinh = db.ThanhToans
+                .Where(t => t.MaDatSanCoDinh.HasValue
+                         && maCacGoi.Contains(t.MaDatSanCoDinh.Value)
+                         && t.TrangThai == "ThanhCong")
+                .ToList();
+
             return View(dsDon);
         }
 
@@ -496,7 +513,70 @@ namespace DatSanBanh.Controllers
                 return RedirectToAction("LichSu");
             }
 
+            ViewBag.DanhSachThanhToan = db.ThanhToans
+                .Where(t => t.MaDatSan == don.MaDatSan)
+                .OrderByDescending(t => t.ThoiGianThanhToan)
+                .ToList();
+
             return View(don);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult XacNhanDaChuyenCoc(int id)
+        {
+            var nd = LayNguoiDungHienTai();
+            if (nd == null)
+            {
+                TempData["Error"] = "Vui lòng đăng nhập để xác nhận thanh toán cọc!";
+                return RedirectToAction("DangNhap", "TaiKhoan");
+            }
+
+            var nguoiDungDb = DamBaoNguoiDungTrongDb(nd);
+
+            var don = db.DatSans
+                .FirstOrDefault(d => d.MaDatSan == id && d.MaNguoiDung == nguoiDungDb.MaNguoiDung);
+
+            if (don == null)
+            {
+                TempData["Error"] = "Không tìm thấy phiếu đặt sân!";
+                return RedirectToAction("LichSu");
+            }
+
+            if (don.TrangThai == "DaHuy")
+            {
+                TempData["Error"] = "Phiếu đặt sân đã hủy, không thể xác nhận cọc.";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            decimal soTienCoc = don.TienCoc > 0
+                ? don.TienCoc
+                : Math.Round(don.TongTien * 0.3m, 0);
+
+            don.TienCoc = soTienCoc;
+            don.TrangThai = "DaCoc";
+
+            bool daGhiNhanCoc = db.ThanhToans.Any(t =>
+                t.MaDatSan == don.MaDatSan &&
+                t.LoaiThanhToan == "TienCoc" &&
+                t.TrangThai == "ThanhCong");
+
+            if (!daGhiNhanCoc && soTienCoc > 0)
+            {
+                db.ThanhToans.Add(new ThanhToan
+                {
+                    MaDatSan = don.MaDatSan,
+                    SoTien = soTienCoc,
+                    PhuongThuc = "VietQR",
+                    LoaiThanhToan = "TienCoc",
+                    TrangThai = "ThanhCong",
+                    ThoiGianThanhToan = DateTime.Now
+                });
+            }
+
+            db.SaveChanges();
+            TempData["Success"] = $"Đã xác nhận thanh toán tiền cọc {soTienCoc:N0}đ cho phiếu #{don.MaDatSan}.";
+            return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
         }
 
         [HttpPost]

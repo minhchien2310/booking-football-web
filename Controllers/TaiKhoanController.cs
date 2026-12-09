@@ -214,7 +214,6 @@ namespace DatSanBanh.Controllers
                 return LoiDangNhapNgoai("Không thể hoàn tất đăng nhập, vui lòng thử lại.");
             }
 
-            // Vào trang chủ trước; khi đặt sân chưa có SĐT mới yêu cầu cập nhật
             LuuSession(nd);
             return RedirectToAction("Index", "Home");
         }
@@ -430,6 +429,135 @@ namespace DatSanBanh.Controllers
 
             TempData["DangKyThanhCong"] = "Khôi phục mật khẩu thành công! Bạn có thể đăng nhập bằng mật khẩu mới.";
             return RedirectToAction(nameof(DangNhap));
+        }
+
+        // ================= 7. THÔNG TIN CÁ NHÂN =================
+        [HttpGet]
+        public IActionResult ThongTinCaNhan()
+        {
+            NguoiDung? dangNhap = LayNguoiDungDangNhap();
+            if (dangNhap == null)
+            {
+                TempData["Error"] = "Vui lòng đăng nhập để xem thông tin cá nhân!";
+                return RedirectToAction(nameof(DangNhap));
+            }
+
+            NguoiDung? nd = db.NguoiDungs.FirstOrDefault(x => x.MaNguoiDung == dangNhap.MaNguoiDung);
+            if (nd == null) return RedirectToAction(nameof(DangNhap));
+
+            return View(nd);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ThongTinCaNhan(string HoTen, string? SoDienThoai)
+        {
+            NguoiDung? dangNhap = LayNguoiDungDangNhap();
+            if (dangNhap == null)
+            {
+                TempData["Error"] = "Vui lòng đăng nhập để cập nhật thông tin!";
+                return RedirectToAction(nameof(DangNhap));
+            }
+
+            NguoiDung? nd = db.NguoiDungs.FirstOrDefault(x => x.MaNguoiDung == dangNhap.MaNguoiDung);
+            if (nd == null) return RedirectToAction(nameof(DangNhap));
+
+            string hoTenMoi = (HoTen ?? "").Trim();
+            if (string.IsNullOrEmpty(hoTenMoi))
+            {
+                ViewBag.Loi = "Vui lòng nhập họ và tên!";
+                return View(nd);
+            }
+
+            string sdtMoi = (SoDienThoai ?? "").Trim();
+            if (!string.IsNullOrEmpty(sdtMoi))
+            {
+                if (!Regex.IsMatch(sdtMoi, @"^0\d{9}$"))
+                {
+                    ViewBag.Loi = "Số điện thoại phải gồm 10 chữ số, bắt đầu bằng 0.";
+                    return View(nd);
+                }
+
+                if (db.NguoiDungs.Any(x => x.SoDienThoai == sdtMoi && x.MaNguoiDung != nd.MaNguoiDung))
+                {
+                    ViewBag.Loi = "Số điện thoại này đã được dùng cho tài khoản khác!";
+                    return View(nd);
+                }
+            }
+
+            nd.HoTen = hoTenMoi.Length > 100 ? hoTenMoi.Substring(0, 100) : hoTenMoi;
+            nd.SoDienThoai = string.IsNullOrEmpty(sdtMoi) ? null : sdtMoi;
+
+            db.SaveChanges();
+            LuuSession(nd);
+
+            TempData["Success"] = "Đã cập nhật thông tin cá nhân thành công!";
+            return RedirectToAction(nameof(ThongTinCaNhan));
+        }
+
+        // ================= 8. ĐỔI MẬT KHẨU =================
+        [HttpGet]
+        public IActionResult DoiMatKhau()
+        {
+            if (LayNguoiDungDangNhap() == null)
+            {
+                TempData["Error"] = "Vui lòng đăng nhập để đổi mật khẩu!";
+                return RedirectToAction(nameof(DangNhap));
+            }
+
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DoiMatKhau(string MatKhauHienTai, string MatKhauMoi, string XacNhanMatKhau)
+        {
+            NguoiDung? dangNhap = LayNguoiDungDangNhap();
+            if (dangNhap == null)
+            {
+                TempData["Error"] = "Vui lòng đăng nhập để đổi mật khẩu!";
+                return RedirectToAction(nameof(DangNhap));
+            }
+
+            NguoiDung? nd = db.NguoiDungs.FirstOrDefault(x => x.MaNguoiDung == dangNhap.MaNguoiDung);
+            if (nd == null) return RedirectToAction(nameof(DangNhap));
+
+            if (string.IsNullOrEmpty(MatKhauHienTai) || string.IsNullOrEmpty(MatKhauMoi) || string.IsNullOrEmpty(XacNhanMatKhau))
+            {
+                ViewBag.Loi = "Vui lòng nhập đầy đủ mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu!";
+                return View();
+            }
+
+            if (string.IsNullOrEmpty(nd.MatKhau))
+            {
+                ViewBag.Loi = "Tài khoản đăng nhập mạng xã hội chưa có mật khẩu hiện tại. Bạn có thể dùng chức năng Quên mật khẩu để đặt mật khẩu mới!";
+                return View();
+            }
+
+            if (nd.MatKhau != MatKhauHienTai)
+            {
+                ViewBag.Loi = "Mật khẩu hiện tại không chính xác!";
+                return View();
+            }
+
+            if (MatKhauMoi.Length < 6)
+            {
+                ViewBag.Loi = "Mật khẩu mới phải có tối thiểu 6 ký tự!";
+                return View();
+            }
+
+            if (MatKhauMoi != XacNhanMatKhau)
+            {
+                ViewBag.Loi = "Xác nhận mật khẩu mới không khớp!";
+                return View();
+            }
+
+            nd.MatKhau = MatKhauMoi;
+            db.SaveChanges();
+            LuuSession(nd);
+
+            TempData["Success"] = "Đổi mật khẩu thành công!";
+            return RedirectToAction(nameof(DoiMatKhau));
         }
 
         // ================= HÀM PHỤ =================

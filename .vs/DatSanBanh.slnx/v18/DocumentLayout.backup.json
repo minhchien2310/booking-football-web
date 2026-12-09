@@ -1,255 +1,255 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\Nam 4\\booking-football-web\\",
+  "WorkspaceRootPath": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\dichvu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\thongtincanhan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\thongtincanhan.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\doimatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\doimatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\dichvu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\dichvu\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\datsan\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\datsan\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\controllers\\dichvucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\dichvucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsan\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsan\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\controllers\\datsancodinhcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\datsancodinhcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsan\\chitietphieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\chitietphieu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\dichvu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\dichvu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\thongbao\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\thongbao\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\thongbao\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\thongbao\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\thongbao\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\thongbao\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\sanbong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\sanbong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\controllers\\thongbaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\thongbaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\controllers\\sanbongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\sanbongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsancodinh\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsancodinh\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsan\\timsantrong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\timsantrong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsancodinh\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsancodinh\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsancodinh\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsancodinh\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsancodinh\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\datsancodinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\datsancodinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\danhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\danhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\sanbong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\sanbong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\thanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\thanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\thongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\thongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\datsan\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\cauhinhhoatdong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\cauhinhhoatdong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\banggia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\banggia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\taikhoan\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\taikhoan\\datlaimatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\datlaimatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\datlaimatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\controllers\\datsancodinhcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\datsancodinhcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsan\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsancodinh\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsancodinh\\lichsu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsan\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\datsan\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\datsan\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\datsancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\controllers\\dichvucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\dichvucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\dichvu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\dichvu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\thongbao\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\thongbao\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\thongbao\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\thongbao\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\thongbao\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\thongbao\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\sanbong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\sanbong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\controllers\\thongbaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\thongbaocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\controllers\\sanbongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\controllers\\sanbongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsancodinh\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsancodinh\\datlich.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsan\\timsantrong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsan\\timsantrong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\datsancodinh\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\datsancodinh\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\datsancodinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\datsancodinh.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\danhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\danhgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\sanbong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\sanbong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\thanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\thanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\thongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\thongbao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\quanlydatsanbanhcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\banggia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\banggia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\quenmatkhau.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\taikhoan\\xacnhanotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\xacnhanotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\xacnhanotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\taikhoan\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\dangnhap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\taikhoan\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\dangky.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\MINH CHIEN\\AppData\\Roaming\\Microsoft\\UserSecrets\\9c132bb1-5fac-452c-b513-180dc6ca8fdf\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\datsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\datsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\datsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\sanbong\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\sanbong\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\sanbong\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\sanbong\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\sanbong\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\sanbong\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\PC\\AppData\\Roaming\\Microsoft\\UserSecrets\\9c132bb1-5fac-452c-b513-180dc6ca8fdf\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\taikhoan\\capnhatsodienthoai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\taikhoan\\capnhatsodienthoai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\taikhoan\\capnhatsodienthoai.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\nguoidung.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\magiamgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\magiamgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\magiamgia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\khoiphucmatkhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\khoiphucmatkhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\khoiphucmatkhau.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\vwcongnodatsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\vwcongnodatsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\vwcongnodatsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\nam 4\\booking-football-web\\areas\\admin\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|d:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\areas\\admin\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0C015248-8248-042B-C6B7-256B51119048}|DatSanBanh.csproj|solutionrelative:areas\\admin\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
@@ -260,645 +260,709 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "ChiTiet.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
-              "ViewState": "AgIAAKgAAAAAAAAAAAAowNEAAAAGAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSanCoDinh\\ChiTiet.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\ChiTiet.cshtml",
+              "RelativeToolTip": "Views\\DatSanCoDinh\\ChiTiet.cshtml",
+              "ViewState": "AgIAAH4AAAAAAAAAAAApwIwAAABfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-08T12:53:36.199Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-06T05:03:03.63Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "DatSanController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Controllers\\DatSanController.cs",
-              "RelativeDocumentMoniker": "Controllers\\DatSanController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Controllers\\DatSanController.cs",
-              "RelativeToolTip": "Controllers\\DatSanController.cs",
-              "ViewState": "AgIAAP8BAAAAAAAAAAAAABYCAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:13:23.399Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "DatLich.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\DatLich.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSan\\DatLich.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\DatLich.cshtml",
-              "RelativeToolTip": "Views\\DatSan\\DatLich.cshtml",
-              "ViewState": "AgIAAI8AAAAAAAAAAAAowLgAAAAJAAAAAAAAAA==",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DichVu\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\DichVu\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DichVu\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\DichVu\\Index.cshtml",
+              "ViewState": "AgIAALoAAAAAAAAAAAApwNEAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:37.039Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "_LayoutAdmin.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
-              "ViewState": "AgIAAGUAAAAAAAAAAAAswIMAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:18.057Z"
+              "WhenOpened": "2026-12-08T12:34:44.775Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "DatSanController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\DatSanController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DatSanController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\DatSanController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\DatSanController.cs",
-              "ViewState": "AgIAAP0AAAAAAAAAAAAowCYBAAABAAAAAAAAAA==",
+              "Title": "TaiKhoanController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\TaiKhoanController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TaiKhoanController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\TaiKhoanController.cs",
+              "RelativeToolTip": "Controllers\\TaiKhoanController.cs",
+              "ViewState": "AgIAAFsCAAAAAAAAAAA5wHACAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:12:50.664Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-01T23:13:29.109Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DoiMatKhau.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DoiMatKhau.cshtml",
+              "RelativeDocumentMoniker": "Views\\TaiKhoan\\DoiMatKhau.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DoiMatKhau.cshtml",
+              "RelativeToolTip": "Views\\TaiKhoan\\DoiMatKhau.cshtml",
+              "ViewState": "AgIAACkAAAAAAAAAAAAgwDgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-09T04:39:53.663Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\Index.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\DatSan\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\Index.cshtml*",
-              "RelativeToolTip": "Areas\\Admin\\Views\\DatSan\\Index.cshtml*",
-              "ViewState": "AgIAAIUAAAAAAAAAAAAowK4AAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:01.813Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "DichVuController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\DichVuController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DichVuController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\DichVuController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\DichVuController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABFAAAAAAAAAA==",
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAwwE8AAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:34:23.757Z"
+              "WhenOpened": "2026-12-02T00:23:30.694Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\DichVu\\Index.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\DichVu\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\DichVu\\Index.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\DichVu\\Index.cshtml",
-              "ViewState": "AgIAALAAAAAAAAAAAAAowNkAAAAJAAAAAAAAAA==",
+              "Title": "ThongTinCaNhan.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\ThongTinCaNhan.cshtml",
+              "RelativeDocumentMoniker": "Views\\TaiKhoan\\ThongTinCaNhan.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\ThongTinCaNhan.cshtml",
+              "RelativeToolTip": "Views\\TaiKhoan\\ThongTinCaNhan.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAmwFMAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-08T12:34:44.775Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T04:38:42.438Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "DashboardController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\DashboardController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DashboardController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\DashboardController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\DashboardController.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAgwBMAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:12:47.332Z"
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAgwL4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:43.452Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAF0BAAAAAAAAAAAgwHEBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:47.357Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "LichSu.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\LichSu.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSan\\LichSu.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\LichSu.cshtml",
-              "RelativeToolTip": "Views\\DatSan\\LichSu.cshtml",
-              "ViewState": "AgIAAEcAAAAAAAAAAAAowHAAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:39.783Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSan\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\Index.cshtml",
-              "RelativeToolTip": "Views\\DatSan\\Index.cshtml",
-              "ViewState": "AgIAAEcAAAAAAAAAAAAgwGEAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T08:58:53.548Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "DatSanCoDinhController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Controllers\\DatSanCoDinhController.cs",
-              "RelativeDocumentMoniker": "Controllers\\DatSanCoDinhController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Controllers\\DatSanCoDinhController.cs",
-              "RelativeToolTip": "Controllers\\DatSanCoDinhController.cs",
-              "ViewState": "AgIAAPIAAAAAAAAAAAAgwAwBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T04:59:44.678Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "DichVu.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\DichVu.cs",
-              "RelativeDocumentMoniker": "Models\\DichVu.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\DichVu.cs",
-              "RelativeToolTip": "Models\\DichVu.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:17.065Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "ChiTietPhieu.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\ChiTietPhieu.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSan\\ChiTietPhieu.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\ChiTietPhieu.cshtml",
-              "RelativeToolTip": "Views\\DatSan\\ChiTietPhieu.cshtml",
-              "ViewState": "AgIAAFEAAAAAAAAAAAAowHoAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-08T12:34:00.527Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:43.452Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "DatLich.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSanCoDinh\\DatLich.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSanCoDinh\\DatLich.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSanCoDinh\\DatLich.cshtml",
-              "RelativeToolTip": "Views\\DatSanCoDinh\\DatLich.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T05:02:27.36Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
               "Title": "HomeController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Controllers\\HomeController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\HomeController.cs",
               "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAA1wCEAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:13:26.241Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Sua.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
-              "ViewState": "AgIAADMAAAAAAAAAAAAAADkAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T06:18:40.884Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Index.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Index.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\SanBong\\Index.cshtml",
-              "ViewState": "AgIAACAAAAAAAAAAAAAgwDoAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:05.112Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "ThongBaoController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\ThongBaoController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\ThongBaoController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\ThongBaoController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\ThongBaoController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJkAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T06:17:06.05Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAAAGMAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T06:17:37.334Z"
+              "WhenOpened": "2026-12-01T23:13:26.241Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 16,
-              "Title": "Them.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAADcAAAAGAAAAAAAAAA==",
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\DatSan\\ChiTiet.cshtml",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAowNEAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T06:18:14.333Z"
+              "WhenOpened": "2026-12-08T12:53:36.199Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DatLaiMatKhau.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
+              "RelativeDocumentMoniker": "Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
+              "RelativeToolTip": "Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:13:56.422Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAswIMAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:18.057Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DatLich.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\DatLich.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSan\\DatLich.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\DatLich.cshtml",
+              "RelativeToolTip": "Views\\DatSan\\DatLich.cshtml",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAowLgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:37.039Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DatSanCoDinhController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\DatSanCoDinhController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DatSanCoDinhController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\DatSanCoDinhController.cs",
+              "RelativeToolTip": "Controllers\\DatSanCoDinhController.cs",
+              "ViewState": "AgIAAG0BAAAAAAAAAAAgwHwBAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T04:59:44.678Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "LichSu.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\LichSu.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSanCoDinh\\LichSu.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\LichSu.cshtml",
+              "RelativeToolTip": "Views\\DatSanCoDinh\\LichSu.cshtml",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAgwHMAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-09T04:09:04.325Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "DatSanController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\DatSanController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DatSanController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Controllers\\DatSanController.cs",
+              "RelativeToolTip": "Controllers\\DatSanController.cs",
+              "ViewState": "AgIAAEkCAAAAAAAAAAAgwF8CAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T04:17:08.032Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "LichSu.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\LichSu.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSan\\LichSu.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\LichSu.cshtml",
+              "RelativeToolTip": "Views\\DatSan\\LichSu.cshtml",
+              "ViewState": "AgIAABEBAAAAAAAAAAAgwCQBAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:39.783Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\DatSan\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\DatSan\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\DatSan\\Index.cshtml",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAowK4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:01.813Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "DatSanController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DatSanController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DatSanController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DatSanController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\DatSanController.cs",
+              "ViewState": "AgIAAP0AAAAAAAAAAAAowCYBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:12:50.664Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DichVuController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DichVuController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DichVuController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DichVuController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\DichVuController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T12:34:23.757Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAgwBMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T23:12:47.332Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 21,
-              "Title": "SanBongController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\SanBongController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\SanBongController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Controllers\\SanBongController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\SanBongController.cs",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAgwGwAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:12:53.708Z"
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSan\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\Index.cshtml",
+              "RelativeToolTip": "Views\\DatSan\\Index.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAgwGEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T08:58:53.548Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "TimSanTrong.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\TimSanTrong.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSan\\TimSanTrong.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\TimSanTrong.cshtml",
-              "RelativeToolTip": "Views\\DatSan\\TimSanTrong.cshtml",
-              "ViewState": "AgIAAOgAAAAAAAAAAAAgwAABAAAJAAAAAAAAAA==",
+              "DocumentIndex": 22,
+              "Title": "DichVu.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DichVu.cs",
+              "RelativeDocumentMoniker": "Models\\DichVu.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DichVu.cs",
+              "RelativeToolTip": "Models\\DichVu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T18:05:17.065Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "DatLich.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\DatLich.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSanCoDinh\\DatLich.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\DatLich.cshtml",
+              "RelativeToolTip": "Views\\DatSanCoDinh\\DatLich.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T09:26:21.158Z"
+              "WhenOpened": "2026-12-06T05:02:27.36Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Sua.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\ThongBao\\Sua.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAADkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T06:18:40.884Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\SanBong\\Index.cshtml",
+              "ViewState": "AgIAACAAAAAAAAAAAAAgwDoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:05.112Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 27,
-              "Title": "DatSanCoDinh.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\DatSanCoDinh.cs",
-              "RelativeDocumentMoniker": "Models\\DatSanCoDinh.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\DatSanCoDinh.cs",
-              "RelativeToolTip": "Models\\DatSanCoDinh.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAAA5wBAAAAAwAAAAAAAAAA==",
+              "Title": "ThongBaoController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\ThongBaoController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\ThongBaoController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\ThongBaoController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\ThongBaoController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJkAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:04:57.477Z"
+              "WhenOpened": "2026-12-06T06:17:06.05Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 25,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSanCoDinh\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSanCoDinh\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSanCoDinh\\Index.cshtml",
-              "RelativeToolTip": "Views\\DatSanCoDinh\\Index.cshtml",
-              "ViewState": "AgIAAFkAAAAAAAAAAAAgwHMAAAAGAAAAAAAAAA==",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\ThongBao\\Index.cshtml",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAAAGMAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T05:01:43.069Z"
+              "WhenOpened": "2026-12-06T06:17:37.334Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "ChiTiet.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSanCoDinh\\ChiTiet.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSanCoDinh\\ChiTiet.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSanCoDinh\\ChiTiet.cshtml",
-              "RelativeToolTip": "Views\\DatSanCoDinh\\ChiTiet.cshtml",
-              "ViewState": "AgIAACIAAAAAAAAAAAAgwDoAAAAGAAAAAAAAAA==",
+              "DocumentIndex": 23,
+              "Title": "Them.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\ThongBao\\Them.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAADcAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T05:03:03.63Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAALgAAAAAAAAAAAAgwNAAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:47.357Z"
+              "WhenOpened": "2026-12-06T06:18:14.333Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 28,
-              "Title": "DanhGia.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\DanhGia.cs",
-              "RelativeDocumentMoniker": "Models\\DanhGia.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\DanhGia.cs",
-              "RelativeToolTip": "Models\\DanhGia.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "SanBongController.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\SanBongController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\SanBongController.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Controllers\\SanBongController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\SanBongController.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAgwGwAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T04:40:15.312Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "SanBong.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\SanBong.cs",
-              "RelativeDocumentMoniker": "Models\\SanBong.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\SanBong.cs",
-              "RelativeToolTip": "Models\\SanBong.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAzwBIAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:30.056Z"
+              "WhenOpened": "2026-12-01T23:12:53.708Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 30,
-              "Title": "ThanhToan.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\ThanhToan.cs",
-              "RelativeDocumentMoniker": "Models\\ThanhToan.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\ThanhToan.cs",
-              "RelativeToolTip": "Models\\ThanhToan.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:32.835Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ThongBao.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\ThongBao.cs",
-              "RelativeDocumentMoniker": "Models\\ThongBao.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\ThongBao.cs",
-              "RelativeToolTip": "Models\\ThongBao.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:35.788Z"
+              "Title": "TimSanTrong.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\TimSanTrong.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSan\\TimSanTrong.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSan\\TimSanTrong.cshtml",
+              "RelativeToolTip": "Views\\DatSan\\TimSanTrong.cshtml",
+              "ViewState": "AgIAAOgAAAAAAAAAAAAgwAABAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T09:26:21.158Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 32,
-              "Title": "QuanLyDatSanBanhContext.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
-              "RelativeDocumentMoniker": "Models\\QuanLyDatSanBanhContext.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
-              "RelativeToolTip": "Models\\QuanLyDatSanBanhContext.cs",
-              "ViewState": "AgIAAEEBAAAAAAAAAAAYwGkBAAAnAAAAAAAAAA==",
+              "Title": "DatSanCoDinh.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSanCoDinh.cs",
+              "RelativeDocumentMoniker": "Models\\DatSanCoDinh.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSanCoDinh.cs",
+              "RelativeToolTip": "Models\\DatSanCoDinh.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA5wBAAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:00:33.7Z"
+              "WhenOpened": "2026-12-02T18:04:57.477Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\DatSanCoDinh\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\DatSanCoDinh\\Index.cshtml",
+              "RelativeToolTip": "Views\\DatSanCoDinh\\Index.cshtml",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAgwHMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T05:01:43.069Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 33,
-              "Title": "ChiTiet.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\ChiTiet.cshtml",
-              "RelativeDocumentMoniker": "Views\\DatSan\\ChiTiet.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\DatSan\\ChiTiet.cshtml",
-              "RelativeToolTip": "Views\\DatSan\\ChiTiet.cshtml",
-              "ViewState": "AgIAAEkAAAAAAAAAAAAgwGUAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T08:59:11.698Z"
+              "Title": "DanhGia.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DanhGia.cs",
+              "RelativeDocumentMoniker": "Models\\DanhGia.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DanhGia.cs",
+              "RelativeToolTip": "Models\\DanhGia.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T04:40:15.312Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 34,
-              "Title": "CauHinhHoatDong.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\CauHinhHoatDong.cs",
-              "RelativeDocumentMoniker": "Models\\CauHinhHoatDong.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\CauHinhHoatDong.cs",
-              "RelativeToolTip": "Models\\CauHinhHoatDong.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAYAAAAAAAAAA==",
+              "Title": "SanBong.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\SanBong.cs",
+              "RelativeDocumentMoniker": "Models\\SanBong.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\SanBong.cs",
+              "RelativeToolTip": "Models\\SanBong.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwBIAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:04:22.101Z"
+              "WhenOpened": "2026-12-02T18:05:30.056Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 35,
-              "Title": "BangGia.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\BangGia.cs",
-              "RelativeDocumentMoniker": "Models\\BangGia.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\BangGia.cs",
-              "RelativeToolTip": "Models\\BangGia.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAuAAAAAAAAAA==",
+              "Title": "ThanhToan.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\ThanhToan.cs",
+              "RelativeDocumentMoniker": "Models\\ThanhToan.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\ThanhToan.cs",
+              "RelativeToolTip": "Models\\ThanhToan.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:00:37.288Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "_ViewImports.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\_ViewImports.cshtml",
-              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\_ViewImports.cshtml",
-              "RelativeToolTip": "Views\\_ViewImports.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T17:58:53.644Z"
+              "WhenOpened": "2026-12-02T18:05:32.835Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 36,
-              "Title": "QuenMatKhau.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\QuenMatKhau.cshtml",
-              "RelativeDocumentMoniker": "Views\\TaiKhoan\\QuenMatKhau.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\QuenMatKhau.cshtml",
-              "RelativeToolTip": "Views\\TaiKhoan\\QuenMatKhau.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T21:12:25.263Z"
+              "Title": "ThongBao.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\ThongBao.cs",
+              "RelativeDocumentMoniker": "Models\\ThongBao.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\ThongBao.cs",
+              "RelativeToolTip": "Models\\ThongBao.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T18:05:35.788Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 37,
-              "Title": "DatLaiMatKhau.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
-              "RelativeDocumentMoniker": "Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
-              "RelativeToolTip": "Views\\TaiKhoan\\DatLaiMatKhau.cshtml",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAgwCkAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T21:13:56.422Z"
+              "Title": "QuanLyDatSanBanhContext.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
+              "RelativeDocumentMoniker": "Models\\QuanLyDatSanBanhContext.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\QuanLyDatSanBanhContext.cs",
+              "RelativeToolTip": "Models\\QuanLyDatSanBanhContext.cs",
+              "ViewState": "AgIAAEEBAAAAAAAAAAAYwGkBAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T18:00:33.7Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "BangGia.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\BangGia.cs",
+              "RelativeDocumentMoniker": "Models\\BangGia.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\BangGia.cs",
+              "RelativeToolTip": "Models\\BangGia.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T18:00:37.288Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 40,
-              "Title": "DangNhap.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\DangNhap.cshtml",
-              "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangNhap.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\DangNhap.cshtml",
-              "RelativeToolTip": "Views\\TaiKhoan\\DangNhap.cshtml",
-              "ViewState": "AgIAAGsAAAAAAAAAAAAgwIcAAAAGAAAAAAAAAA==",
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:54.089Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "DangKy.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\DangKy.cshtml",
-              "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangKy.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\DangKy.cshtml",
-              "RelativeToolTip": "Views\\TaiKhoan\\DangKy.cshtml",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAuwDIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:51.547Z"
+              "WhenOpened": "2026-12-02T17:58:53.644Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 39,
-              "Title": "XacNhanOtp.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\XacNhanOtp.cshtml",
-              "RelativeDocumentMoniker": "Views\\TaiKhoan\\XacNhanOtp.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\XacNhanOtp.cshtml",
-              "RelativeToolTip": "Views\\TaiKhoan\\XacNhanOtp.cshtml",
-              "ViewState": "AgIAABoAAAAAAAAAAAAgwDYAAAAGAAAAAAAAAA==",
+              "Title": "QuenMatKhau.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\QuenMatKhau.cshtml",
+              "RelativeDocumentMoniker": "Views\\TaiKhoan\\QuenMatKhau.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\QuenMatKhau.cshtml",
+              "RelativeToolTip": "Views\\TaiKhoan\\QuenMatKhau.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T21:13:10.672Z"
+              "WhenOpened": "2026-12-02T21:12:25.263Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 42,
-              "Title": "Error.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\Shared\\Error.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\Shared\\Error.cshtml",
-              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "DangNhap.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangNhap.cshtml",
+              "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangNhap.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangNhap.cshtml",
+              "RelativeToolTip": "Views\\TaiKhoan\\DangNhap.cshtml",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAgwIcAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T04:34:10.621Z"
+              "WhenOpened": "2026-12-01T23:13:54.089Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 43,
-              "Title": "_ValidationScriptsPartial.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "DangKy.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangKy.cshtml",
+              "RelativeDocumentMoniker": "Views\\TaiKhoan\\DangKy.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\DangKy.cshtml",
+              "RelativeToolTip": "Views\\TaiKhoan\\DangKy.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAuwDIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T04:34:09.887Z"
+              "WhenOpened": "2026-12-01T23:13:51.547Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "XacNhanOtp.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\XacNhanOtp.cshtml",
+              "RelativeDocumentMoniker": "Views\\TaiKhoan\\XacNhanOtp.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\XacNhanOtp.cshtml",
+              "RelativeToolTip": "Views\\TaiKhoan\\XacNhanOtp.cshtml",
+              "ViewState": "AgIAABoAAAAAAAAAAAAgwDYAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T21:13:10.672Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 44,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T04:34:10.621Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-06T04:34:09.887Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
               "Title": "secrets.json",
               "DocumentMoniker": "C:\\Users\\MINH CHIEN\\AppData\\Roaming\\Microsoft\\UserSecrets\\9c132bb1-5fac-452c-b513-180dc6ca8fdf\\secrets.json",
               "ToolTip": "C:\\Users\\MINH CHIEN\\AppData\\Roaming\\Microsoft\\UserSecrets\\9c132bb1-5fac-452c-b513-180dc6ca8fdf\\secrets.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-02T18:59:49.344Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAgwB4AAABPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:12:58.124Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 46,
-              "Title": "DatSan.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\DatSan.cs",
-              "RelativeDocumentMoniker": "Models\\DatSan.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\DatSan.cs",
-              "RelativeToolTip": "Models\\DatSan.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABoAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:04:43.369Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 48,
-              "Title": "Them.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Them.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Them.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Them.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\SanBong\\Them.cshtml",
-              "ViewState": "AgIAADUAAAAAAAAAAAAYwFwAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:10.726Z"
+              "WhenOpened": "2026-12-02T18:59:49.344Z",
+              "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
               "DocumentIndex": 47,
-              "Title": "Sua.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
-              "RelativeToolTip": "Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAgwGQAAAB9AAAAAAAAAA==",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAgwB4AAABPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:13:07.75Z"
+              "WhenOpened": "2026-12-01T23:12:58.124Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "DatSan.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSan.cs",
+              "RelativeDocumentMoniker": "Models\\DatSan.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\DatSan.cs",
+              "RelativeToolTip": "Models\\DatSan.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABoAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T18:04:43.369Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Them.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Them.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Them.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Them.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\SanBong\\Them.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAAAYwFwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:10.726Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 49,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAADUAAAAAAAAAAAAAAE8AAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T00:23:30.694Z"
+              "Title": "Sua.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\SanBong\\Sua.cshtml",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAgwGQAAAB9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T23:13:07.75Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 51,
               "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\appsettings.json",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\appsettings.json",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\appsettings.json",
               "RelativeToolTip": "appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-02T17:56:29.153Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 50,
-              "Title": "TaiKhoanController.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Controllers\\TaiKhoanController.cs",
-              "RelativeDocumentMoniker": "Controllers\\TaiKhoanController.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Controllers\\TaiKhoanController.cs",
-              "RelativeToolTip": "Controllers\\TaiKhoanController.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAAAAANUBAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T23:13:29.109Z"
+              "WhenOpened": "2026-12-02T17:56:29.153Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 54,
               "Title": "appsettings.Development.json",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\appsettings.Development.json",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\appsettings.Development.json",
               "RelativeDocumentMoniker": "appsettings.Development.json",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\appsettings.Development.json",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\appsettings.Development.json",
               "RelativeToolTip": "appsettings.Development.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAACBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-02T17:56:25.229Z"
+              "WhenOpened": "2026-12-02T17:56:25.229Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -908,115 +972,125 @@
               "ToolTip": "C:\\Users\\PC\\AppData\\Roaming\\Microsoft\\UserSecrets\\9c132bb1-5fac-452c-b513-180dc6ca8fdf\\secrets.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-02T08:51:22.083Z"
+              "WhenOpened": "2026-12-02T08:51:22.083Z",
+              "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
               "DocumentIndex": 53,
               "Title": "CapNhatSoDienThoai.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\CapNhatSoDienThoai.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\CapNhatSoDienThoai.cshtml",
               "RelativeDocumentMoniker": "Views\\TaiKhoan\\CapNhatSoDienThoai.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\TaiKhoan\\CapNhatSoDienThoai.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\TaiKhoan\\CapNhatSoDienThoai.cshtml",
               "RelativeToolTip": "Views\\TaiKhoan\\CapNhatSoDienThoai.cshtml",
               "ViewState": "AgIAACEAAAAAAAAAAAAgwD0AAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T18:31:05.238Z"
+              "WhenOpened": "2026-12-02T18:31:05.238Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 55,
               "Title": "NguoiDung.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\NguoiDung.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\NguoiDung.cs",
               "RelativeDocumentMoniker": "Models\\NguoiDung.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\NguoiDung.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\NguoiDung.cs",
               "RelativeToolTip": "Models\\NguoiDung.cs",
               "ViewState": "AgIAACEAAAAAAAAAAAAowCYAAAA6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:26.684Z"
+              "WhenOpened": "2026-12-02T18:05:26.684Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 57,
               "Title": "KhoiPhucMatKhau.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\KhoiPhucMatKhau.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\KhoiPhucMatKhau.cs",
               "RelativeDocumentMoniker": "Models\\KhoiPhucMatKhau.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\KhoiPhucMatKhau.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\KhoiPhucMatKhau.cs",
               "RelativeToolTip": "Models\\KhoiPhucMatKhau.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:21.06Z"
+              "WhenOpened": "2026-12-02T18:05:21.06Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 56,
               "Title": "MaGiamGia.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\MaGiamGia.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\MaGiamGia.cs",
               "RelativeDocumentMoniker": "Models\\MaGiamGia.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\MaGiamGia.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\MaGiamGia.cs",
               "RelativeToolTip": "Models\\MaGiamGia.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:24.081Z"
+              "WhenOpened": "2026-12-02T18:05:24.081Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 58,
               "Title": "launchSettings.json",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Properties\\launchSettings.json",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Properties\\launchSettings.json",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Properties\\launchSettings.json",
               "RelativeToolTip": "Properties\\launchSettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-02T18:39:23.815Z"
+              "WhenOpened": "2026-12-02T18:39:23.815Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 59,
               "Title": "VwCongNoDatSan.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\VwCongNoDatSan.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\VwCongNoDatSan.cs",
               "RelativeDocumentMoniker": "Models\\VwCongNoDatSan.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\VwCongNoDatSan.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\VwCongNoDatSan.cs",
               "RelativeToolTip": "Models\\VwCongNoDatSan.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T18:05:37.954Z"
+              "WhenOpened": "2026-12-02T18:05:37.954Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 60,
               "Title": "ErrorViewModel.cs",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Models\\ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\ErrorViewModel.cs",
               "RelativeDocumentMoniker": "Models\\ErrorViewModel.cs",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Models\\ErrorViewModel.cs",
               "RelativeToolTip": "Models\\ErrorViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T17:56:10.419Z"
+              "WhenOpened": "2026-12-02T17:56:10.419Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 61,
               "Title": "_ViewStart.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Views\\_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\_ViewStart.cshtml",
               "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Views\\_ViewStart.cshtml",
               "RelativeToolTip": "Views\\_ViewStart.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T17:58:54.558Z"
+              "WhenOpened": "2026-12-02T17:58:54.558Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 62,
               "Title": "_ViewStart.cshtml",
-              "DocumentMoniker": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\_ViewStart.cshtml",
               "RelativeDocumentMoniker": "Areas\\Admin\\Views\\_ViewStart.cshtml",
-              "ToolTip": "D:\\Nam 4\\booking-football-web\\Areas\\Admin\\Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\th\u1EF1c t\u1EADp chuy\u00EAn ng\u00E0nh\\booking-football-web\\Areas\\Admin\\Views\\_ViewStart.cshtml",
               "RelativeToolTip": "Areas\\Admin\\Views\\_ViewStart.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-01T23:25:09.666Z"
+              "WhenOpened": "2026-12-01T23:25:09.666Z",
+              "OwnerCaption": "%2"
             }
           ]
         }

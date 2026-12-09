@@ -1,7 +1,5 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Trang chủ";
-    var thongBaos = ViewBag.ThongBao as List<DatSanBanh.Models.ThongBao>;
     var sanBongs = ViewBag.ds as List<DatSanBanh.Models.SanBong>;
     var bangGias = ViewBag.BangGia as List<DatSanBanh.Models.BangGia>;
 }
@@ -58,39 +56,6 @@
                 </form>
             </div>
         </div>
-    </section>
-}
-
-@if (thongBaos != null && thongBaos.Any())
-{
-    <section class="mb-4">
-        <div class="d-flex align-items-center justify-content-between mb-2">
-            <h6 class="fw-bold text-uppercase text-success mb-0">
-                <i class="bi bi-bell-fill me-1"></i> Thông Báo Từ Ban Quản Lý (@thongBaos.Count)
-            </h6>
-        </div>
-        @foreach (var tb in thongBaos)
-        {
-            <div class="alert bg-white border border-start border-4 border-success shadow-sm d-flex flex-wrap justify-content-between align-items-start gap-3 mb-2">
-                <div class="d-flex gap-3 align-items-start">
-                    <i class="bi bi-megaphone-fill text-success fs-5 mt-1"></i>
-                    <div>
-                        <h6 class="fw-bold mb-1">@tb.TieuDe</h6>
-                        <p class="mb-1 small text-muted" style="white-space: pre-line;">@tb.NoiDung</p>
-                        @if (tb.TuNgay.HasValue || tb.DenNgay.HasValue)
-                        {
-                            <small class="text-secondary">
-                                <i class="bi bi-calendar-range me-1"></i>
-                                Áp dụng: @(tb.TuNgay?.ToString("dd/MM/yyyy") ?? "Nay") - @(tb.DenNgay?.ToString("dd/MM/yyyy") ?? "Vô thời hạn")
-                            </small>
-                        }
-                    </div>
-                </div>
-                <span class="badge bg-light text-secondary border text-nowrap">
-                    @tb.NgayTao.ToString("dd/MM/yyyy HH:mm")
-                </span>
-            </div>
-        }
     </section>
 }
 

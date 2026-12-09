@@ -5,6 +5,19 @@
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    List<ThongBao> dsThongBaoHieuLuc;
+    using (var dbLayout = new QuanLyDatSanBanhContext())
+    {
+        var homNayLayout = DateTime.Today;
+        dsThongBaoHieuLuc = dbLayout.ThongBaos
+            .Where(t => (t.HienThi ?? false)
+                     && (!t.TuNgay.HasValue || t.TuNgay.Value.Date <= homNayLayout)
+                     && (!t.DenNgay.HasValue || t.DenNgay.Value.Date >= homNayLayout))
+            .OrderByDescending(t => t.NgayTao)
+            .Take(10)
+            .ToList();
+    }
 }
 <!DOCTYPE html>
 <html lang="vi">
@@ -83,6 +96,60 @@
             border-bottom: 3px solid var(--pitch-green);
         }
 
+        .user-pill-btn {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border-radius: 50rem;
+            padding: 5px 14px;
+            transition: all 0.2s ease;
+        }
+
+            .user-pill-btn:hover,
+            .user-pill-btn:focus {
+                background-color: rgba(22, 163, 74, 0.22);
+                border-color: #22c55e;
+                color: #ffffff;
+            }
+
+        .bell-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+            .bell-btn:hover,
+            .bell-btn:focus {
+                background-color: rgba(22, 163, 74, 0.22);
+                border-color: #22c55e;
+                color: #ffffff;
+            }
+
+        .account-dropdown-menu {
+            min-width: 265px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+            overflow: hidden;
+        }
+
+            .account-dropdown-menu .dropdown-item {
+                padding: 10px 16px;
+                font-size: 0.92rem;
+                font-weight: 500;
+            }
+
+                .account-dropdown-menu .dropdown-item:hover {
+                    background-color: #f0fdf4;
+                }
+
         footer {
             margin-top: auto;
             background-color: var(--pitch-black);
@@ -142,21 +209,121 @@
                             }
                             else
                             {
-                                NguoiDung nd = JsonConvert.DeserializeObject<NguoiDung>(session);
-                                if (nd.VaiTro == "QuanTri" || nd.VaiTro == "NhanVien")
+                                NguoiDung? nd = JsonConvert.DeserializeObject<NguoiDung>(session);
+                                string tenHienThi = !string.IsNullOrWhiteSpace(nd?.HoTen) ? nd.HoTen : "Người dùng";
+                                string taiKhoanHienThi = !string.IsNullOrWhiteSpace(nd?.SoDienThoai)
+                                    ? nd.SoDienThoai
+                                    : (!string.IsNullOrWhiteSpace(nd?.Email) ? nd.Email : $"ND#{nd?.MaNguoiDung}");
+
+                                if (nd?.VaiTro == "QuanTri" || nd?.VaiTro == "NhanVien")
                                 {
                                     <a class="btn btn-outline-success btn-sm fw-semibold"
                                        asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
                                         <i class="bi bi-speedometer2 me-1"></i> Quản trị
                                     </a>
                                 }
-                                <span class="text-light small me-1">
-                                    <i class="bi bi-person-circle text-success me-1"></i>@nd.HoTen
-                                </span>
-                                <a class="btn btn-outline-light btn-sm"
-                                   asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat">Đăng xuất</a>
+
+                                <!-- 1. Dropdown tài khoản bấm xổ ra -->
+                                <div class="dropdown">
+                                    <button type="button"
+                                            class="btn user-pill-btn dropdown-toggle d-flex align-items-center gap-2"
+                                            data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                        <i class="bi bi-person-circle fs-5 text-success"></i>
+                                        <div class="text-start lh-sm">
+                                            <div class="fw-semibold small">@tenHienThi</div>
+                                            <div class="text-secondary" style="font-size: 0.7rem;">@taiKhoanHienThi</div>
+                                        </div>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-menu-end account-dropdown-menu py-0 mt-2">
+                                        <li class="px-3 py-2 bg-light border-bottom">
+                                            <div class="small text-dark mb-1">
+                                                <i class="bi bi-person-vcard-fill text-secondary me-2"></i>Họ và tên:
+                                                <strong>@tenHienThi</strong>
+                                            </div>
+                                            <div class="small text-dark">
+                                                <i class="bi bi-person-badge-fill text-secondary me-2"></i>Tài khoản:
+                                                <strong>@taiKhoanHienThi</strong>
+                                            </div>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item" asp-area="" asp-controller="TaiKhoan" asp-action="ThongTinCaNhan">
+                                                <i class="bi bi-person-fill text-secondary me-2"></i> Thông tin cá nhân
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" asp-area="" asp-controller="TaiKhoan" asp-action="DoiMatKhau">
+                                                <i class="bi bi-lock-fill text-secondary me-2"></i> Đổi mật khẩu
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider my-0" /></li>
+                                        <li>
+                                            <a class="dropdown-item text-danger fw-semibold" asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat">
+                                                <i class="bi bi-box-arrow-right me-2"></i> Đăng xuất
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             }
                         }
+
+                        <!-- 2. Chuông thông báo (luôn nằm ngoài cùng bên phải) -->
+                        <div class="dropdown">
+                            <button type="button"
+                                    class="btn bell-btn position-relative"
+                                    data-bs-toggle="dropdown"
+                                    data-bs-auto-close="outside"
+                                    aria-expanded="false"
+                                    title="Thông báo">
+                                <i class="bi bi-bell-fill"></i>
+                                @if (dsThongBaoHieuLuc.Count > 0)
+                                {
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                          style="font-size: 0.62rem;">
+                                        @dsThongBaoHieuLuc.Count
+                                    </span>
+                                }
+                            </button>
+
+                            <div class="dropdown-menu dropdown-menu-end account-dropdown-menu p-0 mt-2" style="width: 340px;">
+                                <div class="px-3 py-2 border-bottom bg-light d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold small text-dark">
+                                        <i class="bi bi-megaphone-fill text-success me-1"></i> Thông báo từ Ban Quản Lý
+                                    </span>
+                                    <span class="badge bg-success-subtle text-success">@dsThongBaoHieuLuc.Count</span>
+                                </div>
+                                <div style="max-height: 320px; overflow-y: auto;">
+                                    @if (!dsThongBaoHieuLuc.Any())
+                                    {
+                                        <div class="px-3 py-4 text-center small text-muted">
+                                            Hiện chưa có thông báo mới nào.
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        foreach (var tb in dsThongBaoHieuLuc)
+                                        {
+                                            <div class="px-3 py-2 border-bottom text-wrap">
+                                                <div class="fw-semibold small text-dark">@tb.TieuDe</div>
+                                                <div class="small text-muted mt-1" style="white-space: pre-line;">@tb.NoiDung</div>
+                                                <div class="d-flex justify-content-between align-items-center text-secondary mt-1" style="font-size: 0.72rem;">
+                                                    <span>
+                                                        @if (tb.TuNgay.HasValue || tb.DenNgay.HasValue)
+                                                        {
+                                                            <i class="bi bi-calendar-range me-1"></i>
+                                                            @($"{tb.TuNgay?.ToString("dd/MM/yyyy") ?? "Nay"} - {tb.DenNgay?.ToString("dd/MM/yyyy") ?? "Vô thời hạn"}")
+                                                        }
+                                                    </span>
+                                                    <span><i class="bi bi-clock me-1"></i>@tb.NgayTao.ToString("dd/MM/yyyy HH:mm")</span>
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

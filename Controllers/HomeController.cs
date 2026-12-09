@@ -9,15 +9,6 @@ namespace DatSanBanh.Controllers
 
         public IActionResult Index()
         {
-            var homNay = DateTime.Today;
-
-            ViewBag.ThongBao = db.ThongBaos
-                .Where(t => (t.HienThi ?? true)
-                         && (!t.TuNgay.HasValue || t.TuNgay.Value.Date <= homNay)
-                         && (!t.DenNgay.HasValue || t.DenNgay.Value.Date >= homNay))
-                .OrderByDescending(t => t.NgayTao)
-                .ToList();
-
             ViewBag.ds = db.SanBongs
                 .Where(s => s.TrangThai == "HoatDong")
                 .ToList();

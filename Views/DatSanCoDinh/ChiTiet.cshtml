@@ -1,55 +1,220 @@
 ﻿@model DatSanBanh.Models.DatSanCoDinh
 @{
-    ViewData["Title"] = $"Chi tiết phiếu cố định #{Model.MaDatSanCoDinh}";
+    ViewData["Title"] = $"Chi tiết gói cố định #{Model.MaDatSanCoDinh}";
+
+    decimal tongTienChung = Model.TongTien;
+
+    var dsThanhToan = ViewBag.DanhSachThanhToan as IEnumerable<DatSanBanh.Models.ThanhToan>
+                      ?? Enumerable.Empty<DatSanBanh.Models.ThanhToan>();
+
+    decimal tongDaTra = dsThanhToan
+        .Where(t => t.TrangThai == "ThanhCong")
+        .Sum(t => t.SoTien);
+
+    bool daThanhToan100 = Model.TrangThai == "HoanThanh"
+                       || tongDaTra >= tongTienChung;
+
+    decimal soTienCanThanhToan = daThanhToan100 ? 0m : tongTienChung;
+    decimal daTraHienThi = daThanhToan100 ? tongTienChung : 0m;
+    decimal conLaiPhaiTra = daThanhToan100 ? 0m : tongTienChung;
+
+    string trangThaiText = Model.TrangThai switch
+    {
+        "DaHuy" => "Đã hủy",
+        "HoanThanh" => "Đã thanh toán",
+        _ => daThanhToan100 ? "Đã thanh toán" : "Chờ thanh toán"
+    };
+
+    string badgeClass = Model.TrangThai == "DaHuy"
+        ? "bg-danger"
+        : (daThanhToan100 ? "bg-success" : "bg-warning text-dark");
+
+    string bankCode = "TCB";
+    string bankName = "Techcombank";
+    string accountNo = "23102323232323";
+    string accountName = "NGUYEN MINH CHIEN";
+    string transferNote = $"TT CODINH {Model.MaDatSanCoDinh}";
+    long amountLong = (long)Math.Round(soTienCanThanhToan, 0);
+
+    string vietQrUrl = $"https://img.vietqr.io/image/{bankCode}-{accountNo}-compact2.png" +
+                       $"?amount={amountLong}&addInfo={Uri.EscapeDataString(transferNote)}&accountName={Uri.EscapeDataString(accountName)}";
+
+    var dsBuoi = Model.DatSans?.OrderBy(b => b.NgayDat).ThenBy(b => b.GioBatDau).ToList()
+                 ?? new List<DatSanBanh.Models.DatSan>();
 }
 
 <div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="fw-bold mb-0">Phiếu Đặt Sân Cố Định #@Model.MaDatSanCoDinh</h4>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-1"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-3">
+            <h4 class="fw-bold mb-0">Gói Đặt Sân Cố Định #@Model.MaDatSanCoDinh</h4>
+            <span class="badge @badgeClass fs-6 px-3 py-2">@trangThaiText</span>
+        </div>
         <a asp-controller="DatSanCoDinh" asp-action="Index" class="btn btn-outline-secondary btn-sm">
-            Quay lại danh sách
+            Quay lại lịch sử
         </a>
     </div>
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
             <div class="row g-3 small">
-                <div class="col-md-3"><strong>Sân:</strong> @Model.MaSanNavigation?.TenSan</div>
+                <div class="col-md-3"><strong>Sân:</strong> @(Model.MaSanNavigation?.TenSan ?? $"Mã sân #{Model.MaSan}")</div>
                 <div class="col-md-3"><strong>Thời gian:</strong> @Model.NgayBatDau?.ToString("dd/MM/yyyy") - @Model.NgayKetThuc?.ToString("dd/MM/yyyy")</div>
                 <div class="col-md-3"><strong>Các thứ:</strong> @Model.CacThuTrongTuan</div>
                 <div class="col-md-3"><strong>Khung giờ:</strong> @string.Format("{0:hh\\:mm} - {1:hh\\:mm}", Model.GioBatDau, Model.GioKetThuc)</div>
-                <div class="col-md-3"><strong>Tổng buổi:</strong> @Model.TongSoBuoi (@Model.PhanTramGiam% giảm)</div>
-                <div class="col-md-3"><strong>Tổng tiền:</strong> <span class="text-success fw-bold">@Model.TongTien.ToString("N0")đ</span></div>
-                <div class="col-md-3"><strong>Tiền cọc:</strong> @Model.TienCoc.ToString("N0")đ</div>
-                <div class="col-md-3"><strong>Trạng thái:</strong> @Model.TrangThai</div>
+                <div class="col-md-3"><strong>Tổng số buổi:</strong> @Model.TongSoBuoi buổi (@Model.PhanTramGiam% giảm)</div>
+                <div class="col-md-3"><strong>Tổng tiền chung:</strong> <span class="text-success fw-bold">@tongTienChung.ToString("N0")đ</span></div>
+                <div class="col-md-3"><strong>Đã thanh toán:</strong> <span class="fw-bold text-success">@daTraHienThi.ToString("N0")đ</span></div>
+                <div class="col-md-3"><strong>Còn lại phải trả:</strong> <span class="fw-bold @(conLaiPhaiTra == 0 ? "text-success" : "text-danger")">@conLaiPhaiTra.ToString("N0")đ</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4 align-items-start">
+        <div class="col-lg-7">
+            @if (!daThanhToan100 && Model.TrangThai != "DaHuy")
+            {
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4 bg-light rounded">
+                        <h6 class="fw-bold mb-3">
+                            <i class="bi bi-qr-code-scan text-danger me-1"></i> Quét QR Thanh Toán Chung Toàn Bộ Gói Cố Định
+                        </h6>
+
+                        <div class="row g-3 align-items-center">
+                            <div class="col-sm-5 text-center">
+                                <img src="@vietQrUrl"
+                                     alt="Mã QR thanh toán chung @amountLong.ToString("N0")đ"
+                                     class="img-fluid rounded border bg-white p-2"
+                                     style="max-width: 210px;" />
+                                <div class="small text-muted mt-1">
+                                    Tự hiện <strong>@amountLong.ToString("N0")đ</strong> &amp; <strong>@transferNote</strong>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-7 small">
+                                <div class="mb-2">
+                                    <span class="text-muted d-block">Ngân hàng</span>
+                                    <strong class="text-dark">@bankName</strong>
+                                </div>
+
+                                <div class="mb-2 d-flex justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <span class="text-muted d-block">Số tài khoản</span>
+                                        <strong id="stkChuSanCoDinh" class="text-dark fs-6">@accountNo</strong>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                                            onclick="saoChepNoiDung('stkChuSanCoDinh', this)">
+                                        <i class="bi bi-clipboard"></i> Copy
+                                    </button>
+                                </div>
+
+                                <div class="mb-2">
+                                    <span class="text-muted d-block">Chủ tài khoản</span>
+                                    <strong class="text-uppercase text-dark">@accountName</strong>
+                                </div>
+
+                                <div class="mb-2">
+                                    <span class="text-muted d-block">Tổng tiền thanh toán (100%)</span>
+                                    <strong class="text-success fs-6">@soTienCanThanhToan.ToString("N0")đ</strong>
+                                </div>
+
+                                <div>
+                                    <span class="text-muted d-block">Nội dung chuyển khoản tự điền</span>
+                                    <div class="d-flex justify-content-between align-items-center gap-2 mt-1">
+                                        <code id="ndChuyenKhoanCoDinh" class="bg-white border px-2 py-1 rounded text-dark fw-semibold">@transferNote</code>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap"
+                                                onclick="saoChepNoiDung('ndChuyenKhoanCoDinh', this)">
+                                            <i class="bi bi-clipboard"></i> Copy
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form asp-action="XacNhanThanhToan100" asp-route-id="@Model.MaDatSanCoDinh" method="post" class="mt-3">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-success w-100 fw-semibold">
+                                <i class="bi bi-check2-circle me-1"></i> Tôi đã thanh toán (@soTienCanThanhToan.ToString("N0")đ)
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+            else if (daThanhToan100)
+            {
+                <div class="alert alert-success border-0 shadow-sm mb-0">
+                    <div class="fw-bold mb-1">
+                        <i class="bi bi-patch-check-fill me-1"></i> Đã thanh toán toàn bộ gói cố định
+                    </div>
+                    <div class="small">
+                        Đã thanh toán đủ <strong>@tongTienChung.ToString("N0")đ</strong> chung cho tất cả <strong>@dsBuoi.Count</strong> buổi đá. Số tiền còn lại phải trả: <strong>0đ</strong>.
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body bg-light rounded">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Tổng tiền gói (@dsBuoi.Count buổi):</span>
+                        <span class="fw-bold fs-5">@tongTienChung.ToString("N0")đ</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 @(daThanhToan100 ? "text-success" : "text-primary")">
+                        <span>@(daThanhToan100 ? "Đã thanh toán:" : "Cần thanh toán (100%):")</span>
+                        <span class="fw-semibold">@(daThanhToan100 ? $"-{daTraHienThi:N0}đ" : $"{soTienCanThanhToan:N0}đ")</span>
+                    </div>
+                    <hr class="my-2" />
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-success">Số tiền còn lại phải trả:</span>
+                        <span class="fw-bold fs-4 text-success">@conLaiPhaiTra.ToString("N0")đ</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <div class="card border-0 shadow-sm">
-        <div class="card-header bg-dark text-white">
-            <h6 class="mb-0">Danh sách các buổi đá đã tạo (@Model.DatSans.Count buổi)</h6>
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h6 class="mb-0">Danh sách các buổi trong gói #@Model.MaDatSanCoDinh (@dsBuoi.Count buổi)</h6>
+            <span class="fw-semibold">Tổng chung: @tongTienChung.ToString("N0")đ</span>
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>Mã buổi</th>
+                        <th>Buổi</th>
+                        <th>Sân</th>
                         <th>Ngày đá</th>
                         <th>Khung giờ</th>
-                        <th>Tiền buổi</th>
-                        <th>Trạng thái</th>
+                        <th>Gói áp dụng</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var b in Model.DatSans)
+                    @for (int i = 0; i < dsBuoi.Count; i++)
                     {
+                        var b = dsBuoi[i];
                         <tr>
-                            <td>#@b.MaDatSan</td>
+                            <td>Buổi @(i + 1) (#@b.MaDatSan)</td>
+                            <td>@(Model.MaSanNavigation?.TenSan ?? $"Mã sân #{Model.MaSan}")</td>
                             <td>@b.NgayDat?.ToString("dd/MM/yyyy")</td>
                             <td>@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", b.GioBatDau, b.GioKetThuc)</td>
-                            <td class="fw-bold text-success">@b.TongTien.ToString("N0")đ</td>
-                            <td>@b.TrangThai</td>
+                            <td><span class="badge bg-secondary">Gộp chung gói #@Model.MaDatSanCoDinh</span></td>
                         </tr>
                     }
                 </tbody>
@@ -57,3 +222,16 @@
         </div>
     </div>
 </div>
+
+<script>
+    function saoChepNoiDung(elementId, btn) {
+        const el = document.getElementById(elementId);
+        if (!el || !navigator.clipboard) return;
+        const text = el.innerText.trim();
+        navigator.clipboard.writeText(text).then(() => {
+            const oldHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check2"></i> Đã copy';
+            setTimeout(() => { btn.innerHTML = oldHtml; }, 1500);
+        });
+    }
+</script>

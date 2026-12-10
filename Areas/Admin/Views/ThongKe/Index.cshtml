@@ -1,0 +1,140 @@
+﻿@using DatSanBanh.Models
+@{
+    ViewData["Title"] = "Thống kê tiền sân";
+    Layout = "_LayoutAdmin";
+
+    string ngayChon = ViewBag.NgayChon as string ?? DateTime.Today.ToString("yyyy-MM-dd");
+    decimal tienSanNgay = ViewBag.TienSanNgay ?? 0m;
+    int soDonNgay = ViewBag.SoDonNgay ?? 0;
+
+    decimal tienSanTuan = ViewBag.TienSanTuan ?? 0m;
+    int soDonTuan = ViewBag.SoDonTuan ?? 0;
+    string khoangTuan = ViewBag.KhoangTuan as string ?? "";
+
+    decimal tienSanThang = ViewBag.TienSanThang ?? 0m;
+    int soDonThang = ViewBag.SoDonThang ?? 0;
+    string khoangThang = ViewBag.KhoangThang as string ?? "";
+
+    var dsDonThang = ViewBag.DanhSachDonThang as List<DatSan> ?? new List<DatSan>();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">
+            <i class="bi bi-cash-stack text-success me-2"></i>Thống Kê Tiền Sân
+        </h4>
+        <small class="text-muted">
+            Trạng thái <strong>Đã cọc</strong> tính tiền cọc (tránh trường hợp bỏ cọc); <strong>Đã nhận sân / Hoàn thành</strong> tính đủ tiền sân.
+        </small>
+    </div>
+
+    <form asp-area="Admin" asp-controller="ThongKe" asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+        <label class="small fw-semibold text-muted mb-0">Ngày mốc:</label>
+        <input type="date" name="ngayChon" value="@ngayChon" class="form-control form-control-sm" style="width: auto;" />
+        <button type="submit" class="btn btn-dark btn-sm fw-semibold">
+            <i class="bi bi-bar-chart-line me-1"></i> Xem thống kê
+        </button>
+    </form>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3 h-100 bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-success">Theo Ngày</span>
+                <small class="text-muted">@string.Format("{0:dd/MM/yyyy}", DateTime.Parse(ngayChon))</small>
+            </div>
+            <div class="fs-3 fw-bold text-success mt-2">@tienSanNgay.ToString("N0")đ</div>
+            <div class="small text-muted mt-1">Số phiếu hợp lệ: <strong>@soDonNgay</strong></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3 h-100 bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-primary">Theo Tuần</span>
+                <small class="text-muted">@khoangTuan</small>
+            </div>
+            <div class="fs-3 fw-bold text-primary mt-2">@tienSanTuan.ToString("N0")đ</div>
+            <div class="small text-muted mt-1">Số phiếu hợp lệ: <strong>@soDonTuan</strong></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-3 h-100 bg-light">
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-dark">Theo Tháng</span>
+                <small class="text-muted">@khoangThang</small>
+            </div>
+            <div class="fs-3 fw-bold text-dark mt-2">@tienSanThang.ToString("N0")đ</div>
+            <div class="small text-muted mt-1">Số phiếu hợp lệ: <strong>@soDonThang</strong></div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h6 class="fw-bold mb-0">Chi tiết các phiếu tính tiền sân (@khoangThang)</h6>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-3">Mã phiếu</th>
+                    <th>Khách hàng</th>
+                    <th>Sân</th>
+                    <th>Ngày &amp; Giờ đá</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Tiền sân gốc</th>
+                    <th class="text-end pe-3">Tiền ghi nhận</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!dsDonThang.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Chưa có phiếu đã cọc hoặc hoàn thành trong @khoangThang.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var don in dsDonThang)
+                    {
+                        decimal tienGhiNhan = don.TrangThai == "DaCoc"
+                            ? (don.TienCoc > 0 ? don.TienCoc : Math.Round(don.GiaSan * 0.3m, 0))
+                            : don.GiaSan;
+
+                        string ttText = don.TrangThai switch
+                        {
+                            "DaCoc" => "Đã cọc (tính cọc)",
+                            "DaNhanSan" => "Đã nhận sân",
+                            "HoanThanh" => "Hoàn thành",
+                            _ => don.TrangThai ?? ""
+                        };
+
+                        string ttBadge = don.TrangThai == "HoanThanh"
+                            ? "bg-success"
+                            : (don.TrangThai == "DaNhanSan" ? "bg-primary" : "bg-info text-dark");
+
+                        <tr>
+                            <td class="ps-3 fw-bold">#@don.MaDatSan</td>
+                            <td>@(don.MaNguoiDungNavigation?.HoTen ?? $"Khách #{don.MaNguoiDung}")</td>
+                            <td>@(don.MaSanNavigation?.TenSan ?? $"Sân #{don.MaSan}")</td>
+                            <td>
+                                @string.Format("{0:dd/MM/yyyy}", don.NgayDat)
+                                <span class="badge bg-light text-dark border ms-1">
+                                    @string.Format("{0:hh\\:mm} - {1:hh\\:mm}", don.GioBatDau, don.GioKetThuc)
+                                </span>
+                            </td>
+                            <td><span class="badge @ttBadge">@ttText</span></td>
+                            <td class="text-end text-muted">@don.GiaSan.ToString("N0")đ</td>
+                            <td class="text-end pe-3 fw-bold text-success">@tienGhiNhan.ToString("N0")đ</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

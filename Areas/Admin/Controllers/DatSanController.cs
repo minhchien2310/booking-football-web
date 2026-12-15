@@ -94,6 +94,7 @@ namespace DatSanBanh.Areas.Admin.Controllers
             var don = db.DatSans
                 .Include(d => d.MaNguoiDungNavigation)
                 .Include(d => d.MaSanNavigation)
+                .Include(d => d.MaDatSanCoDinhNavigation)
                 .Include(d => d.ChiTietDichVus)
                     .ThenInclude(ct => ct.MaDichVuNavigation)
                 .FirstOrDefault(d => d.MaDatSan == id);
@@ -109,7 +110,115 @@ namespace DatSanBanh.Areas.Admin.Controllers
                 .OrderBy(dv => dv.TenDichVu)
                 .ToList();
 
+            var dsThanhToan = don.MaDatSanCoDinh.HasValue
+                ? db.ThanhToans
+                    .Where(t => t.MaDatSan == don.MaDatSan || t.MaDatSanCoDinh == don.MaDatSanCoDinh.Value)
+                    .OrderByDescending(t => t.ThoiGianThanhToan)
+                    .ToList()
+                : db.ThanhToans
+                    .Where(t => t.MaDatSan == don.MaDatSan)
+                    .OrderByDescending(t => t.ThoiGianThanhToan)
+                    .ToList();
+
+            ViewBag.DanhSachThanhToan = dsThanhToan;
+
             return View(don);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DuyetMinhChung(int maThanhToan, int maDatSan)
+        {
+            if (!LaQuanTri())
+            {
+                TempData["Error"] = "Bạn không có quyền thực hiện thao tác này!";
+                return RedirectToAction("DangNhap", "TaiKhoan", new { area = "" });
+            }
+
+            var tt = await db.ThanhToans.FirstOrDefaultAsync(t => t.MaThanhToan == maThanhToan);
+            if (tt == null)
+            {
+                TempData["Error"] = "Không tìm thấy bản ghi thanh toán.";
+                return RedirectToAction("ChiTiet", new { id = maDatSan });
+            }
+
+            tt.TrangThai = "ThanhCong";
+
+            if (tt.MaDatSanCoDinh.HasValue)
+            {
+                var goiCoDinh = await db.DatSanCoDinhs
+                    .Include(g => g.DatSans)
+                    .FirstOrDefaultAsync(g => g.MaDatSanCoDinh == tt.MaDatSanCoDinh.Value);
+
+                if (goiCoDinh != null && goiCoDinh.TrangThai != "DaHuy")
+                {
+                    decimal tongThanhCongGoi = await db.ThanhToans
+                        .Where(x => x.MaDatSanCoDinh == goiCoDinh.MaDatSanCoDinh && x.TrangThai == "ThanhCong")
+                        .SumAsync(x => x.SoTien);
+
+                    goiCoDinh.TienCoc = tongThanhCongGoi;
+                    if (goiCoDinh.TongTien <= 0 || tongThanhCongGoi >= goiCoDinh.TongTien)
+                    {
+                        goiCoDinh.TrangThai = "HoanThanh";
+                    }
+
+                    foreach (var buoi in goiCoDinh.DatSans)
+                    {
+                        if (buoi.TrangThai != "DaHuy")
+                        {
+                            buoi.TrangThai = "DaCoc";
+                        }
+                    }
+                }
+            }
+
+            int idDon = tt.MaDatSan ?? maDatSan;
+            var don = await db.DatSans
+                .Include(d => d.ChiTietDichVus)
+                .FirstOrDefaultAsync(d => d.MaDatSan == idDon);
+
+            if (don != null && don.TrangThai != "DaHuy" && !don.MaDatSanCoDinh.HasValue)
+            {
+                decimal tienDv = don.ChiTietDichVus?.Sum(x => x.SoLuong * x.DonGiaLucDat) ?? 0m;
+                decimal tongTien = don.TongTien > 0 ? don.TongTien : Math.Max(0m, (don.GiaSan - don.TienGiam) + tienDv);
+
+                decimal daTraThanhCong = await db.ThanhToans
+                    .Where(x => x.MaDatSan == don.MaDatSan && x.TrangThai == "ThanhCong")
+                    .SumAsync(x => x.SoTien);
+
+                if (tongTien > 0 && daTraThanhCong >= tongTien)
+                {
+                    don.TrangThai = "HoanThanh";
+                }
+            }
+
+            await db.SaveChangesAsync();
+            TempData["Success"] = $"Đã duyệt thanh toán #{tt.MaThanhToan}.";
+            return RedirectToAction("ChiTiet", new { id = maDatSan });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> TuChoiMinhChung(int maThanhToan, int maDatSan)
+        {
+            if (!LaQuanTri())
+            {
+                TempData["Error"] = "Bạn không có quyền thực hiện thao tác này!";
+                return RedirectToAction("DangNhap", "TaiKhoan", new { area = "" });
+            }
+
+            var tt = await db.ThanhToans.FirstOrDefaultAsync(t => t.MaThanhToan == maThanhToan);
+            if (tt == null)
+            {
+                TempData["Error"] = "Không tìm thấy bản ghi thanh toán.";
+                return RedirectToAction("ChiTiet", new { id = maDatSan });
+            }
+
+            tt.TrangThai = "ThatBai";
+            await db.SaveChangesAsync();
+
+            TempData["Success"] = $"Đã từ chối hình minh chứng thanh toán #{tt.MaThanhToan}.";
+            return RedirectToAction("ChiTiet", new { id = maDatSan });
         }
 
         [HttpPost]

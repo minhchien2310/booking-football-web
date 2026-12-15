@@ -13,6 +13,8 @@ namespace DatSanBanh.Models
         public string LoaiThanhToan { get; set; } = null!;
         public string? MaGiaoDich { get; set; }
         public string TrangThai { get; set; } = null!;
+
+        public string? HinhAnhMinhChung { get; set; }
         public DateTime ThoiGianThanhToan { get; set; }
 
         public virtual DatSanCoDinh? MaDatSanCoDinhNavigation { get; set; }

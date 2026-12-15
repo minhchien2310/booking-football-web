@@ -14,28 +14,59 @@
     var dsThanhToan = ViewBag.DanhSachThanhToan as IEnumerable<DatSanBanh.Models.ThanhToan>
                       ?? Enumerable.Empty<DatSanBanh.Models.ThanhToan>();
 
-    bool daThanhToanCoc = Model.TrangThai == "DaCoc"
-                       || Model.TrangThai == "DaXacNhan"
-                       || Model.TrangThai == "DaNhanSan"
-                       || Model.TrangThai == "HoanThanh"
-                       || dsThanhToan.Any(t => t.LoaiThanhToan == "TienCoc" && t.TrangThai == "ThanhCong");
+    var cocMoiNhat = dsThanhToan
+        .Where(t => t.LoaiThanhToan == "TienCoc")
+        .OrderByDescending(t => t.ThoiGianThanhToan)
+        .FirstOrDefault();
 
-    decimal daTra = daThanhToanCoc ? tienCoc : 0m;
-    decimal conLaiPhaiTra = tongTien - daTra;
+    var conLaiMoiNhat = dsThanhToan
+        .Where(t => t.LoaiThanhToan != "TienCoc")
+        .OrderByDescending(t => t.ThoiGianThanhToan)
+        .FirstOrDefault();
+
+    bool cocBiTuChoi = cocMoiNhat != null && cocMoiNhat.TrangThai == "ThatBai";
+
+    bool daThanhToanCoc = !cocBiTuChoi && (
+        Model.TrangThai == "DaXacNhan"
+        || Model.TrangThai == "DaNhanSan"
+        || Model.TrangThai == "HoanThanh"
+        || (Model.TrangThai == "DaCoc" && (cocMoiNhat == null || cocMoiNhat.TrangThai != "ThatBai"))
+        || dsThanhToan.Any(t => t.LoaiThanhToan == "TienCoc" && (t.TrangThai == "ThanhCong" || t.TrangThai == "ChoDuyet")));
+
+    bool conLaiBiTuChoi = daThanhToanCoc && conLaiMoiNhat != null && conLaiMoiNhat.TrangThai == "ThatBai";
+
+    decimal daTraCoc = daThanhToanCoc ? tienCoc : 0m;
+
+    decimal daTraConLaiThanhCong = dsThanhToan
+        .Where(t => t.LoaiThanhToan != "TienCoc" && t.TrangThai == "ThanhCong")
+        .Sum(t => t.SoTien);
+
+    decimal daTraConLaiChoDuyet = dsThanhToan
+        .Where(t => t.LoaiThanhToan != "TienCoc" && t.TrangThai == "ChoDuyet")
+        .Sum(t => t.SoTien);
+
+    decimal daTraConLai = daTraConLaiThanhCong + daTraConLaiChoDuyet;
+    decimal conLaiPhaiTra = tongTien - daTraCoc - daTraConLai;
     if (conLaiPhaiTra < 0) conLaiPhaiTra = 0;
+
+    bool daHoanTatThanhToan = tongTien > 0 && conLaiPhaiTra <= 0;
 
     string trangThaiText = Model.TrangThai switch
     {
-        "ChoThanhToan" => "Chờ thanh toán cọc",
-        "DaCoc" => "Đã thanh toán tiền cọc",
-        "DaXacNhan" => "Đã thanh toán tiền cọc",
+        "ChoThanhToan" => cocBiTuChoi ? "Hình minh chứng thanh toán thất bại" : "Chờ thanh toán cọc",
+        "DaCoc" => cocBiTuChoi
+            ? "Hình minh chứng thanh toán thất bại"
+            : (daHoanTatThanhToan ? "Đã thanh toán đủ (chờ duyệt/hoàn tất)" : "Đã gửi minh chứng cọc"),
+        "DaXacNhan" => daHoanTatThanhToan ? "Đã thanh toán đủ" : "Đã thanh toán tiền cọc",
         "DaNhanSan" => "Đã nhận sân (đã cọc)",
         "HoanThanh" => "Hoàn thành",
         "DaHuy" => "Đã hủy",
         _ => Model.TrangThai ?? "Chờ xử lý"
     };
 
-    string badgeClass = daThanhToanCoc ? "bg-success" : "bg-warning text-dark";
+    string badgeClass = (cocBiTuChoi || conLaiBiTuChoi)
+        ? "bg-danger"
+        : ((daThanhToanCoc || daHoanTatThanhToan) ? "bg-success" : "bg-warning text-dark");
 
     string bankCode = "TCB";
     string bankName = "Techcombank";
@@ -121,6 +152,18 @@
 
             <div class="row g-4 align-items-start">
                 <div class="col-md-6 col-lg-7">
+                    @if (cocBiTuChoi && Model.TrangThai != "DaHuy")
+                    {
+                        <div class="alert alert-danger border-0 shadow-sm mb-3" role="alert">
+                            <div class="fw-bold mb-1">
+                                <i class="bi bi-x-circle-fill me-1"></i> Hình minh chứng thanh toán thất bại
+                            </div>
+                            <div class="small">
+                                Hình minh chứng thanh toán tiền cọc của phiếu <strong>#@Model.MaDatSan</strong> đã bị Admin từ chối. Vui lòng tải lên hình minh chứng thanh toán mới bên dưới.
+                            </div>
+                        </div>
+                    }
+
                     @if (!daThanhToanCoc && Model.TrangThai != "DaHuy")
                     {
                         <div class="border rounded p-3 bg-light">
@@ -179,19 +222,45 @@
                                 </div>
                             </div>
 
-                            <form asp-action="XacNhanDaChuyenCoc" asp-route-id="@Model.MaDatSan" method="post" class="mt-3">
+                            <form asp-action="XacNhanDaChuyenCoc" asp-route-id="@Model.MaDatSan" method="post" enctype="multipart/form-data" class="mt-3 pt-3 border-top" id="formMinhChungCoc">
                                 @Html.AntiForgeryToken()
+
+                                <div class="mb-3">
+                                    <label for="hinhAnhMinhChungCoc" class="form-label fw-semibold small">
+                                        Hình ảnh minh chứng chuyển khoản cọc <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="file"
+                                           class="form-control form-control-sm"
+                                           id="hinhAnhMinhChungCoc"
+                                           name="hinhAnhMinhChung"
+                                           accept=".jpg,.jpeg,.png,.webp,image/*"
+                                           required />
+                                    <div class="form-text">
+                                        Quét QR chuyển cọc <strong>@tienCoc.ToString("N0")đ</strong> xong, tải ảnh chụp giao dịch lên đây để gửi Admin.
+                                    </div>
+                                </div>
+
                                 <button type="submit" class="btn btn-success w-100 fw-semibold">
-                                    <i class="bi bi-check2-circle me-1"></i> Tôi đã thanh toán tiền cọc (@tienCoc.ToString("N0")đ)
+                                    <i class="bi bi-upload me-1"></i> Gửi minh chứng &amp; xác nhận đã cọc (@tienCoc.ToString("N0")đ)
                                 </button>
                             </form>
+
+                            <script>
+                                document.getElementById("formMinhChungCoc")?.addEventListener("submit", function (e) {
+                                    const inputFile = document.getElementById("hinhAnhMinhChungCoc");
+                                    if (!inputFile || !inputFile.files || inputFile.files.length === 0) {
+                                        e.preventDefault();
+                                        alert("Vui lòng chọn hình ảnh minh chứng chuyển khoản tiền cọc trước khi gửi.");
+                                    }
+                                });
+                            </script>
                         </div>
                     }
                     else if (daThanhToanCoc)
                     {
                         <div class="alert alert-success border-0 mb-0">
                             <div class="fw-bold mb-1">
-                                <i class="bi bi-patch-check-fill me-1"></i> Đã thanh toán tiền cọc
+                                <i class="bi bi-patch-check-fill me-1"></i> Đã gửi minh chứng tiền cọc
                             </div>
                             <div class="small">
                                 Phiếu đã ghi nhận tiền cọc <strong>@tienCoc.ToString("N0")đ</strong>. Số tiền còn lại <strong>@conLaiPhaiTra.ToString("N0")đ</strong> (gồm phần sân còn lại và dịch vụ gọi thêm nếu có) sẽ thanh toán sau khi đá xong.
@@ -226,7 +295,7 @@
                         @if (daThanhToanCoc)
                         {
                             <div class="d-flex justify-content-between mb-2 text-success">
-                                <span>Đã thanh toán tiền cọc:</span>
+                                <span>Đã ghi nhận tiền cọc:</span>
                                 <span class="fw-semibold">-@tienCoc.ToString("N0")đ</span>
                             </div>
                         }
@@ -238,6 +307,22 @@
                             </div>
                         }
 
+                        @if (daTraConLaiThanhCong > 0)
+                        {
+                            <div class="d-flex justify-content-between mb-2 text-success">
+                                <span>Đã thanh toán phần còn lại:</span>
+                                <span class="fw-semibold">-@daTraConLaiThanhCong.ToString("N0")đ</span>
+                            </div>
+                        }
+
+                        @if (daTraConLaiChoDuyet > 0)
+                        {
+                            <div class="d-flex justify-content-between mb-2 text-warning">
+                                <span>Phần còn lại đang chờ duyệt:</span>
+                                <span class="fw-semibold">-@daTraConLaiChoDuyet.ToString("N0")đ</span>
+                            </div>
+                        }
+
                         <hr class="my-2" />
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="fw-bold text-success">Số tiền còn lại phải trả:</span>
@@ -246,6 +331,125 @@
                     </div>
                 </div>
             </div>
+
+            @if (conLaiBiTuChoi && Model.TrangThai != "DaHuy")
+            {
+                <div class="alert alert-danger border-0 shadow-sm mt-4 mb-0" role="alert">
+                    <div class="fw-bold mb-1">
+                        <i class="bi bi-x-circle-fill me-1"></i> Hình minh chứng thanh toán thất bại
+                    </div>
+                    <div class="small">
+                        Hình minh chứng thanh toán phần còn lại của phiếu <strong>#@Model.MaDatSan</strong> đã bị Admin từ chối. Vui lòng gửi lại hình minh chứng thanh toán mới bên dưới.
+                    </div>
+                </div>
+            }
+
+            @if (daThanhToanCoc && conLaiPhaiTra > 0 && Model.TrangThai != "DaHuy")
+            {
+                <hr class="my-4" />
+                <div class="border rounded p-3 bg-light">
+                    <h6 class="fw-bold mb-3">
+                        <i class="bi bi-image me-1 text-primary"></i> Gửi Hình Minh Chứng Đã Thanh Toán Phần Còn Lại (@conLaiPhaiTra.ToString("N0")đ)
+                    </h6>
+
+                    <form asp-action="ThanhToanConLai" asp-route-id="@Model.MaDatSan" method="post" enctype="multipart/form-data" id="formMinhChungConLai">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="phuongThuc" value="VietQR" />
+
+                        <div class="mb-3">
+                            <label for="hinhAnhMinhChung" class="form-label fw-semibold">
+                                Hình ảnh minh chứng chuyển khoản <span class="text-danger">*</span>
+                            </label>
+                            <input type="file"
+                                   class="form-control"
+                                   id="hinhAnhMinhChung"
+                                   name="hinhAnhMinhChung"
+                                   accept=".jpg,.jpeg,.png,.webp,image/*"
+                                   required />
+                            <div class="form-text">
+                                Vui lòng tải lên hình ảnh minh chứng đã thanh toán (JPG, PNG, WEBP, tối đa 5MB).
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary fw-semibold">
+                            <i class="bi bi-upload me-1"></i> Gửi hình minh chứng (@conLaiPhaiTra.ToString("N0")đ)
+                        </button>
+                    </form>
+                </div>
+
+                <script>
+                    document.getElementById("formMinhChungConLai")?.addEventListener("submit", function (e) {
+                        const inputFile = document.getElementById("hinhAnhMinhChung");
+                        if (!inputFile || !inputFile.files || inputFile.files.length === 0) {
+                            e.preventDefault();
+                            alert("Vui lòng chọn hình ảnh minh chứng trước khi gửi.");
+                        }
+                    });
+                </script>
+            }
+
+            @if (dsThanhToan.Any())
+            {
+                <hr class="my-4" />
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-receipt text-secondary me-1"></i> Lịch sử thanh toán &amp; minh chứng của phiếu
+                </h6>
+                <div class="table-responsive border rounded">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Loại</th>
+                                <th>Phương thức</th>
+                                <th class="text-end">Số tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thời gian</th>
+                                <th class="pe-3">Minh chứng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var tt in dsThanhToan)
+                            {
+                                <tr>
+                                    <td class="ps-3">@(tt.LoaiThanhToan == "TienCoc" ? "Tiền cọc" : "Tiền còn lại")</td>
+                                    <td>@tt.PhuongThuc</td>
+                                    <td class="text-end fw-semibold">@tt.SoTien.ToString("N0")đ</td>
+                                    <td>
+                                        @if (tt.TrangThai == "ThanhCong")
+                                        {
+                                            <span class="badge bg-success">Thành công</span>
+                                        }
+                                        else if (tt.TrangThai == "ChoDuyet")
+                                        {
+                                            <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                                        }
+                                        else if (tt.TrangThai == "ThatBai")
+                                        {
+                                            <span class="badge bg-danger">Hình minh chứng thanh toán thất bại</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@tt.TrangThai</span>
+                                        }
+                                    </td>
+                                    <td>@tt.ThoiGianThanhToan.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="pe-3">
+                                        @if (!string.IsNullOrWhiteSpace(tt.HinhAnhMinhChung))
+                                        {
+                                            <a href="@tt.HinhAnhMinhChung" target="_blank">
+                                                <img src="@tt.HinhAnhMinhChung" alt="Minh chứng" class="rounded border" style="height: 44px; width: auto;" />
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">Không có</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
 
             <div class="mt-4 d-flex justify-content-end gap-2">
                 <a asp-action="LichSu" class="btn btn-outline-secondary">

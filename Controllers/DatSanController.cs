@@ -65,6 +65,17 @@ namespace DatSanBanh.Controllers
             return taoMoi;
         }
 
+        private void LamSachChangeTrackerThanhToan()
+        {
+            foreach (var entry in db.ChangeTracker.Entries<ThanhToan>())
+            {
+                if (entry.State == EntityState.Modified || entry.State == EntityState.Deleted)
+                {
+                    entry.State = EntityState.Detached;
+                }
+            }
+        }
+
         private IActionResult? KiemTraCanBoSungSdt(NguoiDung nd, string? returnUrl = null)
         {
             if (string.IsNullOrWhiteSpace(nd.SoDienThoai))
@@ -81,13 +92,13 @@ namespace DatSanBanh.Controllers
 
         private void NapDuLieuDatLich()
         {
-            ViewBag.DanhSachSan = db.SanBongs.Where(s => s.TrangThai == "HoatDong").ToList();
-            ViewBag.BangGia = db.BangGias
+            ViewBag.DanhSachSan = db.SanBongs.AsNoTracking().Where(s => s.TrangThai == "HoatDong").ToList();
+            ViewBag.BangGia = db.BangGias.AsNoTracking()
                 .OrderBy(b => b.LoaiSan)
                 .ThenBy(b => b.LaCuoiTuan)
                 .ThenBy(b => b.GioBatDau)
                 .ToList();
-            ViewBag.DanhSachDichVu = db.DichVus
+            ViewBag.DanhSachDichVu = db.DichVus.AsNoTracking()
                 .Where(d => d.DangKinhDoanh == true && d.SoLuongTon > 0)
                 .OrderBy(d => d.TenDichVu)
                 .ToList();
@@ -106,12 +117,12 @@ namespace DatSanBanh.Controllers
             var chanSdt = KiemTraCanBoSungSdt(nd, Url.Action("Index", "DatSan"));
             if (chanSdt != null) return chanSdt;
 
-            var dsSan = db.SanBongs
+            var dsSan = db.SanBongs.AsNoTracking()
                 .Where(s => s.TrangThai == "HoatDong")
                 .OrderBy(s => s.MaSan)
                 .ToList();
 
-            ViewBag.BangGia = db.BangGias
+            ViewBag.BangGia = db.BangGias.AsNoTracking()
                 .OrderBy(b => b.LoaiSan)
                 .ThenBy(b => b.LaCuoiTuan)
                 .ThenBy(b => b.GioBatDau)
@@ -133,14 +144,14 @@ namespace DatSanBanh.Controllers
             var chanSdt = KiemTraCanBoSungSdt(nd, Url.Action("ChiTiet", "DatSan", new { id }));
             if (chanSdt != null) return chanSdt;
 
-            var san = db.SanBongs.FirstOrDefault(s => s.MaSan == id && s.TrangThai == "HoatDong");
+            var san = db.SanBongs.AsNoTracking().FirstOrDefault(s => s.MaSan == id && s.TrangThai == "HoatDong");
             if (san == null)
             {
                 TempData["Error"] = "Không tìm thấy sân bóng hoặc sân đang bảo trì.";
                 return RedirectToAction("Index");
             }
 
-            ViewBag.BangGiaSan = db.BangGias
+            ViewBag.BangGiaSan = db.BangGias.AsNoTracking()
                 .Where(b => b.LoaiSan == san.LoaiSan)
                 .OrderBy(b => b.LaCuoiTuan)
                 .ThenBy(b => b.GioBatDau)
@@ -195,7 +206,7 @@ namespace DatSanBanh.Controllers
 
             const string diaChiMacDinh = "180 Cao Lỗ, Phường 4, Quận 8, TP.HCM";
 
-            var querySan = db.SanBongs.Where(s => s.TrangThai == "HoatDong");
+            var querySan = db.SanBongs.AsNoTracking().Where(s => s.TrangThai == "HoatDong");
             if (loaiSan.HasValue && (loaiSan.Value == 5 || loaiSan.Value == 7))
             {
                 querySan = querySan.Where(s => s.LoaiSan == loaiSan.Value);
@@ -216,7 +227,7 @@ namespace DatSanBanh.Controllers
                     .ToList();
             }
 
-            var maSanDaDat = db.DatSans
+            var maSanDaDat = db.DatSans.AsNoTracking()
                 .Where(d => d.NgayDat.HasValue && d.NgayDat.Value.Date == ngayChon
                          && d.TrangThai != "DaHuy"
                          && bd < d.GioKetThuc && kt > d.GioBatDau)
@@ -229,7 +240,7 @@ namespace DatSanBanh.Controllers
                 .ToList();
 
             bool laCuoiTuan = ngayChon.DayOfWeek == DayOfWeek.Saturday || ngayChon.DayOfWeek == DayOfWeek.Sunday;
-            var bangGiaNgay = db.BangGias.Where(g => g.LaCuoiTuan == laCuoiTuan).ToList();
+            var bangGiaNgay = db.BangGias.AsNoTracking().Where(g => g.LaCuoiTuan == laCuoiTuan).ToList();
 
             var bangTamTinh = new Dictionary<int, decimal>();
             foreach (var san in dsSanTrong)
@@ -338,7 +349,7 @@ namespace DatSanBanh.Controllers
                 return View(model);
             }
 
-            bool biTrungLich = db.DatSans.Any(d =>
+            bool biTrungLich = db.DatSans.AsNoTracking().Any(d =>
                 d.MaSan == model.MaSan &&
                 d.NgayDat.HasValue && d.NgayDat.Value.Date == model.NgayDat.Value.Date &&
                 d.TrangThai != "DaHuy" &&
@@ -351,7 +362,7 @@ namespace DatSanBanh.Controllers
                 return View(model);
             }
 
-            var san = db.SanBongs.Find(model.MaSan.Value);
+            var san = db.SanBongs.AsNoTracking().FirstOrDefault(s => s.MaSan == model.MaSan.Value);
             if (san == null)
             {
                 ViewBag.Loi = "Sân bóng không tồn tại!";
@@ -361,7 +372,7 @@ namespace DatSanBanh.Controllers
             bool laCuoiTuan = model.NgayDat.Value.DayOfWeek == DayOfWeek.Saturday ||
                               model.NgayDat.Value.DayOfWeek == DayOfWeek.Sunday;
 
-            var dsGiaSan = db.BangGias
+            var dsGiaSan = db.BangGias.AsNoTracking()
                 .Where(g => g.LoaiSan == san.LoaiSan && g.LaCuoiTuan == laCuoiTuan)
                 .ToList();
 
@@ -402,6 +413,7 @@ namespace DatSanBanh.Controllers
                 }
 
                 model.MaDatSan = 0;
+                model.MaDatSanCoDinh = null;
                 model.MaNguoiDung = nguoiDungDb.MaNguoiDung;
                 model.GiaSan = Math.Round(tienSan, 0);
                 model.TienGiam = 0;
@@ -459,14 +471,13 @@ namespace DatSanBanh.Controllers
                                   || (!string.IsNullOrWhiteSpace(nd.HoTen) && u.HoTen == nd.HoTen));
             int maNd = nguoiDungDb?.MaNguoiDung ?? nd.MaNguoiDung;
 
-            var dsDon = db.DatSans
+            var dsDon = db.DatSans.AsNoTracking()
                 .Include(d => d.MaSanNavigation)
                 .Where(d => d.MaNguoiDung == maNd)
                 .OrderByDescending(d => d.NgayTao)
                 .ToList();
 
-            // Nap du lieu goi dat san co dinh de view LichSu chia 2 tab rieng
-            var danhSachGoiCoDinh = db.DatSanCoDinhs
+            var danhSachGoiCoDinh = db.DatSanCoDinhs.AsNoTracking()
                 .Include(p => p.MaSanNavigation)
                 .Include(p => p.DatSans)
                 .Where(p => p.MaNguoiDung == maNd)
@@ -476,7 +487,7 @@ namespace DatSanBanh.Controllers
             var maCacGoi = danhSachGoiCoDinh.Select(g => g.MaDatSanCoDinh).ToList();
 
             ViewBag.DanhSachGoiCoDinh = danhSachGoiCoDinh;
-            ViewBag.ThanhToanCoDinh = db.ThanhToans
+            ViewBag.ThanhToanCoDinh = db.ThanhToans.AsNoTracking()
                 .Where(t => t.MaDatSanCoDinh.HasValue
                          && maCacGoi.Contains(t.MaDatSanCoDinh.Value)
                          && t.TrangThai == "ThanhCong")
@@ -501,7 +512,7 @@ namespace DatSanBanh.Controllers
                                   || (!string.IsNullOrWhiteSpace(nd.HoTen) && u.HoTen == nd.HoTen));
             int maNd = nguoiDungDb?.MaNguoiDung ?? nd.MaNguoiDung;
 
-            var don = db.DatSans
+            var don = db.DatSans.AsNoTracking()
                 .Include(d => d.MaSanNavigation)
                 .Include(d => d.ChiTietDichVus)
                     .ThenInclude(ct => ct.MaDichVuNavigation)
@@ -513,7 +524,7 @@ namespace DatSanBanh.Controllers
                 return RedirectToAction("LichSu");
             }
 
-            ViewBag.DanhSachThanhToan = db.ThanhToans
+            ViewBag.DanhSachThanhToan = db.ThanhToans.AsNoTracking()
                 .Where(t => t.MaDatSan == don.MaDatSan)
                 .OrderByDescending(t => t.ThoiGianThanhToan)
                 .ToList();
@@ -521,9 +532,43 @@ namespace DatSanBanh.Controllers
             return View(don);
         }
 
+        [HttpGet]
+        public IActionResult KiemTraTrangThaiThanhToan(int id)
+        {
+            var don = db.DatSans.AsNoTracking().FirstOrDefault(d => d.MaDatSan == id);
+            if (don == null)
+            {
+                return NotFound(new { daThanhToan = false, trangThai = "KhongTimThay" });
+            }
+
+            bool coGiaoDichThanhCong = db.ThanhToans.AsNoTracking().Any(t =>
+                t.MaDatSan == don.MaDatSan &&
+                t.LoaiThanhToan == "TienCoc" &&
+                t.TrangThai == "ThanhCong");
+
+            bool daThanhToan = coGiaoDichThanhCong
+                               || don.TrangThai == "DaCoc"
+                               || don.TrangThai == "DaXacNhan"
+                               || don.TrangThai == "DaNhanSan"
+                               || don.TrangThai == "HoanThanh";
+
+            bool coGiaoDichThatBai = !daThanhToan && db.ThanhToans.AsNoTracking().Any(t =>
+                t.MaDatSan == don.MaDatSan &&
+                t.LoaiThanhToan == "TienCoc" &&
+                t.TrangThai == "ThatBai");
+
+            return Json(new
+            {
+                daThanhToan,
+                daHuy = don.TrangThai == "DaHuy",
+                thatBai = coGiaoDichThatBai,
+                trangThai = don.TrangThai
+            });
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult XacNhanDaChuyenCoc(int id)
+        public async Task<IActionResult> XacNhanDaChuyenCoc(int id, IFormFile? hinhAnhMinhChung)
         {
             var nd = LayNguoiDungHienTai();
             if (nd == null)
@@ -534,8 +579,8 @@ namespace DatSanBanh.Controllers
 
             var nguoiDungDb = DamBaoNguoiDungTrongDb(nd);
 
-            var don = db.DatSans
-                .FirstOrDefault(d => d.MaDatSan == id && d.MaNguoiDung == nguoiDungDb.MaNguoiDung);
+            var don = await db.DatSans
+                .FirstOrDefaultAsync(d => d.MaDatSan == id && d.MaNguoiDung == nguoiDungDb.MaNguoiDung);
 
             if (don == null)
             {
@@ -549,6 +594,39 @@ namespace DatSanBanh.Controllers
                 return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
             }
 
+            if (hinhAnhMinhChung == null || hinhAnhMinhChung.Length == 0)
+            {
+                TempData["Error"] = "Vui lòng tải lên hình ảnh minh chứng chuyển khoản tiền cọc!";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            string ext = Path.GetExtension(hinhAnhMinhChung.FileName).ToLowerInvariant();
+            string[] allowedExt = { ".jpg", ".jpeg", ".png", ".webp" };
+            if (!allowedExt.Contains(ext))
+            {
+                TempData["Error"] = "Chỉ chấp nhận ảnh minh chứng định dạng .jpg, .jpeg, .png hoặc .webp.";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            if (hinhAnhMinhChung.Length > 5 * 1024 * 1024)
+            {
+                TempData["Error"] = "Dung lượng ảnh minh chứng tối đa là 5MB.";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "minhchung");
+            Directory.CreateDirectory(folderPath);
+
+            string fileName = $"coc_{don.MaDatSan}_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid():N}{ext}";
+            string fullPath = Path.Combine(folderPath, fileName);
+
+            using (var stream = new FileStream(fullPath, FileMode.Create))
+            {
+                await hinhAnhMinhChung.CopyToAsync(stream);
+            }
+
+            string duongDanAnh = $"/uploads/minhchung/{fileName}";
+
             decimal soTienCoc = don.TienCoc > 0
                 ? don.TienCoc
                 : Math.Round(don.TongTien * 0.3m, 0);
@@ -556,26 +634,165 @@ namespace DatSanBanh.Controllers
             don.TienCoc = soTienCoc;
             don.TrangThai = "DaCoc";
 
-            bool daGhiNhanCoc = db.ThanhToans.Any(t =>
-                t.MaDatSan == don.MaDatSan &&
-                t.LoaiThanhToan == "TienCoc" &&
-                t.TrangThai == "ThanhCong");
+            LamSachChangeTrackerThanhToan();
 
-            if (!daGhiNhanCoc && soTienCoc > 0)
+            if (soTienCoc > 0)
             {
                 db.ThanhToans.Add(new ThanhToan
                 {
                     MaDatSan = don.MaDatSan,
+                    MaDatSanCoDinh = null,
                     SoTien = soTienCoc,
                     PhuongThuc = "VietQR",
                     LoaiThanhToan = "TienCoc",
-                    TrangThai = "ThanhCong",
-                    ThoiGianThanhToan = DateTime.Now
+                    TrangThai = "ChoDuyet",
+                    ThoiGianThanhToan = DateTime.Now,
+                    HinhAnhMinhChung = duongDanAnh
                 });
             }
 
-            db.SaveChanges();
-            TempData["Success"] = $"Đã xác nhận thanh toán tiền cọc {soTienCoc:N0}đ cho phiếu #{don.MaDatSan}.";
+            await db.SaveChangesAsync();
+            TempData["Success"] = $"Đã gửi hình minh chứng đặt cọc {soTienCoc:N0}đ cho phiếu #{don.MaDatSan}. Vui lòng chờ Admin duyệt.";
+            return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ThanhToanConLai(int id, string phuongThuc, IFormFile? hinhAnhMinhChung)
+        {
+            var nd = LayNguoiDungHienTai();
+            if (nd == null)
+            {
+                TempData["Error"] = "Vui lòng đăng nhập để thanh toán phần còn lại!";
+                return RedirectToAction("DangNhap", "TaiKhoan");
+            }
+
+            var nguoiDungDb = DamBaoNguoiDungTrongDb(nd);
+
+            var don = await db.DatSans
+                .Include(d => d.ChiTietDichVus)
+                .FirstOrDefaultAsync(d => d.MaDatSan == id && d.MaNguoiDung == nguoiDungDb.MaNguoiDung);
+
+            if (don == null)
+            {
+                TempData["Error"] = "Không tìm thấy phiếu đặt sân!";
+                return RedirectToAction("LichSu");
+            }
+
+            if (don.TrangThai == "DaHuy")
+            {
+                TempData["Error"] = "Phiếu đặt sân đã hủy, không thể thanh toán.";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            var dsThanhToanPhieu = await db.ThanhToans.AsNoTracking()
+                .Where(t => t.MaDatSan == don.MaDatSan)
+                .ToListAsync();
+
+            decimal tienDv = don.ChiTietDichVus?.Sum(x => x.SoLuong * x.DonGiaLucDat) ?? 0m;
+            decimal tongTien = (don.GiaSan - don.TienGiam) + tienDv;
+            if (tongTien < 0) tongTien = 0m;
+
+            decimal tienCoc = don.TienCoc > 0 ? don.TienCoc : Math.Round(tongTien * 0.3m, 0);
+
+            var cocMoiNhat = dsThanhToanPhieu
+                .Where(t => t.LoaiThanhToan == "TienCoc")
+                .OrderByDescending(t => t.ThoiGianThanhToan)
+                .FirstOrDefault();
+
+            bool cocBiTuChoi = cocMoiNhat != null && cocMoiNhat.TrangThai == "ThatBai";
+
+            bool daCoc = !cocBiTuChoi && (
+                don.TrangThai == "DaXacNhan"
+                || don.TrangThai == "DaNhanSan"
+                || don.TrangThai == "HoanThanh"
+                || (don.TrangThai == "DaCoc" && (cocMoiNhat == null || cocMoiNhat.TrangThai != "ThatBai"))
+                || dsThanhToanPhieu.Any(t => t.LoaiThanhToan == "TienCoc" && (t.TrangThai == "ThanhCong" || t.TrangThai == "ChoDuyet")));
+
+            decimal daTraCoc = daCoc ? tienCoc : 0m;
+            decimal daTraConLai = dsThanhToanPhieu
+                .Where(t => t.LoaiThanhToan != "TienCoc" && (t.TrangThai == "ThanhCong" || t.TrangThai == "ChoDuyet"))
+                .Sum(t => t.SoTien);
+
+            decimal conLai = tongTien - daTraCoc - daTraConLai;
+            if (conLai < 0) conLai = 0m;
+
+            if (conLai <= 0)
+            {
+                TempData["Success"] = "Phiếu này không còn số tiền nào cần thanh toán thêm.";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            phuongThuc = (phuongThuc ?? "").Trim();
+            if (phuongThuc != "TienMat" && phuongThuc != "VietQR")
+            {
+                TempData["Error"] = "Vui lòng chọn phương thức thanh toán Tiền mặt hoặc Mã QR.";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            string? duongDanAnh = null;
+
+            if (phuongThuc == "VietQR")
+            {
+                if (hinhAnhMinhChung == null || hinhAnhMinhChung.Length == 0)
+                {
+                    TempData["Error"] = "Khi thanh toán bằng mã QR, bạn bắt buộc phải tải lên hình ảnh minh chứng chuyển khoản!";
+                    return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+                }
+
+                string ext = Path.GetExtension(hinhAnhMinhChung.FileName).ToLowerInvariant();
+                string[] allowedExt = { ".jpg", ".jpeg", ".png", ".webp" };
+                if (!allowedExt.Contains(ext))
+                {
+                    TempData["Error"] = "Chỉ chấp nhận ảnh minh chứng định dạng .jpg, .jpeg, .png hoặc .webp.";
+                    return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+                }
+
+                if (hinhAnhMinhChung.Length > 5 * 1024 * 1024)
+                {
+                    TempData["Error"] = "Dung lượng ảnh minh chứng tối đa là 5MB.";
+                    return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+                }
+
+                string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "minhchung");
+                Directory.CreateDirectory(folderPath);
+
+                string fileName = $"phieu_{don.MaDatSan}_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid():N}{ext}";
+                string fullPath = Path.Combine(folderPath, fileName);
+
+                using (var stream = new FileStream(fullPath, FileMode.Create))
+                {
+                    await hinhAnhMinhChung.CopyToAsync(stream);
+                }
+
+                duongDanAnh = $"/uploads/minhchung/{fileName}";
+            }
+
+            LamSachChangeTrackerThanhToan();
+
+            db.ThanhToans.Add(new ThanhToan
+            {
+                MaDatSan = don.MaDatSan,
+                MaDatSanCoDinh = null,
+                SoTien = conLai,
+                PhuongThuc = phuongThuc,
+                LoaiThanhToan = "ConLai",
+                TrangThai = phuongThuc == "TienMat" ? "ThanhCong" : "ChoDuyet",
+                ThoiGianThanhToan = DateTime.Now,
+                HinhAnhMinhChung = duongDanAnh
+            });
+
+            if (phuongThuc == "TienMat")
+            {
+                don.TrangThai = "HoanThanh";
+            }
+
+            await db.SaveChangesAsync();
+
+            TempData["Success"] = phuongThuc == "VietQR"
+                ? $"Đã gửi hình minh chứng thanh toán {conLai:N0}đ qua mã QR cho phiếu #{don.MaDatSan}."
+                : $"Đã ghi nhận thanh toán tiền mặt {conLai:N0}đ cho phiếu #{don.MaDatSan}.";
+
             return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
         }
 

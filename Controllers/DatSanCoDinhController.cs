@@ -219,8 +219,8 @@ namespace DatSanBanh.Controllers
             model.TongSoBuoi = tongBuoi;
             model.PhanTramGiam = phanTramGiam;
             model.TongTien = tongTienChung;
-            model.TienCoc = tongTienChung;
-            model.TrangThai = "DangHoatDong";
+            model.TienCoc = 0;
+            model.TrangThai = "ChoThanhToan";
             model.NgayTao = DateTime.Now;
 
             using var tran = await db.Database.BeginTransactionAsync();
@@ -254,8 +254,8 @@ namespace DatSanBanh.Controllers
                 await db.SaveChangesAsync();
                 await tran.CommitAsync();
 
-                TempData["Success"] = $"Đã tạo gói cố định #{model.MaDatSanCoDinh} ({tongBuoi} buổi) — Tổng tiền chung: {tongTienChung:N0}đ.";
-                return RedirectToAction("LichSu", "DatSan", new { loai = "codinh" });
+                TempData["Success"] = $"Đã tạo gói cố định #{model.MaDatSanCoDinh} ({tongBuoi} buổi) — Tổng tiền chung: {tongTienChung:N0}đ. Vui lòng gửi hình minh chứng thanh toán để Admin duyệt.";
+                return RedirectToAction("ChiTiet", new { id = model.MaDatSanCoDinh });
             }
             catch (Exception ex)
             {
@@ -299,7 +299,7 @@ namespace DatSanBanh.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult XacNhanThanhToan100(int id)
+        public async Task<IActionResult> XacNhanThanhToan100(int id, IFormFile? hinhAnhMinhChung)
         {
             var nd = LayNguoiDungHienTai();
             if (nd == null)
@@ -307,29 +307,60 @@ namespace DatSanBanh.Controllers
 
             var nguoiDungDb = DamBaoNguoiDungTrongDb(nd);
 
-            var phieu = db.DatSanCoDinhs
+            var phieu = await db.DatSanCoDinhs
                 .Include(p => p.DatSans)
-                .FirstOrDefault(p => p.MaDatSanCoDinh == id && p.MaNguoiDung == nguoiDungDb.MaNguoiDung);
+                .FirstOrDefaultAsync(p => p.MaDatSanCoDinh == id && p.MaNguoiDung == nguoiDungDb.MaNguoiDung);
 
             if (phieu == null)
                 return NotFound();
 
             if (phieu.TrangThai == "DaHuy")
             {
-                TempData["Error"] = "Gói cố định đã hủy, không thể xác nhận thanh toán.";
+                TempData["Error"] = "Gói cố định đã hủy, không thể gửi minh chứng thanh toán.";
                 return RedirectToAction("ChiTiet", new { id = phieu.MaDatSanCoDinh });
             }
 
+            if (hinhAnhMinhChung == null || hinhAnhMinhChung.Length == 0)
+            {
+                TempData["Error"] = "Vui lòng tải lên hình ảnh minh chứng chuyển khoản trước khi gửi!";
+                return RedirectToAction("ChiTiet", new { id = phieu.MaDatSanCoDinh });
+            }
+
+            string ext = Path.GetExtension(hinhAnhMinhChung.FileName).ToLowerInvariant();
+            string[] allowedExt = { ".jpg", ".jpeg", ".png", ".webp" };
+            if (!allowedExt.Contains(ext))
+            {
+                TempData["Error"] = "Chỉ chấp nhận ảnh minh chứng định dạng .jpg, .jpeg, .png hoặc .webp.";
+                return RedirectToAction("ChiTiet", new { id = phieu.MaDatSanCoDinh });
+            }
+
+            if (hinhAnhMinhChung.Length > 5 * 1024 * 1024)
+            {
+                TempData["Error"] = "Dung lượng ảnh minh chứng tối đa là 5MB.";
+                return RedirectToAction("ChiTiet", new { id = phieu.MaDatSanCoDinh });
+            }
+
+            string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "minhchung");
+            Directory.CreateDirectory(folderPath);
+
+            string fileName = $"codinh_{phieu.MaDatSanCoDinh}_{DateTime.Now:yyyyMMddHHmmss}_{Guid.NewGuid():N}{ext}";
+            string fullPath = Path.Combine(folderPath, fileName);
+
+            using (var stream = new FileStream(fullPath, FileMode.Create))
+            {
+                await hinhAnhMinhChung.CopyToAsync(stream);
+            }
+
+            string duongDanAnh = $"/uploads/minhchung/{fileName}";
             decimal soTienThanhToan = phieu.TongTien;
-            phieu.TienCoc = soTienThanhToan;
-            phieu.TrangThai = "HoanThanh";
 
-            bool daGhiNhan = db.ThanhToans.Any(t =>
-                t.MaDatSanCoDinh == phieu.MaDatSanCoDinh &&
-                t.TrangThai == "ThanhCong" &&
-                t.SoTien >= soTienThanhToan);
+            phieu.TienCoc = 0;
+            phieu.TrangThai = "ChoDuyet";
 
-            if (!daGhiNhan && soTienThanhToan > 0)
+            var ttCoDinh = await db.ThanhToans.FirstOrDefaultAsync(t =>
+                t.MaDatSanCoDinh == phieu.MaDatSanCoDinh);
+
+            if (ttCoDinh == null)
             {
                 db.ThanhToans.Add(new ThanhToan
                 {
@@ -338,21 +369,34 @@ namespace DatSanBanh.Controllers
                     SoTien = soTienThanhToan,
                     PhuongThuc = "VietQR",
                     LoaiThanhToan = "TienCoc",
-                    TrangThai = "ThanhCong",
-                    ThoiGianThanhToan = DateTime.Now
+                    TrangThai = "ChoDuyet",
+                    ThoiGianThanhToan = DateTime.Now,
+                    HinhAnhMinhChung = duongDanAnh
                 });
+            }
+            else
+            {
+                ttCoDinh.SoTien = soTienThanhToan;
+                ttCoDinh.PhuongThuc = "VietQR";
+                ttCoDinh.LoaiThanhToan = "TienCoc";
+                ttCoDinh.HinhAnhMinhChung = duongDanAnh;
+                ttCoDinh.ThoiGianThanhToan = DateTime.Now;
+                if (ttCoDinh.TrangThai != "ThanhCong")
+                {
+                    ttCoDinh.TrangThai = "ChoDuyet";
+                }
             }
 
             foreach (var buoi in phieu.DatSans)
             {
-                if (buoi.TrangThai != "DaHuy")
+                if (buoi.TrangThai != "DaHuy" && buoi.TrangThai != "DaCoc")
                 {
-                    buoi.TrangThai = "DaCoc";
+                    buoi.TrangThai = "ChoThanhToan";
                 }
             }
 
-            db.SaveChanges();
-            TempData["Success"] = $"Đã xác nhận thanh toán chung ({soTienThanhToan:N0}đ) cho gói cố định #{phieu.MaDatSanCoDinh}.";
+            await db.SaveChangesAsync();
+            TempData["Success"] = $"Đã gửi hình minh chứng thanh toán ({soTienThanhToan:N0}đ) cho gói cố định #{phieu.MaDatSanCoDinh}. Vui lòng chờ Admin duyệt.";
             return RedirectToAction("ChiTiet", new { id = phieu.MaDatSanCoDinh });
         }
 

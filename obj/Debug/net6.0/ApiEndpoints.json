@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "ContainingType": "DatSanBanh.Controllers.WebhookThanhToanController",
+    "Method": "NhanBienDongSoDu",
+    "RelativePath": "api/webhook/thanh-toan",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "payload",
+        "Type": "DatSanBanh.Controllers.WebhookThanhToanController\u002BBienDongSoDuRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

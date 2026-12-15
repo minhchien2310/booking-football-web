@@ -3,27 +3,62 @@
     ViewData["Title"] = $"Chi tiết phiếu đặt sân #{Model.MaDatSan}";
     Layout = "_LayoutAdmin";
 
-    decimal tienSan = Model.GiaSan;
-    decimal tienGiam = Model.TienGiam;
-    decimal tongTien = Model.TongTien;
-    decimal tienCoc = Model.TienCoc;
-    decimal conLaiSauCoc = tongTien - tienCoc;
-    if (conLaiSauCoc < 0) conLaiSauCoc = 0;
+    bool laBuoiCoDinh = Model.MaDatSanCoDinh.HasValue && Model.MaDatSanCoDinhNavigation != null;
 
+    decimal tienSan = laBuoiCoDinh ? Model.MaDatSanCoDinhNavigation!.TongTien : Model.GiaSan;
+    decimal tienGiam = laBuoiCoDinh ? 0m : Model.TienGiam;
     var dsChiTietDv = Model.ChiTietDichVus?.ToList() ?? new List<DatSanBanh.Models.ChiTietDichVu>();
     decimal tongTienDv = dsChiTietDv.Sum(x => x.SoLuong * x.DonGiaLucDat);
 
+    decimal tongTien = laBuoiCoDinh
+        ? Math.Max(0m, Model.MaDatSanCoDinhNavigation!.TongTien + tongTienDv)
+        : Math.Max(0m, (tienSan - tienGiam) + tongTienDv);
+
+    decimal tienCoc = laBuoiCoDinh
+        ? 0m
+        : (Model.TienCoc > 0 ? Model.TienCoc : Math.Round(tongTien * 0.3m, 0));
+
     var dsDichVuChon = ViewBag.DanhSachDichVu as IEnumerable<DatSanBanh.Models.DichVu> ?? Enumerable.Empty<DatSanBanh.Models.DichVu>();
 
-    string trangThaiText = Model.TrangThai switch
+    var dsThanhToan = ViewBag.DanhSachThanhToan as IEnumerable<DatSanBanh.Models.ThanhToan>
+                      ?? Enumerable.Empty<DatSanBanh.Models.ThanhToan>();
+
+    decimal daThanhToanThanhCong = dsThanhToan
+        .Where(t => t.TrangThai == "ThanhCong")
+        .Sum(t => t.SoTien);
+
+    bool daCocThanhCong = !laBuoiCoDinh && (
+        Model.TrangThai == "DaCoc"
+        || Model.TrangThai == "DaXacNhan"
+        || Model.TrangThai == "DaNhanSan"
+        || Model.TrangThai == "HoanThanh"
+        || dsThanhToan.Any(t => t.LoaiThanhToan == "TienCoc" && t.TrangThai == "ThanhCong"));
+
+    if (daCocThanhCong && daThanhToanThanhCong < tienCoc)
     {
-        "ChoThanhToan" => "Chờ thanh toán cọc",
-        "DaCoc" => "Đã đặt cọc",
-        "DaNhanSan" => "Đang đá",
-        "HoanThanh" => "Hoàn thành",
-        "DaHuy" => "Đã hủy",
-        _ => Model.TrangThai ?? "Chờ xử lý"
-    };
+        daThanhToanThanhCong = tienCoc;
+    }
+
+    decimal conLaiPhaiTra = tongTien - daThanhToanThanhCong;
+    if (conLaiPhaiTra < 0) conLaiPhaiTra = 0;
+
+    string trangThaiText = laBuoiCoDinh
+        ? (Model.MaDatSanCoDinhNavigation!.TrangThai == "DaHuy"
+            ? "Đã hủy"
+            : (daThanhToanThanhCong >= tongTien && tongTien > 0
+                ? "Gói cố định đã duyệt thanh toán"
+                : (dsThanhToan.Any(t => t.TrangThai == "ChoDuyet")
+                    ? "Gói cố định chờ duyệt minh chứng"
+                    : "Gói cố định chờ thanh toán")))
+        : (Model.TrangThai switch
+        {
+            "ChoThanhToan" => "Chờ thanh toán cọc",
+            "DaCoc" => conLaiPhaiTra == 0 ? "Đã thanh toán đủ" : "Đã đặt cọc",
+            "DaNhanSan" => "Đang đá",
+            "HoanThanh" => "Hoàn thành",
+            "DaHuy" => "Đã hủy",
+            _ => Model.TrangThai ?? "Chờ xử lý"
+        });
 }
 
 @if (TempData["Success"] != null)
@@ -47,6 +82,10 @@
             <h5 class="fw-bold mb-0">Phiếu Đặt Sân #@Model.MaDatSan</h5>
             <small class="text-light opacity-75">
                 Ngày tạo: @Model.NgayTao.ToString("dd/MM/yyyy HH:mm")
+                @if (Model.MaDatSanCoDinh.HasValue)
+                {
+                    <span> &bull; Thuộc gói cố định #@Model.MaDatSanCoDinh.Value</span>
+                }
             </small>
         </div>
         <span class="badge bg-success fs-6 px-3 py-2">@trangThaiText</span>
@@ -165,11 +204,111 @@
             </div>
         }
 
+        <h6 class="fw-bold mb-3">
+            <i class="bi bi-receipt-cutoff text-primary me-1"></i> Lịch sử thanh toán &amp; hình minh chứng khách gửi
+            @if (Model.MaDatSanCoDinh.HasValue)
+            {
+                <span class="badge bg-info text-dark ms-1">Thanh toán chung gói cố định #@Model.MaDatSanCoDinh.Value</span>
+            }
+        </h6>
+
+        @if (!dsThanhToan.Any())
+        {
+            <div class="alert alert-light border small text-muted mb-4">
+                Chưa có bản ghi thanh toán nào cho phiếu này.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive border rounded mb-4">
+                <table class="table table-sm table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Loại</th>
+                            <th>Phương thức</th>
+                            <th class="text-end">Số tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thời gian</th>
+                            <th>Hình minh chứng</th>
+                            <th class="text-end pe-3">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tt in dsThanhToan)
+                        {
+                            string loaiText = tt.MaDatSanCoDinh.HasValue
+                                ? $"Thanh toán gói cố định #{tt.MaDatSanCoDinh.Value}"
+                                : (tt.LoaiThanhToan == "TienCoc" ? "Tiền cọc" : "Tiền còn lại");
+
+                            <tr>
+                                <td class="ps-3 fw-semibold">@loaiText</td>
+                                <td>@tt.PhuongThuc</td>
+                                <td class="text-end fw-semibold">@tt.SoTien.ToString("N0")đ</td>
+                                <td>
+                                    @if (tt.TrangThai == "ThanhCong")
+                                    {
+                                        <span class="badge bg-success">Thành Công</span>
+                                    }
+                                    else if (tt.TrangThai == "ChoDuyet")
+                                    {
+                                        <span class="badge bg-warning text-dark">Chờ Duyệt</span>
+                                    }
+                                    else if (tt.TrangThai == "ThatBai")
+                                    {
+                                        <span class="badge bg-danger">Từ chối / Thất bại</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">@tt.TrangThai</span>
+                                    }
+                                </td>
+                                <td>@tt.ThoiGianThanhToan.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(tt.HinhAnhMinhChung))
+                                    {
+                                        <a href="@tt.HinhAnhMinhChung" target="_blank" title="Bấm để xem ảnh kích thước lớn">
+                                            <img src="@tt.HinhAnhMinhChung" alt="Minh chứng #@tt.MaThanhToan" class="rounded border" style="height: 54px; width: auto;" />
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Không có</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-3">
+                                    @if (tt.TrangThai == "ChoDuyet")
+                                    {
+                                        <form asp-area="Admin" asp-controller="DatSan" asp-action="DuyetMinhChung" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="maThanhToan" value="@tt.MaThanhToan" />
+                                            <input type="hidden" name="maDatSan" value="@Model.MaDatSan" />
+                                            <button type="submit" class="btn btn-success btn-sm">Duyệt</button>
+                                        </form>
+
+                                        <form asp-area="Admin" asp-controller="DatSan" asp-action="TuChoiMinhChung" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="maThanhToan" value="@tt.MaThanhToan" />
+                                            <input type="hidden" name="maDatSan" value="@Model.MaDatSan" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm">Từ chối</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Đã xử lý</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
         <div class="row justify-content-end">
             <div class="col-md-6 col-lg-5">
                 <div class="border rounded p-3 bg-light">
                     <div class="d-flex justify-content-between mb-2">
-                        <span class="text-muted">Tiền sân:</span>
+                        <span class="text-muted">@(laBuoiCoDinh ? "Tiền gói cố định:" : "Tiền sân:")</span>
                         <span class="fw-semibold">@tienSan.ToString("N0")đ</span>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
@@ -188,14 +327,14 @@
                         <span class="fw-bold">Tổng tiền:</span>
                         <span class="fw-bold fs-5">@tongTien.ToString("N0")đ</span>
                     </div>
-                    <div class="d-flex justify-content-between mb-2 text-primary">
-                        <span>Tiền cọc:</span>
-                        <span class="fw-semibold">-@tienCoc.ToString("N0")đ</span>
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Đã thanh toán (thành công):</span>
+                        <span class="fw-semibold">-@daThanhToanThanhCong.ToString("N0")đ</span>
                     </div>
                     <hr class="my-2" />
                     <div class="d-flex justify-content-between align-items-center">
-                        <span class="fw-bold text-success">Số tiền còn lại sau trừ cọc:</span>
-                        <span class="fw-bold fs-4 text-success">@conLaiSauCoc.ToString("N0")đ</span>
+                        <span class="fw-bold text-success">Số tiền còn lại phải trả:</span>
+                        <span class="fw-bold fs-4 text-success">@conLaiPhaiTra.ToString("N0")đ</span>
                     </div>
                 </div>
             </div>

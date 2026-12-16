@@ -7,6 +7,9 @@
         .Where(d => d.MaDatSanCoDinh == null)
         .ToList();
 
+    var dsThanhToanDonLe = ViewBag.ThanhToanDonLe as IEnumerable<DatSanBanh.Models.ThanhToan>
+                           ?? Enumerable.Empty<DatSanBanh.Models.ThanhToan>();
+
     var dsGoiCoDinh = ViewBag.DanhSachGoiCoDinh as IEnumerable<DatSanBanh.Models.DatSanCoDinh>
                       ?? Enumerable.Empty<DatSanBanh.Models.DatSanCoDinh>();
     var dsGoiList = dsGoiCoDinh.OrderByDescending(g => g.MaDatSanCoDinh).ToList();
@@ -99,6 +102,7 @@
                                     .Sum(t => t.SoTien);
 
                                 bool daThanhToan = g.TrangThai == "HoanThanh" || daTra >= g.TongTien;
+                                decimal soTienGoiHienThi = daThanhToan ? 0m : g.TongTien;
 
                                 string trangThaiText = g.TrangThai == "DaHuy"
                                     ? "Đã hủy"
@@ -130,7 +134,7 @@
                                             <div><small class="text-success">Giảm @g.PhanTramGiam%</small></div>
                                         }
                                     </td>
-                                    <td class="text-end fw-bold text-success">@g.TongTien.ToString("N0")đ</td>
+                                    <td class="text-end fw-bold text-success">@soTienGoiHienThi.ToString("N0")đ</td>
                                     <td><span class="badge @badgeClass">@trangThaiText</span></td>
                                     <td class="text-end pe-3 text-nowrap">
                                         <button type="button"
@@ -164,7 +168,7 @@
                                         <div class="d-flex justify-content-between align-items-center mb-2">
                                             <span class="fw-bold small text-dark">
                                                 <i class="bi bi-list-check text-success me-1"></i>
-                                                Lịch các buổi đã chia của gói #@g.MaDatSanCoDinh (Tổng tiền chung: @g.TongTien.ToString("N0")đ)
+                                                Lịch các buổi đã chia của gói #@g.MaDatSanCoDinh (Tổng tiền chung: @soTienGoiHienThi.ToString("N0")đ)
                                             </span>
                                             <span class="small text-muted">Sân: @(g.MaSanNavigation?.TenSan ?? $"Sân #{g.MaSan}")</span>
                                         </div>
@@ -238,30 +242,62 @@
                                 <th class="ps-3">Mã phiếu</th>
                                 <th>Sân bóng</th>
                                 <th>Ngày &amp; Khung giờ</th>
-                                <th class="text-end">Tổng tiền</th>
+                                <th class="text-end">Số tiền</th>
                                 <th>Trạng thái</th>
+                                <th class="text-end">Tiền cọc</th>
+                                <th class="text-end">Còn lại</th>
                                 <th class="text-end pe-3">Thao tác</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var don in dsPhieuLe)
                             {
-                                string badgeClass = don.TrangThai switch
-                                {
-                                    "DaXacNhan" or "DaCoc" or "HoanThanh" => "bg-success",
-                                    "DaHuy" => "bg-danger",
-                                    _ => "bg-warning text-dark"
-                                };
+                                var ttDon = dsThanhToanDonLe.Where(t => t.MaDatSan == don.MaDatSan).ToList();
 
-                                string trangThaiText = don.TrangThai switch
-                                {
-                                    "ChoThanhToan" => "Chờ thanh toán",
-                                    "DaXacNhan" => "Đã thanh toán",
-                                    "DaCoc" => "Đã thanh toán",
-                                    "HoanThanh" => "Hoàn thành",
-                                    "DaHuy" => "Đã hủy",
-                                    _ => don.TrangThai ?? "Chờ xử lý"
-                                };
+                                decimal tienDv = don.ChiTietDichVus?.Sum(x => x.SoLuong * x.DonGiaLucDat) ?? 0m;
+                                decimal tongGoc = don.TongTien > 0
+                                    ? don.TongTien
+                                    : Math.Max(0m, (don.GiaSan - don.TienGiam) + tienDv);
+
+                                decimal tienCocMacDinh = don.TienCoc > 0
+                                    ? don.TienCoc
+                                    : Math.Round(tongGoc * 0.3m, 0);
+
+                                var gdCoc = ttDon.Where(t => t.LoaiThanhToan == "TienCoc").ToList();
+                                decimal daTraCoc = gdCoc.Any()
+                                    ? gdCoc.Sum(t => t.SoTien)
+                                    : ((don.TrangThai == "DaCoc" || don.TrangThai == "DaXacNhan" || don.TrangThai == "DaNhanSan" || don.TrangThai == "HoanThanh") ? tienCocMacDinh : 0m);
+
+                                decimal daTraConLai = ttDon
+                                    .Where(t => t.LoaiThanhToan != "TienCoc")
+                                    .Sum(t => t.SoTien);
+
+                                bool daHoanTat = don.TrangThai == "HoanThanh" || (daTraCoc + daTraConLai >= tongGoc && tongGoc > 0);
+                                bool daCoc = !daHoanTat && (
+                                    don.TrangThai == "DaCoc"
+                                    || don.TrangThai == "DaXacNhan"
+                                    || don.TrangThai == "DaNhanSan"
+                                    || daTraCoc > 0m);
+
+                                decimal conLai = don.TrangThai == "DaHuy"
+                                    ? 0m
+                                    : (daHoanTat ? 0m : Math.Max(0m, tongGoc - daTraCoc - daTraConLai));
+
+                                decimal soTienHienThi = (don.TrangThai == "DaHuy" || daHoanTat || conLai <= 0m)
+                                    ? 0m
+                                    : tongGoc;
+
+                                decimal tienCocHienThi = don.TrangThai == "DaHuy"
+                                    ? 0m
+                                    : (daCoc || daHoanTat ? daTraCoc : 0m);
+
+                                string badgeClass = daHoanTat
+                                    ? "bg-success"
+                                    : (daCoc ? "bg-primary" : (don.TrangThai == "DaHuy" ? "bg-danger" : "bg-warning text-dark"));
+
+                                string trangThaiText = don.TrangThai == "DaHuy"
+                                    ? "Đã hủy"
+                                    : (daHoanTat ? "Hoàn thành" : (daCoc ? "Đã cọc" : "Chờ thanh toán"));
 
                                 <tr>
                                     <td class="ps-3 fw-bold">#@don.MaDatSan</td>
@@ -270,8 +306,12 @@
                                         <div class="fw-semibold">@(don.NgayDat?.ToString("dd/MM/yyyy"))</div>
                                         <small class="text-muted">@string.Format("{0:hh\\:mm} - {1:hh\\:mm}", don.GioBatDau, don.GioKetThuc)</small>
                                     </td>
-                                    <td class="text-end fw-bold">@don.TongTien.ToString("N0")đ</td>
-                                    <td><span class="badge @badgeClass">@trangThaiText</span></td>
+                                    <td class="text-end fw-bold">@soTienHienThi.ToString("N0")đ</td>
+                                    <td>
+                                        <span class="badge @badgeClass">@trangThaiText</span>
+                                    </td>
+                                    <td class="text-end fw-semibold text-primary">@tienCocHienThi.ToString("N0")đ</td>
+                                    <td class="text-end fw-semibold text-success">@conLai.ToString("N0")đ</td>
                                     <td class="text-end pe-3 text-nowrap">
                                         <a asp-action="ChiTietPhieu" asp-route-id="@don.MaDatSan"
                                            class="btn btn-outline-primary btn-sm">

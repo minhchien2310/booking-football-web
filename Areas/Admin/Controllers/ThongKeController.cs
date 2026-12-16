@@ -5,6 +5,21 @@ using Newtonsoft.Json;
 
 namespace DatSanBanh.Areas.Admin.Controllers
 {
+    public class ChiTietThongKeItem
+    {
+        public string MaHienThi { get; set; } = "";
+        public string Loai { get; set; } = "DonLe";
+        public string TenKhachHang { get; set; } = "";
+        public string TenSan { get; set; } = "";
+        public DateTime Ngay { get; set; }
+        public TimeSpan? GioBatDau { get; set; }
+        public TimeSpan? GioKetThuc { get; set; }
+        public string TrangThaiMa { get; set; } = "";
+        public string TrangThaiText { get; set; } = "";
+        public decimal TienGoc { get; set; }
+        public decimal TienGhiNhan { get; set; }
+    }
+
     [Area("Admin")]
     public class ThongKeController : Controller
     {
@@ -23,7 +38,7 @@ namespace DatSanBanh.Areas.Admin.Controllers
                 || role.Equals("NhanVien", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static decimal TinhTienSanGhiNhan(DatSan don)
+        private static decimal TinhTienDonLeGhiNhan(DatSan don)
         {
             if (string.IsNullOrWhiteSpace(don.TrangThai)) return 0m;
 
@@ -34,7 +49,7 @@ namespace DatSanBanh.Areas.Admin.Controllers
 
             if (don.TrangThai == "DaNhanSan" || don.TrangThai == "HoanThanh")
             {
-                return don.GiaSan;
+                return don.GiaSan > 0 ? don.GiaSan : don.TongTien;
             }
 
             return 0m;
@@ -51,51 +66,118 @@ namespace DatSanBanh.Areas.Admin.Controllers
             DateTime refDate = (ngayChon ?? DateTime.Today).Date;
             ViewBag.NgayChon = refDate.ToString("yyyy-MM-dd");
 
-            // Tính đầu tuần (Thứ 2) đến cuối tuần (Chủ nhật)
             int diffThu2 = ((int)refDate.DayOfWeek + 6) % 7;
             DateTime dauTuan = refDate.AddDays(-diffThu2).Date;
             DateTime cuoiTuan = dauTuan.AddDays(6).Date;
 
-            // Tính đầu tháng đến cuối tháng
             DateTime dauThang = new DateTime(refDate.Year, refDate.Month, 1);
             DateTime cuoiThang = dauThang.AddMonths(1).AddDays(-1);
 
-            var trangThaiHopLe = new[] { "DaCoc", "DaNhanSan", "HoanThanh" };
+            var trangThaiDonLeHopLe = new[] { "DaCoc", "DaNhanSan", "HoanThanh" };
 
-            var dsDonHopLe = db.DatSans
+            // 1. Phiếu đặt sân lẻ (không thuộc gói cố định)
+            var dsDonLe = db.DatSans.AsNoTracking()
                 .Include(d => d.MaSanNavigation)
                 .Include(d => d.MaNguoiDungNavigation)
-                .Where(d => d.NgayDat.HasValue
+                .Where(d => d.MaDatSanCoDinh == null
+                         && d.NgayDat.HasValue
                          && !string.IsNullOrEmpty(d.TrangThai)
-                         && trangThaiHopLe.Contains(d.TrangThai))
+                         && trangThaiDonLeHopLe.Contains(d.TrangThai))
                 .ToList();
 
-            var donNgay = dsDonHopLe
-                .Where(d => d.NgayDat!.Value.Date == refDate)
+            var danhSachChiTiet = new List<ChiTietThongKeItem>();
+
+            foreach (var don in dsDonLe)
+            {
+                decimal tienGhiNhan = TinhTienDonLeGhiNhan(don);
+                string ttText = don.TrangThai switch
+                {
+                    "DaCoc" => "Đã cọc (tính cọc)",
+                    "DaNhanSan" => "Đã nhận sân",
+                    "HoanThanh" => "Hoàn thành",
+                    _ => don.TrangThai ?? ""
+                };
+
+                danhSachChiTiet.Add(new ChiTietThongKeItem
+                {
+                    MaHienThi = $"#{don.MaDatSan}",
+                    Loai = "DonLe",
+                    TenKhachHang = don.MaNguoiDungNavigation?.HoTen ?? $"Khách #{don.MaNguoiDung}",
+                    TenSan = don.MaSanNavigation?.TenSan ?? $"Sân #{don.MaSan}",
+                    Ngay = don.NgayDat!.Value.Date,
+                    GioBatDau = don.GioBatDau,
+                    GioKetThuc = don.GioKetThuc,
+                    TrangThaiMa = don.TrangThai ?? "",
+                    TrangThaiText = ttText,
+                    TienGoc = don.GiaSan > 0 ? don.GiaSan : don.TongTien,
+                    TienGhiNhan = tienGhiNhan
+                });
+            }
+
+            // 2. Gom mỗi gói đặt sân cố định thành 1 dòng duy nhất
+            var dsGoiCoDinh = db.DatSanCoDinhs.AsNoTracking()
+                .Include(g => g.MaSanNavigation)
+                .Include(g => g.MaNguoiDungNavigation)
+                .Where(g => g.TrangThai != "DaHuy")
                 .ToList();
 
-            var donTuan = dsDonHopLe
-                .Where(d => d.NgayDat!.Value.Date >= dauTuan && d.NgayDat!.Value.Date <= cuoiTuan)
+            var maCacGoi = dsGoiCoDinh.Select(g => g.MaDatSanCoDinh).ToList();
+            var thanhToanGoiThanhCong = db.ThanhToans.AsNoTracking()
+                .Where(t => t.MaDatSanCoDinh.HasValue
+                         && maCacGoi.Contains(t.MaDatSanCoDinh.Value)
+                         && t.TrangThai == "ThanhCong")
+                .OrderByDescending(t => t.ThoiGianThanhToan)
                 .ToList();
 
-            var donThang = dsDonHopLe
-                .Where(d => d.NgayDat!.Value.Date >= dauThang && d.NgayDat!.Value.Date <= cuoiThang)
-                .ToList();
+            foreach (var goi in dsGoiCoDinh)
+            {
+                var cacGdGoi = thanhToanGoiThanhCong
+                    .Where(t => t.MaDatSanCoDinh == goi.MaDatSanCoDinh)
+                    .ToList();
 
-            ViewBag.TienSanNgay = donNgay.Sum(d => TinhTienSanGhiNhan(d));
-            ViewBag.SoDonNgay = donNgay.Count;
+                decimal tongDaTra = cacGdGoi.Sum(t => t.SoTien);
+                bool daThanhToanGoi = goi.TrangThai == "HoanThanh" || (goi.TongTien > 0 && tongDaTra >= goi.TongTien);
+                if (!daThanhToanGoi) continue;
 
-            ViewBag.TienSanTuan = donTuan.Sum(d => TinhTienSanGhiNhan(d));
-            ViewBag.SoDonTuan = donTuan.Count;
+                DateTime ngayGhiNhan = cacGdGoi.FirstOrDefault()?.ThoiGianThanhToan.Date
+                    ?? goi.NgayTao?.Date
+                    ?? goi.NgayBatDau?.Date
+                    ?? DateTime.Today;
+
+                danhSachChiTiet.Add(new ChiTietThongKeItem
+                {
+                    MaHienThi = $"Gói #{goi.MaDatSanCoDinh}",
+                    Loai = "CoDinh",
+                    TenKhachHang = goi.MaNguoiDungNavigation?.HoTen ?? $"Khách #{goi.MaNguoiDung}",
+                    TenSan = goi.MaSanNavigation?.TenSan ?? $"Sân #{goi.MaSan}",
+                    Ngay = ngayGhiNhan,
+                    GioBatDau = goi.GioBatDau,
+                    GioKetThuc = goi.GioKetThuc,
+                    TrangThaiMa = "HoanThanh",
+                    TrangThaiText = $"Gói cố định ({goi.TongSoBuoi} buổi)",
+                    TienGoc = goi.TongTien,
+                    TienGhiNhan = goi.TongTien
+                });
+            }
+
+            var itemNgay = danhSachChiTiet.Where(x => x.Ngay == refDate).ToList();
+            var itemTuan = danhSachChiTiet.Where(x => x.Ngay >= dauTuan && x.Ngay <= cuoiTuan).ToList();
+            var itemThang = danhSachChiTiet.Where(x => x.Ngay >= dauThang && x.Ngay <= cuoiThang).ToList();
+
+            ViewBag.TienSanNgay = itemNgay.Sum(x => x.TienGhiNhan);
+            ViewBag.SoDonNgay = itemNgay.Count;
+
+            ViewBag.TienSanTuan = itemTuan.Sum(x => x.TienGhiNhan);
+            ViewBag.SoDonTuan = itemTuan.Count;
             ViewBag.KhoangTuan = $"{dauTuan:dd/MM/yyyy} - {cuoiTuan:dd/MM/yyyy}";
 
-            ViewBag.TienSanThang = donThang.Sum(d => TinhTienSanGhiNhan(d));
-            ViewBag.SoDonThang = donThang.Count;
+            ViewBag.TienSanThang = itemThang.Sum(x => x.TienGhiNhan);
+            ViewBag.SoDonThang = itemThang.Count;
             ViewBag.KhoangThang = $"Tháng {refDate.Month:00}/{refDate.Year}";
 
-            ViewBag.DanhSachDonThang = donThang
-                .OrderByDescending(d => d.NgayDat)
-                .ThenByDescending(d => d.MaDatSan)
+            ViewBag.DanhSachChiTietThang = itemThang
+                .OrderByDescending(x => x.Ngay)
+                .ThenByDescending(x => x.MaHienThi)
                 .ToList();
 
             return View();

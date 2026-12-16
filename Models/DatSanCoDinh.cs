@@ -24,7 +24,7 @@ namespace DatSanBanh.Models
         public decimal TongTien { get; set; }
         public decimal TienCoc { get; set; }
         public string TrangThai { get; set; } = null!;
-        public DateTime NgayTao { get; set; }
+        public DateTime? NgayTao { get; set; }
 
         public virtual NguoiDung MaNguoiDungNavigation { get; set; } = null!;
         public virtual SanBong MaSanNavigation { get; set; } = null!;

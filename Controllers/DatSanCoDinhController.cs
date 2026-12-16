@@ -297,6 +297,29 @@ namespace DatSanBanh.Controllers
             return View(phieu);
         }
 
+        [HttpGet]
+        public IActionResult KiemTraTrangThaiThanhToan(int id)
+        {
+            var phieu = db.DatSanCoDinhs.AsNoTracking().FirstOrDefault(p => p.MaDatSanCoDinh == id);
+            if (phieu == null)
+            {
+                return NotFound(new { daThanhToan = false, trangThai = "KhongTimThay" });
+            }
+
+            bool daThanhToan = phieu.TrangThai == "HoanThanh"
+                               || db.ThanhToans.AsNoTracking().Any(t =>
+                                   t.MaDatSanCoDinh == phieu.MaDatSanCoDinh &&
+                                   t.TrangThai == "ThanhCong" &&
+                                   t.SoTien >= phieu.TongTien);
+
+            return Json(new
+            {
+                daThanhToan,
+                daHuy = phieu.TrangThai == "DaHuy",
+                trangThai = phieu.TrangThai
+            });
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> XacNhanThanhToan100(int id, IFormFile? hinhAnhMinhChung)
@@ -353,6 +376,44 @@ namespace DatSanBanh.Controllers
 
             string duongDanAnh = $"/uploads/minhchung/{fileName}";
             decimal soTienThanhToan = phieu.TongTien;
+
+            bool daThanhToanThanhCong = phieu.TrangThai == "HoanThanh"
+                || await db.ThanhToans.AsNoTracking().AnyAsync(t =>
+                    t.MaDatSanCoDinh == phieu.MaDatSanCoDinh &&
+                    t.TrangThai == "ThanhCong" &&
+                    t.SoTien >= soTienThanhToan);
+
+            if (daThanhToanThanhCong)
+            {
+                var ttThanhCong = await db.ThanhToans
+                    .Where(t => t.MaDatSanCoDinh == phieu.MaDatSanCoDinh && t.TrangThai == "ThanhCong")
+                    .OrderByDescending(t => t.ThoiGianThanhToan)
+                    .FirstOrDefaultAsync();
+
+                if (ttThanhCong != null)
+                {
+                    ttThanhCong.HinhAnhMinhChung = duongDanAnh;
+                }
+                else
+                {
+                    db.ThanhToans.Add(new ThanhToan
+                    {
+                        MaDatSan = null,
+                        MaDatSanCoDinh = phieu.MaDatSanCoDinh,
+                        SoTien = soTienThanhToan,
+                        PhuongThuc = "VietQR",
+                        LoaiThanhToan = "TienCoc",
+                        TrangThai = "ThanhCong",
+                        ThoiGianThanhToan = DateTime.Now,
+                        HinhAnhMinhChung = duongDanAnh
+                    });
+                }
+
+                phieu.TrangThai = "HoanThanh";
+                await db.SaveChangesAsync();
+                TempData["Success"] = $"Đã đính kèm hình minh chứng thanh toán thành công cho gói cố định #{phieu.MaDatSanCoDinh}.";
+                return RedirectToAction("ChiTiet", new { id = phieu.MaDatSanCoDinh });
+            }
 
             phieu.TienCoc = 0;
             phieu.TrangThai = "ChoDuyet";

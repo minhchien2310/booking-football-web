@@ -30,9 +30,9 @@
     string trangThaiText = Model.TrangThai switch
     {
         "DaHuy" => "Đã hủy",
-        "HoanThanh" => "Đã duyệt thanh toán",
+        "HoanThanh" => "Thanh toán thành công",
         _ => daDuyetThanhCong
-            ? "Đã duyệt thanh toán"
+            ? "Thanh toán thành công"
             : (dangChoDuyet
                 ? "Đã gửi minh chứng (chờ Admin duyệt)"
                 : (biTuChoiThatBai ? "Hình minh chứng thanh toán thất bại" : "Chờ thanh toán"))
@@ -44,11 +44,11 @@
             ? "bg-success"
             : (dangChoDuyet ? "bg-info text-dark" : (biTuChoiThatBai ? "bg-danger" : "bg-warning text-dark")));
 
-    string bankCode = "TCB";
-    string bankName = "Techcombank";
-    string accountNo = "23102323232323";
-    string accountName = "NGUYEN MINH CHIEN";
-    string transferNote = $"TT CODINH {Model.MaDatSanCoDinh}";
+    string bankCode = "ACB";
+    string bankName = "Ngân hàng TMCP Á Châu (ACB)";
+    string accountNo = "48915967";
+    string accountName = "NGUYEN MINH HOANG";
+    string transferNote = $"CODINH{Model.MaDatSanCoDinh}";
     long amountLong = (long)Math.Round(tongTienChung, 0);
 
     string vietQrUrl = $"https://img.vietqr.io/image/{bankCode}-{accountNo}-compact2.png" +
@@ -109,7 +109,7 @@
                         <i class="bi bi-x-circle-fill me-1"></i> Hình minh chứng thanh toán thất bại
                     </div>
                     <div class="small">
-                        Minh chứng thanh toán trước đó của gói cố định <strong>#@Model.MaDatSanCoDinh</strong> đã bị Admin từ chối. Vui lòng kiểm tra lại và gửi hình minh chứng thanh toán mới bên dưới.
+                        Minh chứng thanh toán trước đó của gói cố định <strong>#@Model.MaDatSanCoDinh</strong> đã bị Admin từ chối. Vui lòng quét QR chuyển khoản lại đúng thông tin bên dưới.
                     </div>
                 </div>
             }
@@ -173,49 +173,66 @@
                             </div>
                         </div>
 
-                        <form asp-action="XacNhanThanhToan100" asp-route-id="@Model.MaDatSanCoDinh" method="post" enctype="multipart/form-data" class="mt-3 pt-3 border-top" id="formMinhChungCoDinh">
+                        <div class="small text-muted mt-3 pt-2 border-top">
+                            Sau khi chuyển khoản đúng số tiền <strong>@tongTienChung.ToString("N0")đ</strong> và nội dung <strong>@transferNote</strong>, hệ thống sẽ tự động chuyển sang <strong>Thanh toán thành công</strong> để bạn thêm hình minh chứng.
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (daDuyetThanhCong)
+            {
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4 bg-success bg-opacity-10 border border-success rounded">
+                        <div class="fw-bold text-success mb-1">
+                            <i class="bi bi-patch-check-fill me-1"></i> Thanh toán gói cố định thành công (@tongTienChung.ToString("N0")đ)
+                        </div>
+                        <div class="small text-dark mb-3">
+                            Đã ghi nhận thanh toán chung <strong>@tongTienChung.ToString("N0")đ</strong> cho tất cả <strong>@dsBuoi.Count</strong> buổi đá. Số tiền còn lại phải trả: <strong>0đ</strong>. Bạn có thể thêm hình minh chứng chuyển khoản tại đây nếu cần lưu trữ.
+                        </div>
+
+                        <form asp-action="XacNhanThanhToan100" asp-route-id="@Model.MaDatSanCoDinh" method="post" enctype="multipart/form-data" class="pt-2 border-top border-success-subtle" id="formMinhChungCoDinhThanhCong">
                             @Html.AntiForgeryToken()
 
-                            <div class="mb-3">
-                                <label for="hinhAnhMinhChungCoDinh" class="form-label fw-semibold small">
-                                    Hình ảnh minh chứng chuyển khoản gói cố định <span class="text-danger">*</span>
+                            <div class="mb-2">
+                                <label for="hinhAnhMinhChungCoDinhTC" class="form-label fw-semibold small mb-1">
+                                    Thêm hình minh chứng chuyển khoản
                                 </label>
                                 <input type="file"
                                        class="form-control form-control-sm"
-                                       id="hinhAnhMinhChungCoDinh"
+                                       id="hinhAnhMinhChungCoDinhTC"
                                        name="hinhAnhMinhChung"
                                        accept=".jpg,.jpeg,.png,.webp,image/*"
                                        required />
                                 <div class="form-text">
-                                    Vui lòng tải lên hình ảnh minh chứng chuyển khoản <strong>@tongTienChung.ToString("N0")đ</strong> để chuyển sang Admin duyệt (JPG, PNG, WEBP, tối đa 5MB).
+                                    Chấp nhận JPG, PNG, WEBP (tối đa 5MB).
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-success w-100 fw-semibold">
-                                <i class="bi bi-upload me-1"></i> Gửi hình minh chứng thanh toán (@tongTienChung.ToString("N0")đ)
+                            <button type="submit" class="btn btn-outline-success btn-sm fw-semibold">
+                                <i class="bi bi-upload me-1"></i> Lưu hình minh chứng
                             </button>
                         </form>
 
                         <script>
-                            document.getElementById("formMinhChungCoDinh")?.addEventListener("submit", function (e) {
-                                const inputFile = document.getElementById("hinhAnhMinhChungCoDinh");
+                            document.getElementById("formMinhChungCoDinhThanhCong")?.addEventListener("submit", function (e) {
+                                const inputFile = document.getElementById("hinhAnhMinhChungCoDinhTC");
                                 if (!inputFile || !inputFile.files || inputFile.files.length === 0) {
                                     e.preventDefault();
-                                    alert("Vui lòng chọn hình ảnh minh chứng thanh toán gói cố định trước khi gửi.");
+                                    alert("Vui lòng chọn hình ảnh minh chứng trước khi lưu.");
                                 }
                             });
                         </script>
                     </div>
                 </div>
             }
-            else if (daGuiMinhChungHoacHoanTat)
+            else if (dangChoDuyet)
             {
-                <div class="alert alert-success border-0 shadow-sm mb-0">
+                <div class="alert alert-info border-0 shadow-sm mb-0">
                     <div class="fw-bold mb-1">
-                        <i class="bi bi-patch-check-fill me-1"></i> @(daDuyetThanhCong ? "Admin đã duyệt thanh toán gói cố định" : "Đã gửi hình minh chứng — đang chờ Admin duyệt")
+                        <i class="bi bi-hourglass-split me-1"></i> Đã gửi hình minh chứng — đang chờ Admin duyệt
                     </div>
                     <div class="small">
-                        Đã ghi nhận thanh toán chung <strong>@tongTienChung.ToString("N0")đ</strong> cho tất cả <strong>@dsBuoi.Count</strong> buổi đá. Số tiền còn lại phải trả: <strong>0đ</strong>.
+                        Gói cố định đã ghi nhận thanh toán chung <strong>@tongTienChung.ToString("N0")đ</strong>.
                     </div>
                 </div>
             }
@@ -285,7 +302,7 @@
                                 </td>
                                 <td>@tt.ThoiGianThanhToan.ToString("dd/MM/yyyy HH:mm")</td>
                                 <td class="pe-3">
-                                    @if (!string.IsNullOrWhiteSpace(tt.HinhAnhMinhChung))
+                                    @if (!string.IsNullOrWhiteSpace(tt.HinhAnhMinhChung) && tt.HinhAnhMinhChung.StartsWith("/"))
                                     {
                                         <a href="@tt.HinhAnhMinhChung" target="_blank">
                                             <img src="@tt.HinhAnhMinhChung" alt="Minh chứng" class="rounded border" style="height: 44px; width: auto;" />
@@ -293,7 +310,7 @@
                                     }
                                     else
                                     {
-                                        <span class="text-muted small">Không có</span>
+                                        <span class="text-muted small">Chưa đính kèm</span>
                                     }
                                 </td>
                             </tr>
@@ -349,4 +366,23 @@
             setTimeout(() => { btn.innerHTML = oldHtml; }, 1500);
         });
     }
+
+    (function () {
+        const daThanhToanBanDau = @daGuiMinhChungHoacHoanTat.ToString().ToLower();
+        const daHuyBanDau = @((Model.TrangThai == "DaHuy").ToString().ToLower());
+        if (daThanhToanBanDau || daHuyBanDau) return;
+
+        const checkUrl = '@Url.Action("KiemTraTrangThaiThanhToan", "DatSanCoDinh", new { id = Model.MaDatSanCoDinh })';
+        const timer = setInterval(async () => {
+            try {
+                const res = await fetch(checkUrl, { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.daThanhToan || data.daHuy) {
+                    clearInterval(timer);
+                    window.location.reload();
+                }
+            } catch { }
+        }, 3000);
+    })();
 </script>

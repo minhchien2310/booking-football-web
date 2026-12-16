@@ -473,8 +473,16 @@ namespace DatSanBanh.Controllers
 
             var dsDon = db.DatSans.AsNoTracking()
                 .Include(d => d.MaSanNavigation)
+                .Include(d => d.ChiTietDichVus)
                 .Where(d => d.MaNguoiDung == maNd)
                 .OrderByDescending(d => d.NgayTao)
+                .ToList();
+
+            var maCacDon = dsDon.Select(d => d.MaDatSan).ToList();
+            ViewBag.ThanhToanDonLe = db.ThanhToans.AsNoTracking()
+                .Where(t => t.MaDatSan.HasValue
+                         && maCacDon.Contains(t.MaDatSan.Value)
+                         && (t.TrangThai == "ThanhCong" || t.TrangThai == "ChoDuyet"))
                 .ToList();
 
             var danhSachGoiCoDinh = db.DatSanCoDinhs.AsNoTracking()
@@ -533,8 +541,31 @@ namespace DatSanBanh.Controllers
         }
 
         [HttpGet]
-        public IActionResult KiemTraTrangThaiThanhToan(int id)
+        public IActionResult KiemTraTrangThaiThanhToan(int id, string? loai = null)
         {
+            if (string.Equals(loai, "codinh", StringComparison.OrdinalIgnoreCase))
+            {
+                var phieu = db.DatSanCoDinhs.AsNoTracking().FirstOrDefault(p => p.MaDatSanCoDinh == id);
+                if (phieu == null)
+                {
+                    return NotFound(new { daThanhToan = false, trangThai = "KhongTimThay" });
+                }
+
+                bool daThanhToanCoDinh = phieu.TrangThai == "HoanThanh"
+                                        || db.ThanhToans.AsNoTracking().Any(t =>
+                                            t.MaDatSanCoDinh == phieu.MaDatSanCoDinh &&
+                                            t.TrangThai == "ThanhCong" &&
+                                            t.SoTien >= phieu.TongTien);
+
+                return Json(new
+                {
+                    daThanhToan = daThanhToanCoDinh,
+                    daHuy = phieu.TrangThai == "DaHuy",
+                    thatBai = false,
+                    trangThai = phieu.TrangThai
+                });
+            }
+
             var don = db.DatSans.AsNoTracking().FirstOrDefault(d => d.MaDatSan == id);
             if (don == null)
             {
@@ -632,9 +663,54 @@ namespace DatSanBanh.Controllers
                 : Math.Round(don.TongTien * 0.3m, 0);
 
             don.TienCoc = soTienCoc;
-            don.TrangThai = "DaCoc";
+
+            bool daThanhToanTuDong = await db.ThanhToans.AsNoTracking().AnyAsync(t =>
+                t.MaDatSan == don.MaDatSan &&
+                t.LoaiThanhToan == "TienCoc" &&
+                t.TrangThai == "ThanhCong")
+                || don.TrangThai == "DaXacNhan"
+                || don.TrangThai == "DaNhanSan"
+                || don.TrangThai == "HoanThanh";
 
             LamSachChangeTrackerThanhToan();
+
+            if (daThanhToanTuDong)
+            {
+                var ttThanhCong = await db.ThanhToans
+                    .Where(t => t.MaDatSan == don.MaDatSan && t.LoaiThanhToan == "TienCoc" && t.TrangThai == "ThanhCong")
+                    .OrderByDescending(t => t.ThoiGianThanhToan)
+                    .FirstOrDefaultAsync();
+
+                if (ttThanhCong != null)
+                {
+                    ttThanhCong.HinhAnhMinhChung = duongDanAnh;
+                }
+                else
+                {
+                    db.ThanhToans.Add(new ThanhToan
+                    {
+                        MaDatSan = don.MaDatSan,
+                        MaDatSanCoDinh = null,
+                        SoTien = soTienCoc,
+                        PhuongThuc = "VietQR",
+                        LoaiThanhToan = "TienCoc",
+                        TrangThai = "ThanhCong",
+                        ThoiGianThanhToan = DateTime.Now,
+                        HinhAnhMinhChung = duongDanAnh
+                    });
+                }
+
+                if (don.TrangThai == "ChoThanhToan")
+                {
+                    don.TrangThai = "DaCoc";
+                }
+
+                await db.SaveChangesAsync();
+                TempData["Success"] = $"Đã đính kèm hình minh chứng thanh toán thành công cho phiếu #{don.MaDatSan}.";
+                return RedirectToAction("ChiTietPhieu", new { id = don.MaDatSan });
+            }
+
+            don.TrangThai = "DaCoc";
 
             if (soTienCoc > 0)
             {

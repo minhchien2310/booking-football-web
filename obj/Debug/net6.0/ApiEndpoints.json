@@ -1,15 +1,15 @@
 [
   {
-    "ContainingType": "DatSanBanh.Controllers.WebhookThanhToanController",
-    "Method": "NhanBienDongSoDu",
-    "RelativePath": "api/webhook/thanh-toan",
+    "ContainingType": "DatSanBanh.Controllers.SePayWebhookController",
+    "Method": "Receive",
+    "RelativePath": "api/webhook/sepay",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "payload",
-        "Type": "DatSanBanh.Controllers.WebhookThanhToanController\u002BBienDongSoDuRequest",
+        "Type": "DatSanBanh.Controllers.SePayWebhookController\u002BSePayWebhookPayload",
         "IsRequired": true
       }
     ],

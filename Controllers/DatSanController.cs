@@ -1,4 +1,7 @@
-﻿using DatSanBanh.Models;
+﻿using System.Collections.Concurrent;
+using System.Globalization;
+using System.Text.Json;
+using DatSanBanh.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
@@ -8,6 +11,20 @@ namespace DatSanBanh.Controllers
     public class DatSanController : Controller
     {
         QuanLyDatSanBanhContext db = new QuanLyDatSanBanhContext();
+
+        private static readonly HttpClient _geoHttpClient = CreateGeoHttpClient();
+        private static readonly ConcurrentDictionary<string, (double lat, double lng)> _geoCache =
+            new ConcurrentDictionary<string, (double lat, double lng)>(StringComparer.OrdinalIgnoreCase);
+
+        private static HttpClient CreateGeoHttpClient()
+        {
+            var client = new HttpClient
+            {
+                Timeout = TimeSpan.FromSeconds(5)
+            };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("DatSanBanhApp/1.0 (student-project)");
+            return client;
+        }
 
         private NguoiDung? LayNguoiDungHienTai()
         {
@@ -104,6 +121,83 @@ namespace DatSanBanh.Controllers
                 .ToList();
         }
 
+        private static double TinhKhoangCachKm(double lat1, double lon1, double lat2, double lon2)
+        {
+            const double R = 6371.0;
+            double dLat = (lat2 - lat1) * Math.PI / 180.0;
+            double dLon = (lon2 - lon1) * Math.PI / 180.0;
+            double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) +
+                       Math.Cos(lat1 * Math.PI / 180.0) * Math.Cos(lat2 * Math.PI / 180.0) *
+                       Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+            double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+            return R * c;
+        }
+
+        private static (double lat, double lng) LayToaDoMacDinhTheoTuKhoa(string? diaChi, double defaultLat, double defaultLng)
+        {
+            if (string.IsNullOrWhiteSpace(diaChi))
+                return (defaultLat, defaultLng);
+
+            string dc = diaChi.ToLowerInvariant();
+            if (dc.Contains("tôn đản") || dc.Contains("khánh hội"))
+                return (10.7582, 106.7069);
+            if (dc.Contains("bến vân đồn") || dc.Contains("vĩnh hội"))
+                return (10.7615, 106.6987);
+            if (dc.Contains("chánh hưng"))
+                return (10.7412, 106.6708);
+            if (dc.Contains("bình hưng"))
+                return (10.7285, 106.6820);
+            if (dc.Contains("cao lỗ"))
+                return (10.7379, 106.6778);
+            if (dc.Contains("quận 4"))
+                return (10.7578, 106.7013);
+            if (dc.Contains("quận 8"))
+                return (10.7241, 106.6286);
+
+            return (defaultLat, defaultLng);
+        }
+
+        private static async Task<(double lat, double lng)?> GeocodeDiaChiAsync(string? diaChi)
+        {
+            if (string.IsNullOrWhiteSpace(diaChi))
+                return null;
+
+            string key = diaChi.Trim();
+            if (_geoCache.TryGetValue(key, out var cached))
+                return cached;
+
+            try
+            {
+                string query = key;
+                if (!query.Contains("việt nam", StringComparison.OrdinalIgnoreCase) &&
+                    !query.Contains("vietnam", StringComparison.OrdinalIgnoreCase))
+                {
+                    query += ", Hồ Chí Minh, Việt Nam";
+                }
+
+                string url = $"https://nominatim.openstreetmap.org/search?format=json&limit=1&q={Uri.EscapeDataString(query)}";
+                string json = await _geoHttpClient.GetStringAsync(url);
+
+                using var doc = JsonDocument.Parse(json);
+                if (doc.RootElement.ValueKind == JsonValueKind.Array && doc.RootElement.GetArrayLength() > 0)
+                {
+                    var first = doc.RootElement[0];
+                    if (double.TryParse(first.GetProperty("lat").GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out double lat) &&
+                        double.TryParse(first.GetProperty("lon").GetString(), NumberStyles.Any, CultureInfo.InvariantCulture, out double lng))
+                    {
+                        _geoCache[key] = (lat, lng);
+                        return (lat, lng);
+                    }
+                }
+            }
+            catch
+            {
+                // Bỏ qua lỗi mạng/timeout để fallback mượt mà
+            }
+
+            return null;
+        }
+
         [HttpGet]
         public IActionResult Index()
         {
@@ -161,7 +255,16 @@ namespace DatSanBanh.Controllers
         }
 
         [HttpGet]
-        public IActionResult TimSanTrong(DateTime? ngayDat, TimeSpan? gioBatDau, TimeSpan? gioKetThuc, int? loaiSan, string? diaChi)
+        public async Task<IActionResult> TimSanTrong(
+            DateTime? ngayDat,
+            TimeSpan? gioBatDau,
+            TimeSpan? gioKetThuc,
+            int? loaiSan,
+            string? diaChi,
+            string? diaChiHienTai,
+            bool? ganNhat = false,
+            double? userLat = null,
+            double? userLng = null)
         {
             DateTime ngayChon = (ngayDat ?? DateTime.Today).Date;
             if (ngayChon < DateTime.Today) ngayChon = DateTime.Today;
@@ -185,6 +288,8 @@ namespace DatSanBanh.Controllers
             ViewBag.GioKetThuc = kt;
             ViewBag.LoaiSan = loaiSan;
             ViewBag.DiaChi = diaChi ?? "";
+            ViewBag.DiaChiHienTai = diaChiHienTai ?? "";
+            ViewBag.GanNhat = ganNhat == true;
 
             if (kt <= bd)
             {
@@ -205,6 +310,8 @@ namespace DatSanBanh.Controllers
             }
 
             const string diaChiMacDinh = "180 Cao Lỗ, Phường 4, Quận 8, TP.HCM";
+            const double cumSanLat = 10.7379;
+            const double cumSanLng = 106.6778;
 
             var querySan = db.SanBongs.AsNoTracking().Where(s => s.TrangThai == "HoatDong");
             if (loaiSan.HasValue && (loaiSan.Value == 5 || loaiSan.Value == 7))
@@ -239,6 +346,55 @@ namespace DatSanBanh.Controllers
                 .Where(s => !maSanDaDat.Contains(s.MaSan))
                 .ToList();
 
+            var khoangCachSan = new Dictionary<int, double>();
+            string? originMaps = null;
+
+            bool coSoSanhKhoangCach = ganNhat == true || !string.IsNullOrWhiteSpace(diaChiHienTai);
+            if (coSoSanhKhoangCach)
+            {
+                double? gocLat = userLat;
+                double? gocLng = userLng;
+
+                if (!string.IsNullOrWhiteSpace(diaChiHienTai))
+                {
+                    originMaps = diaChiHienTai.Trim();
+                    var geoOrigin = await GeocodeDiaChiAsync(diaChiHienTai);
+                    if (geoOrigin.HasValue)
+                    {
+                        gocLat = geoOrigin.Value.lat;
+                        gocLng = geoOrigin.Value.lng;
+                    }
+                    else
+                    {
+                        var fb = LayToaDoMacDinhTheoTuKhoa(diaChiHienTai, cumSanLat, cumSanLng);
+                        gocLat = fb.lat;
+                        gocLng = fb.lng;
+                    }
+                }
+                else if (gocLat.HasValue && gocLng.HasValue)
+                {
+                    originMaps = $"{gocLat.Value.ToString(CultureInfo.InvariantCulture)},{gocLng.Value.ToString(CultureInfo.InvariantCulture)}";
+                }
+
+                if (gocLat.HasValue && gocLng.HasValue)
+                {
+                    foreach (var san in dsSanTrong)
+                    {
+                        string dcSan = string.IsNullOrWhiteSpace(san.DiaChi) ? diaChiMacDinh : san.DiaChi;
+                        var geoSan = await GeocodeDiaChiAsync(dcSan);
+                        var (sanLat, sanLng) = geoSan ?? LayToaDoMacDinhTheoTuKhoa(dcSan, cumSanLat, cumSanLng);
+
+                        double distKm = TinhKhoangCachKm(gocLat.Value, gocLng.Value, sanLat, sanLng);
+                        khoangCachSan[san.MaSan] = Math.Round(distKm, 1);
+                    }
+
+                    dsSanTrong = dsSanTrong
+                        .OrderBy(s => khoangCachSan[s.MaSan])
+                        .ThenBy(s => s.MaSan)
+                        .ToList();
+                }
+            }
+
             bool laCuoiTuan = ngayChon.DayOfWeek == DayOfWeek.Saturday || ngayChon.DayOfWeek == DayOfWeek.Sunday;
             var bangGiaNgay = db.BangGias.AsNoTracking().Where(g => g.LaCuoiTuan == laCuoiTuan).ToList();
 
@@ -257,7 +413,9 @@ namespace DatSanBanh.Controllers
             }
 
             ViewBag.GiaTamTinh = bangTamTinh;
+            ViewBag.KhoangCachSan = khoangCachSan;
             ViewBag.DiaChiCumSan = diaChiMacDinh;
+            ViewBag.OriginMaps = originMaps ?? "";
 
             return View(dsSanTrong);
         }
